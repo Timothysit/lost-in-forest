@@ -1,7 +1,7 @@
 """Direct check that the chord-cut Zalgaller curve escapes the skew trapezoid (0,0),(4,0),(3.6,1),(3.2,1) (proof §11)."""
-import sys; sys.path.insert(0, "/home/timsit/lost-in-forest")
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
-from zalgaller import phi, psi, ZETA
+from lif.zalgaller import phi, psi, ZETA
 D = np.degrees; u = lambda s: np.c_[np.cos(s), np.sin(s)]
 A = np.array([1/np.cos(phi), 0.0]); B = np.zeros(2); C = np.array([np.tan(psi), 1.0])
 def arc_h(s, c, a, b):

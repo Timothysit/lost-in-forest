@@ -1,4 +1,5 @@
 """Intuition plots for Bellman's lost-in-a-forest problem."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -203,4 +204,4 @@ print("tight sides: line", s1, "zigzag", s2)
 
 fig.suptitle("Lost in a forest: a walk guarantees escape exactly when it cannot be placed inside the forest\n"
              "red = fits inside somewhere (fails)      blue = fits nowhere (escapes)", fontsize=13.5)
-fig.savefig("intuition.png", dpi=150, facecolor="white")
+fig.savefig("results/figures/intuition.png", dpi=150, facecolor="white")

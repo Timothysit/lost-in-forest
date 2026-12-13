@@ -14,13 +14,13 @@ unbounded k-interval [K0, inf) is handled by requiring the k-coefficient (also l
 A cell passes if every order has a certificate with min > ZETA_UP. All arithmetic in the check is exact
 (Fractions); the only inputs are outward-rounded interval bounds for cot, zeta and HMAX (mpmath.iv).
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, os, json, time
 from fractions import Fraction as Fr
 import numpy as np
 import cvxpy as cp
 from mpmath import iv, mpf
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fivepoint import exceptional_orders
+from lif.fivepoint import exceptional_orders
 
 iv.prec = 120
 ORDERS = exceptional_orders()

@@ -9,11 +9,11 @@ Report ratio = best / (w * L_strip), where L_strip is the strip optimum computed
 same discretisation (so polyline error largely cancels). ratio < 1 means the scaled Zalgaller
 curve is beaten.
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, json, time, os
 import numpy as np
 from multiprocessing import Pool
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from escape import *
+from lif.escape import *
 
 OUT = "results"
 os.makedirs(OUT, exist_ok=True)

@@ -18,7 +18,7 @@ by Finch-Wetzel 2004; l >= sqrt(zeta^2 - 1) w = 2.0471 w).
 """
 import itertools
 import numpy as np
-from zalgaller import phi, psi, ZETA
+from lif.zalgaller import phi, psi, ZETA
 
 D = np.degrees
 A_ = np.array([1 / np.cos(phi), 0.0]); B_ = np.zeros(2); C_ = np.array([np.tan(psi), 1.0])

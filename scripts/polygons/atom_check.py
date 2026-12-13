@@ -1,7 +1,7 @@
 """Undecided trapezoids (trapezoid_map.log): which circuits are tight for Zalgaller's curve at the atom orientation (proof §11)."""
-import sys; sys.path.insert(0, "/home/timsit/lost-in-forest")
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
-from freeness import F_all, width_side, classify, free_arc_normals
+from lif.freeness import F_all, width_side, classify, free_arc_normals
 lines = open("results/logs/trapezoid_map.log").read().splitlines()
 und = [tuple(map(float, l.split()[:3])) + (l.split()[3] == "True",) for l in lines if l.startswith("   ")]
 stats = {}
@@ -20,7 +20,7 @@ for b, l, x1, arc_ok in und:
 for k, v in stats.items():
     print(k, len(v)); [print("    ", r) for r in v[:4]]
 print("--- per-circuit values at the atom (AB on the bottom width line)")
-from freeness import circuits
+from lif.freeness import circuits
 neg = {True: 0, False: 0}; examples = []
 for b, l, x1, arc_ok in und:
     x2 = x1 + l

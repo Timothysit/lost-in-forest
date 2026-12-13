@@ -7,8 +7,9 @@ Deformation: C -> C1 = C + d v1, C2 = C + d v2 with v1 = -lam1 d1 + w e_y, v2 = 
 w = p lam2 sin(2psi - alpha) + q lam1 sin(2psi - beta) + eta.
 First-order length change: d (|X| - |X|^2 + mu eta)  (negative iff |X| > 1, for small eta).
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
-from zalgaller import phi, psi, curve, ZETA
+from lif.zalgaller import phi, psi, curve, ZETA
 
 D = np.pi / 180
 c2, s2 = np.cos(2 * psi), np.sin(2 * psi)

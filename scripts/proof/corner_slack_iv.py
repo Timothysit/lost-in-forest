@@ -19,6 +19,7 @@ Method (python-flint arb ball arithmetic, 80-bit):
     Otherwise it must have lower(F) >= 1 + ETA0; if not, it is split in t (and in the parameters when the t-width
     is already small) and re-checked.
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, math, time
 from multiprocessing import Pool
 from flint import arb, ctx

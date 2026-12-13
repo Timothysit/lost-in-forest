@@ -14,8 +14,9 @@ arcs on their normal ranges). Grid in (alpha, beta) with spacing DA and in t wit
 Membership is tested on Z0 enlarged by the cell half-widths, and the |t+90| >= psi cut shrunk by DT/2, so every
 (t, alpha, beta) in a cell that satisfies the hypothesis has a grid point whose test covers it.
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
-from zalgaller import phi, psi
+from lif.zalgaller import phi, psi
 
 D = np.pi / 180
 A = np.array([1 / np.cos(phi), 0.0]); B = np.zeros(2); C = np.array([np.tan(psi), 1.0])

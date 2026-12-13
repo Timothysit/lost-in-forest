@@ -1,10 +1,10 @@
 """Corner mechanism, properly: cut C (depth eps, cut-normal offset g), then locally re-optimise the whole curve;
 compare with re-optimising the uncut curve under the same settings."""
-import sys; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
 from multiprocessing import Pool
-from escape import triangle, min_width, escape_length, anneal, unit
-from zalgaller import curve, THETA_CORNER
+from lif.escape import triangle, min_width, escape_length, anneal, unit
+from lif.zalgaller import curve, THETA_CORNER
 P0 = curve(60, 10, circumscribed=True); P0 = P0 - P0[0]
 ic = len(P0) // 2
 C = P0[ic]; u1 = P0[ic-1] - C; u2 = P0[ic+1] - C

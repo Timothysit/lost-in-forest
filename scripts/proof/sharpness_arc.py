@@ -6,8 +6,9 @@ strictly shorter escape path for T(alpha, beta) (width 1). Checks:
   (2) the three slack bounds against the exact constraint function of Zalgaller's curve;
   (3) the cut curve escapes (min_t F >= 1) and is shorter.
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
-from zalgaller import phi, psi, curve, ZETA
+from lif.zalgaller import phi, psi, curve, ZETA
 
 D = np.pi / 180
 A = np.array([1 / np.cos(phi), 0.0]); B = np.zeros(2); C = np.array([np.tan(psi), 1.0])

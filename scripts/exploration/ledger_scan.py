@@ -1,12 +1,12 @@
 """Ledger diagnostic on saved optimal paths: with the strip calibration (calibration.py), find the atom-on-edge
 marking minimising max|R|. A path shorter than zeta*w must have max|R| > 1 for every marking."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, os, glob, re, json
 import numpy as np
 from multiprocessing import Pool
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from calibration import best_marking
-from escape import triangle, min_width
-from zalgaller import ZETA, THETA_ARC, THETA_CORNER
+from lif.calibration import best_marking
+from lif.escape import triangle, min_width
+from lif.zalgaller import ZETA, THETA_ARC, THETA_CORNER
 
 
 def constraint_min(P, a, b, M=200000):

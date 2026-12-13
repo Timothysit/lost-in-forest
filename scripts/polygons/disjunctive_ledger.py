@@ -2,9 +2,9 @@
 At each strip source the path either has width >= 1 (strip inequality) or escapes the leg triangle T1 at both matching
 orientations (T1 inequality scaled by 1/H1). The worst ledger state over all switching sets is computed per position
 as max_e sum_s max(option values)."""
-import sys; sys.path.insert(0, "/home/timsit/lost-in-forest")
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
-from calibration import source
+from lif.calibration import source
 D = np.degrees
 NE = 720; ANG = np.linspace(0, 2*np.pi, NE, endpoint=False); E = np.c_[np.cos(ANG), np.sin(ANG)]
 POS = np.linspace(0, 2*np.pi, 1200)[1:-1]

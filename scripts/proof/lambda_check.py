@@ -10,6 +10,7 @@ For random strictly convex polygons and random deque orders starting at vertex 0
     selects is a Λ-gap: some arch vertex's normal cone contains theta(gap) + pi (mod 2pi);
   * brute force: some Λ-gap exists.
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
 rng = np.random.default_rng(0)
 

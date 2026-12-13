@@ -1,12 +1,12 @@
 """Certified truncated-caliper competitors for symmetric trapezoids (proof §12).
 Trapezoid: base [0, b], top of length l centred, height 1. At the atom orientation the curve escapes the triangle T1
 formed by the base and the legs (leg angle g1, height H1), so the family from_ae(a, e, g1, H1) is used."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np
 from multiprocessing import Pool
-from truncated import best_ae, certify, trapezoid_V, triangle_V, ZETA
-from freeness import width_side
+from lif.truncated import best_ae, certify, trapezoid_V, triangle_V, ZETA
+from lif.freeness import width_side
 
 def job(args):
     b, l = args

@@ -1,14 +1,14 @@
 """Collect many locally optimal escape paths (different topologies) for triangles inside the conjectured region
 and run the calibration ledger on each. Question: which competitors are NOT certified (max|R| > 1), and how
 short can they be? That is what the rigidity step has to handle."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, os, json
 import numpy as np
 from multiprocessing import Pool
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from escape import triangle, min_width, optimise, anneal, escape_length
-from calibration import best_marking
+from lif.escape import triangle, min_width, optimise, anneal, escape_length
+from lif.calibration import best_marking
 from ledger_scan import normalise
-from zalgaller import ZETA
+from lif.zalgaller import ZETA
 
 TRIS = [(10, 20), (20, 30), (25, 29), (5, 32), (15, 15)]
 NV = (3, 4, 5, 6, 8, 10, 14)

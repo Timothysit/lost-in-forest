@@ -6,8 +6,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from zalgaller import curve, phi, psi
-from truncated import pieces, from_ae
+from lif.zalgaller import curve, phi, psi
+from lif.truncated import pieces, from_ae
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fig")
 os.makedirs(OUT, exist_ok=True)
@@ -100,8 +100,7 @@ def fig_trapezoids():
     import re
     lines = open("results/logs/trapezoid_map.log").read().splitlines()
     und = {tuple(map(float, l.split()[:3])) for l in lines if l.startswith("   ")}
-    sys.path.insert(0, ".")
-    from freeness import classify, width_side
+    from lif.freeness import classify, width_side
     pts = []
     for b in (2.5, 3.0, 3.5, 3.9, 4.5, 5.5, 7.0):
         for l in (0.0, 0.3, 0.8, 1.5, 2.2):

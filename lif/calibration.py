@@ -12,7 +12,7 @@ Abel summation (Lemma 4.2 of 2607.24483): sum_j h(v_j) = sum_i R_{i+1} . (P_{i+1
 of the vectors in temporal order of their supporting vertices; |R| <= 1 throughout gives len >= ZETA.
 """
 import numpy as np
-from zalgaller import phi, psi, ZETA
+from lif.zalgaller import phi, psi, ZETA
 
 MU = 2 * np.sin(2 * psi)
 
@@ -83,7 +83,7 @@ def ledger(P, a_deg, b_deg, tie_tol=1e-9, **kw):
 
 
 if __name__ == "__main__":
-    from zalgaller import curve
+    from lif.zalgaller import curve
     P = curve(400, 4, circumscribed=True)
     for a, b in [(10, 20), (20, 30), (25, 30), (5, 33)]:
         L = ledger(P, a, b)

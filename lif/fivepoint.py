@@ -10,7 +10,7 @@ Lemma holds for (a,b) if every such minimum exceeds zeta. The right-arm-supporti
 import itertools
 import numpy as np
 import cvxpy as cp
-from zalgaller import ZETA
+from lif.zalgaller import ZETA
 
 HMAX = ZETA / (1 + np.sqrt(2))
 
@@ -53,7 +53,7 @@ def worst(a_deg, b_deg):
 if __name__ == "__main__":
     import sys, os
     from multiprocessing import Pool
-    from zalgaller import THETA_ARC, THETA_CORNER
+    from lif.zalgaller import THETA_ARC, THETA_CORNER
     A2, S2 = np.degrees(THETA_ARC), np.degrees(THETA_CORNER)
     print(len(exceptional_orders()), "exceptional orders; HMAX =", HMAX)
     cases = [(a, b) for a in np.arange(0.5, 33.3, 1.0) for b in np.arange(a, 33.3, 1.0) if a + b <= S2]

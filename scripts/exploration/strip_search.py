@@ -1,4 +1,5 @@
 """Strip forest: scan the V family, then see how much extra segments buy."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -48,7 +49,7 @@ ax.annotate(f"best V: {np.degrees(a[i]):.0f}°, length {Vlen[i]:.3f}", (np.degre
 ax.set_xlabel("apex angle of the V (deg)"); ax.set_ylabel("total length needed to escape")
 ax.set_ylim(2, 5); ax.legend(frameon=False, fontsize=9); ax.spines[["top", "right"]].set_visible(False)
 ax.set_title("Every V that escapes a width-1 strip", fontsize=11)
-fig.savefig("v_scan.png", dpi=150, facecolor="white")
+fig.savefig("results/figures/v_scan.png", dpi=150, facecolor="white")
 
 import sys
 for n in ((2, 3, 4, 6) if "--poly" in sys.argv else ()):

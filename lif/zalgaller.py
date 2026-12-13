@@ -41,8 +41,7 @@ def curve(n_arc=200, n_seg=1, circumscribed=False):
 
 if __name__ == "__main__":
     import sys, os
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from escape import strip, margin_ratio, length
+    from lif.escape import strip, margin_ratio, length
     P = curve(400)
     print(f"phi={np.degrees(phi):.6f}  psi={np.degrees(psi):.6f}  zeta={ZETA:.11f}")
     print(f"2psi={np.degrees(THETA_CORNER):.6f}  2phi={np.degrees(THETA_ARC):.6f}")

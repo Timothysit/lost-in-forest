@@ -9,8 +9,8 @@ Escape from a convex polygon K at rotation r: max over circuits c of F_c(r) >= 0
 """
 import numpy as np
 from scipy.optimize import minimize
-from freeness import circuits
-from zalgaller import phi, psi, ZETA
+from lif.freeness import circuits
+from lif.zalgaller import phi, psi, ZETA
 
 D = np.degrees
 BOUNDS = [(0.9, 1.3), (0.05, 0.7), (0.3, 0.9), (0.3, 0.75), (0.8, 1.05)]

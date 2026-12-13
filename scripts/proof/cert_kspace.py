@@ -16,11 +16,11 @@ kL > KMAX or kR > KMAX satisfy kL + kR > KMAX + C1 >= Z/(1-H): trivial bound. Ea
              5 vertices of the pyramid {0 <= yB, yD <= h <= H} (xF = d = s = 0).
 All checks are exact rational arithmetic, identical to the Lean checker (LeanCert/).
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, os, json
 from fractions import Fraction as Fr
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fivepoint import exceptional_orders
+from lif.fivepoint import exceptional_orders
 from certify_fivepoint import cell_q
 
 DEN = 10**5

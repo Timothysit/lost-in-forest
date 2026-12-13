@@ -7,6 +7,7 @@ A cut with normal nu (offset g from the bisector) and depth d saves s(nu) d of l
 the triangle's escape quantity by l_T(nu) d.  Truncation is profitable iff
 max_nu  s(nu) / (mu * l_T(nu)) > 1.
 """
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
 
 PHI = np.arcsin(1/6 + 4/3*np.sin(np.arcsin(17/64)/3))

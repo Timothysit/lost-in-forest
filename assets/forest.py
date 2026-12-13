@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
-from zalgaller import curve, phi, psi
+from lif.zalgaller import curve, phi, psi
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 a, b = np.radians(19), np.radians(27)                  # end angles of the long side: inside the theorem's region

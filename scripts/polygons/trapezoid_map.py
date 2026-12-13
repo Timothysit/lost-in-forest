@@ -1,8 +1,8 @@
 """Map of trapezoids (0,0),(b,0),(x2,1),(x1,1), min width 1: Corollary G (E = zeta) vs Proposition N (E < zeta)."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import numpy as np
 from multiprocessing import Pool
-from freeness import classify, width_side, corollary_G, TWO_PHI, TWO_PSI
+from lif.freeness import classify, width_side, corollary_G, TWO_PHI, TWO_PSI
 
 def cell(args):
     b, l, x1 = args

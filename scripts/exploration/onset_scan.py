@@ -1,12 +1,12 @@
 """Locate the arc-mechanism onset in beta using the exact Zalgaller curve as seed.
 gain(b) = 1 - L_tri / (w * L_strip), both from the same seed and the same local optimiser.
 If the onset is 2*phi, gain^(1/3) should be linear in b and vanish at 33.2369 deg."""
+import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))  # repo root
 import sys, os, json
 import numpy as np
 from multiprocessing import Pool
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from escape import strip, triangle, min_width, anneal, escape_length
-from zalgaller import curve, THETA_ARC
+from lif.escape import strip, triangle, min_width, anneal, escape_length
+from lif.zalgaller import curve, THETA_ARC
 
 P0 = curve(40)
 P0 = P0 - P0[0]
