@@ -1,0 +1,5 @@
+a=27.055 b=27.055 sum-2psi=-1.00  uncut 2.27871630  best cut 2.27871749  gain -5.26e-07
+a=28.055 b=28.055 sum-2psi=+1.00  uncut 2.27871629  best cut 2.27852423  gain +8.43e-05
+a=29.055 b=29.055 sum-2psi=+3.00  uncut 2.27871629  best cut 2.27704587  gain +7.33e-04
+a=25.000 b=31.611 sum-2psi=+1.50  uncut 2.27871629  best cut 2.27829279  gain +1.86e-04
+a=25.000 b=29.611 sum-2psi=-0.50  uncut 2.27871629  best cut 2.27871749  gain -5.25e-07

@@ -14,7 +14,7 @@ largely cancels: the noise in the ratio is about ±5e-5.
   - Mechanism: Zalgaller's 110° corner C is cut off by a short segment. This is the "Tunnel" branch, which
     continues to the golden gnomon.
 - Scalene grid plus fine scan: E = ζw numerically holds on approximately
-  **{α + β ≤ 2ψ} ∩ {β ≤ θ₂}**, with θ₂ ≈ 33.5° (onset between 34° and 35° in b, gentle, roughly cubic).
+  **{α + β ≤ 2ψ} ∩ {β ≤ θ₂}**, with θ₂ = 2φ = 33.237° (exact, see below; the onset is gentle, ~cubic).
 
 ## Zalgaller's curve: structure and constants
 - Constants: φ = arcsin(1/6 + 4/3·sin(arcsin(17/64)/3)) = 16.618°; tan ψ = sec φ / 2, so ψ = 27.555°.
@@ -30,20 +30,46 @@ largely cancels: the noise in the ratio is about ±5e-5.
    - It costs μ·d in the strip, but only μ·l_T·d in the triangle.
    - Optimizing over the cut direction, the cut is profitable iff **α + β > 2ψ = 55.11°**.
    - For isosceles triangles this gives base angle ψ = 27.555°, matching Temerev–Doria's numerical "27.6°".
-2. **Arc / endpoint cones.**
-   - On each arc, the opposite endpoint's normal cone must contain the interval [t+π−β, t+π+α].
-   - The measured margin is about 33.7° on one side and 55° on the other, giving the condition max(α, β) ≤ θ₂.
-   - Violating it gives only higher-order gains, which matches the gentle onset.
-   - **To do:** derive θ₂ exactly from Zalgaller's construction. The candidates are 33.3° (if the endpoint cone
-     is 90° + φ) and 33.7° (measured).
+   - Check (corner_test.py, results/logs/truncate_opt.log). Start from the exact curve, cut C, re-optimise
+     locally, and compare with re-optimising the uncut curve under the same settings:
+
+     | (α, β) | α+β−2ψ | gain |
+     |---|---|---|
+     | (27.06, 27.06) | −1.0° | −5e-7 (the cut hurts) |
+     | (25, 29.61) | −0.5° | −5e-7 |
+     | (28.06, 28.06) | +1.0° | +8.4e-5 |
+     | (25, 31.61) | +1.5° | +1.9e-4 |
+     | (29.06, 29.06) | +3.0° | +7.3e-4 |
+
+     The gain is ∝ (excess)², as expected for a first-order profit with optimal depth ∝ excess, and it
+     extrapolates to 0 at α+β = 2ψ. The scalene point confirms that the criterion depends on the sum, not on the
+     isosceles base angle.
+   - A bare cut followed by uniform rescaling never pays (gain exactly 0): the cut must be paid for at the dual
+     price μ, which needs the rest of the curve to re-optimise. The plain local optimiser also never finds the
+     cut by itself, because it is a combinatorial (kink-splitting) move, so the seed runs in the scans cannot see
+     this mechanism. Only the free runs, or an explicit cut, can.
+2. **Arc / endpoint cones** (exact geometry in zalgaller.py).
+   - Coordinates: B = 0, A = (sec φ, 0), C = (tan ψ, 1). The path is A → tangent (length tan φ) → unit arc about B
+     from angle φ to 90° − 2ψ → tangent (length tan ψ) → C, then the mirror image to B.
+   - At an arc direction t the triangle constraint reduces to the strip constraint iff the endpoint opposite the
+     arc is the support point on all of [t+π−β, t+π+α] (h_v is linear in the normal for a fixed point v).
+   - B's normal cone is [180° − φ, 270°] (width 90° + φ), measured from the direction BA. The B-arc normals at B
+     fill [180° + φ, 270° − 2ψ]. The slack is therefore **2φ** on one side and **2ψ** on the other. The A-arc is
+     the mirror image, so both orientations are needed: **max(α, β) ≤ θ₂ = 2φ = 33.2369°**.
+   - Violating it frees a sliver of arc of angle δ = β − 2φ, which can be replaced by a chord. The saving is
+     ∝ δ³ (arc minus chord), matching the gentle onset.
+   - Check (onset_scan.py, exact seed, results/logs/onset_*.log): the gain is ≤ 0 (|·| < 4e-9) at β = 33.0,
+     33.15 and 33.30. It is +7e-9 at 33.45, +4.7e-8 at 33.6 and +4.6e-7 at 34. This is consistent with an onset at
+     2φ = 33.237°: at β = 33.30 the predicted gain is ~2e-10, below the noise.
+   - The earlier estimate of 33.5–33.7° came from the cones of the discretised numerical path.
 
 ## Conjecture A
-E(T) = ζ · minwidth(T) **iff** α + β ≤ 2ψ and max(α, β) ≤ θ₂, where α, β are the angles at the ends of the
+E(T) = ζ · minwidth(T) **iff** α + β ≤ 2ψ (= 55.1107°) and max(α, β) ≤ 2φ (= 33.2369°), where α, β are the angles at the ends of the
 longest side.
 
 ## Next steps
-1. Compute Zalgaller's curve exactly (closed form) to fix θ₂, and confirm the arc mechanism is the true boundary
-   by a dense seed-only scan in β.
+1. ~~Closed-form curve, exact θ₂, and confirmation of both boundaries~~ — done: θ₂ = 2φ, and both mechanisms
+   were checked from the exact curve (zalgaller.py, onset_scan.py, corner_test.py).
 2. Lower bound inside the region. Approach: adapt the balanced calibration of Temerev–Doria. Inside the region the
    triangle constraints near the tight set coincide with the strip constraints, so a strip calibration
    (Zalgaller / Adhikari–Pitman) should transfer. The hard part is the global "rigidity" step that rules out far-away

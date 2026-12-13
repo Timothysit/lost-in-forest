@@ -1,0 +1,11 @@
+strip seed-optimised: 2.278717173   2phi = 33.2369
+b=32.00  gain=-1.056e-08  cbrt=0.00000
+b=33.00  gain=-2.411e-09  cbrt=0.00000
+b=34.00  gain= 5.304e-07  cbrt=0.00809
+b=34.50  gain= 1.974e-06  cbrt=0.01254
+b=35.00  gain= 4.708e-06  cbrt=0.01676
+b=35.50  gain= 7.922e-06  cbrt=0.01994
+b=36.00  gain= 1.288e-05  cbrt=0.02344
+b=37.00  gain= 2.444e-05  cbrt=0.02902
+b=38.00  gain= 3.913e-05  cbrt=0.03395
+cube-root linear fit onset b0 = 32.502 deg

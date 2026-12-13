@@ -1,0 +1,11 @@
+a=27.155 b=27.155 sum-2psi=-0.80  truncation gain= 2.220e-16
+a=27.455 b=27.455 sum-2psi=-0.20  truncation gain= 2.220e-16
+a=27.655 b=27.655 sum-2psi=+0.20  truncation gain= 2.220e-16
+a=27.955 b=27.955 sum-2psi=+0.80  truncation gain= 2.220e-16
+a=28.555 b=28.555 sum-2psi=+2.00  truncation gain= 2.220e-16
+a=25.000 b=29.811 sum-2psi=-0.30  truncation gain= 2.220e-16
+a=25.000 b=30.411 sum-2psi=+0.30  truncation gain= 2.220e-16
+a=25.000 b=31.111 sum-2psi=+1.00  truncation gain= 4.441e-16
+a=22.500 b=32.311 sum-2psi=-0.30  truncation gain= 2.220e-16
+a=22.500 b=32.911 sum-2psi=+0.30  truncation gain= 2.220e-16
+a=22.500 b=33.611 sum-2psi=+1.00  truncation gain= 2.220e-16
