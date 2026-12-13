@@ -563,3 +563,61 @@ deformation shortens the curve to first order.
   the first-order prediction as d → 0.
 - |X| = 1 to 10⁻¹² on the boundary α + β = 2ψ.
 
+## 11. Consequences for general convex forests [A]
+
+**Monotonicity.** If K′ ⊆ K are convex, then E(K′) ≤ E(K). A path escaping K has no copy in int K, hence none in
+int K′.
+
+**Corollary G.** Let K be a compact convex set with minimum width w, and let L₁, L₂ be the two lines of a
+minimum-width strip containing K. Suppose there are points P, Q ∈ K ∩ L₁ and V ∈ K ∩ L₂ such that the foot of V on
+L₁ lies strictly between P and Q, at distances x and y from them, with
+
+  x ≥ w·cot 2φ,  y ≥ w·cot 2φ,  and  xy − w² ≥ w(x + y)·cot 2ψ
+
+(cot 2φ = 1.5260, cot 2ψ = 0.6973). Then E(K) = ζ·w, and Zalgaller's curve scaled by w is a shortest escape path.
+
+*Proof.*
+- The triangle T = PQV lies in K by convexity.
+- Its end angles on PQ are α = arctan(w/x) and β = arctan(w/y).
+- α ≤ 2φ ⇔ x ≥ w·cot 2φ, and likewise for β.
+- α + β ≤ 2ψ ⇔ cot(α + β) = (xy/w² − 1)/((x + y)/w) ≥ cot 2ψ, since α + β < π.
+- Since α + β ≤ 2ψ < 90°, the apex angle is obtuse. So PQ is the longest side and T's minimum width is its altitude
+  w.
+- Theorem A gives E(T) = ζw. Monotonicity gives E(K) ≥ ζw, and K lying in a strip of width w gives E(K) ≤ ζw. □
+
+**Examples.**
+- **Symmetric contact** (x = y = c/2): the condition is c ≥ 2w·cot ψ = 3.833w.
+- **Thin trapezoids and parallelograms.** Any trapezoid whose two parallel sides are the width lines qualifies when
+  the shorter side reaches over a point at distance ≥ 1.526w from both ends of the longer side, and the cot 2ψ
+  inequality holds.
+- **Rectangles w × ℓ:** ℓ ≥ 3.833w suffices. This is weaker than the known exact condition, diameter ≥ ζw, i.e.
+  ℓ ≥ 2.05w (Finch–Wetzel). So Corollary G is a sufficient condition, not sharp in general.
+- **Strictly convex shapes** (for example ellipses) are not covered, because K ∩ L₁ is a single point.
+- **Thin rhombi** are not covered either: their width lines meet K in sides that are offset along the strip. This is
+  consistent with Deng's numerics, in which bent paths beat the strip path for rhombi with angle below 60°.
+
+A sharp general criterion would run the calibration with K's own constraint circuits rather than through an
+inscribed triangle. That is not attempted here.
+
+*Numerical check (trapezoid_check.py).* Both trapezoids have width 1.
+- Trapezoid (0,0), (5,0), (3,1), (1.5,1) satisfies Corollary G. Its optimised escape length is 1.00028·ζ, which is
+  ζ within discretisation error.
+- Trapezoid (0,0), (4,0), (3.6,1), (3.2,1), whose top sits near one end, fails Corollary G. It still gives
+  1.00013·ζ.
+
+So the sharp criterion for polygons is strictly wider than Corollary G.
+
+**Remark U (uniqueness; sketch only, not a theorem here).** The equality analysis of the calibration points to the
+scaled Zalgaller curve being the *unique* shortest escape path when α + β < 2ψ and max(α, β) ≤ 2φ.
+- Equality forces |R| = 1 on every segment.
+- Any migrated prefix or suffix has |R| ≤ 0.679 < 1, so the path must be convex.
+- Inside a window block |R| strictly decreases, so each window block sits at a single vertex.
+- |X| < 1 forces Z_q and Z_p onto one vertex, C.
+- Tightness of the escape inequality on supp ν forces the arcs to be unit circles about the endpoints and C to lie
+  at height 1.
+- On the boundary α + β = 2ψ we have |X| = 1, which allows a segment between Z_q and Z_p. So uniqueness may fail
+  there.
+
+Making this rigorous needs the calibration and the rigidity step for general rectifiable curves (cf. T–D
+Remark 4.3), because the minimiser is not polygonal. That has not been done.
+
