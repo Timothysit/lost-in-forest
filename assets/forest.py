@@ -47,10 +47,13 @@ for p, s in sorted(trees, key=lambda t: -t[0][1]):
 P = curve(400) + np.array([ka - 0.5 / np.cos(phi), 0.0])
 ax.plot(*P.T, color="white", lw=5, zorder=50, solid_capstyle="round")
 ax.plot(*P.T, color="#268bd2", lw=2.4, zorder=51, solid_capstyle="round")
-k = int(0.3 * len(P))                                   # label a point on the right flank of the path
-ax.annotate("guaranteed escape path", P[k], (P[k][0] + 0.75, 0.78), fontsize=10, color="#268bd2", zorder=60,
-            fontweight="bold", va="center",
-            arrowprops=dict(arrowstyle="-", color="#268bd2", lw=1.0, shrinkA=2, shrinkB=4))
+# start: a ringed dot at A; end: an arrowhead at B
+ax.plot(*P[0], "o", ms=11, mfc="white", mec="#268bd2", mew=2.4, zorder=53)
+d = (P[-1] - P[-2]) / np.linalg.norm(P[-1] - P[-2])        # direction of the final straight segment
+nrm = np.array([-d[1], d[0]])
+tip = P[-1] + 0.03 * d
+ax.add_patch(Polygon([tip, tip - 0.14 * d + 0.06 * nrm, tip - 0.14 * d - 0.06 * nrm], color="#268bd2",
+                     lw=0, zorder=54))
 ax.set_aspect("equal"); ax.axis("off")
 ax.set_xlim(-0.05, ka + kb + 0.05); ax.set_ylim(-0.04, 1.04)
 fig.savefig(os.path.join(OUT, "forest.png"), dpi=200, bbox_inches="tight", transparent=False, facecolor="white")
