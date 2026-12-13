@@ -263,9 +263,10 @@ below.
   - *Step (ii).* |L₁E| ≥ |L₁C₂| + |C₂L₂| and |L₁L₂′|² = t₁² + t₂² − 2t₁t₂·cos 2θ ≤ t₁² together give θ < π/4.
   - *Step (iii).* det(M′, M) = −2d₀h and det(M′, L₂′) = t₂(d₀ sin θ − h cos θ) ≥ 0. The distance from M to the line
     EM′ is 2hd₀/√(d₀² + h²) ≥ √2·h because d₀ > h. Adding C₁ ⇝ M (length ≥ h) gives (1+√2)h.
-- **Theorem A.6 (Λ-configuration).** An external published result: Coulton–Movshovich, Geom. Dedicata 123 (2006),
-  Theorem 5.1; also Alexander–Wetzel–Wichiramala, arXiv 1907.06155. It concerns simple arcs only. It is the one
-  imported result not re-proved here; T–D also treat it as imported.
+- **Theorem A.6 (Λ-configuration).** A published result: Coulton–Movshovich, Geom. Dedicata 123 (2006), Theorem 5.1;
+  also Alexander–Wetzel–Wichiramala, arXiv 1907.06155. The second proof was read: its polygonal argument is a
+  discrete crossing of two monotone angle functions and is correct in substance, but terse. **For the case used
+  here, standard paths, it is re-proved below (Lemma A.6′)**, so the proof no longer depends on the citation.
 - **Lemma A.7 (selected Λ-gap).**
   - Standard paths have positive width.
   - The two Λ-points on one support line are the endpoints of an untraversed hull edge: a traversed collinear segment
@@ -273,10 +274,60 @@ below.
   - M can be taken to be a hull vertex.
   - At least one gap endpoint is non-terminal, otherwise the path is convex (Lemma A.2).
   - The only triangle input is L < ζ, giving h < ζ/(1+√2) = 0.9437 < w.
-- **Verdict.** No step uses the triangle's shape or symmetry. The proofs check out as written. The only dependency
-  not re-verified here is the published Theorem A.6.
+- **Verdict.** No step uses the triangle's shape or symmetry. The proofs check out as written. Theorem A.6 is
+  replaced by Lemma A.6′, proved below.
 - T–D's own Lean development covers the metric core of A.5, i.e. steps (ii) and (iii). Its planar combinatorics
   (excluding (L), and the surgery of A.4) are prose in T–D and were checked by hand here.
+
+**Lemma A.6′ (Λ-configuration for standard paths).** Let η be a standard path with n ≥ 3 hull vertices. Then some
+gap FT (F ≺ T) and some hull vertex M on the parallel opposite support line satisfy F ≺ M ≺ T.
+
+*Set-up.*
+- Label the hull vertices 0, …, m (m = n − 1) counterclockwise from the start. A reflection, which preserves the
+  claim, makes the first step go to vertex 1.
+- Edge e_k joins k to k + 1, with e_m = (m, 0). Its outward-normal angles lift to θ₀ < θ₁ < … < θ_m < θ₀ + 2π.
+- Vertex k's normal cone is [θ_{k−1}, θ_k] (for k = 0, [θ_m − 2π, θ₀]). The cones of the vertices strictly between
+  two edges e_a, e_b of one chain fill [θ_a, θ_b].
+- Each exterior angle of the strictly convex hull is < π.
+- The visiting times are unimodal with peak at the last vertex j (Order.lean `unimodal`): they increase on the upper
+  chain 1, …, j and decrease on the lower chain j+1, …, m. Upper edges are e₀, …, e_{j−1}; lower edges are
+  e_j, …, e_m.
+
+*Runs.*
+- Write η = 0, R₁, R₂, …, R_r with maximal runs R_i. Odd runs lie on the upper chain, even runs on the lower chain.
+- Each run is a block of consecutive labels traversed along its chain: up the upper chain, down the lower chain. This
+  is the deque order: repeated choices from one end of the remaining interval.
+- Let x_i be the last vertex of R_i, so x_r = j. The untraversed hull edges (gaps) are:
+  - G₀ = e_m, joining 0 and the first vertex of R₂. Its arch is R₁. If r = 1, η is convex and e_m is its only gap.
+  - G_i (1 ≤ i ≤ r − 2), joining x_i to the first vertex of R_{i+2}, the next vertex on the same chain. Its arch is
+    R_{i+1}.
+  - G_{r−1}, joining x_{r−1} and j, only if |R_r| ≥ 2. Its arch is R_r ∖ {j}.
+- Their earlier endpoints are visited at times 0 < t(x₁) < t(x₂) < …, so this is also their temporal order.
+- Set E₋₁ = e₀ (the first link), E_i = G_i (0 ≤ i ≤ K − 1), and E_K = the last link. The last link is a hull edge,
+  since the final two remaining vertices are adjacent.
+- Reading off the runs gives two facts:
+  - (a) the arch of E_i is exactly the set of vertices strictly between E_{i−1} and E_{i+1}, which lie on the chain
+    opposite to E_i. So the E's alternate between the chains, and the arch's normal cones fill the interval between
+    θ(E_{i−1}) and θ(E_{i+1}).
+  - (b) Upper E's appear in increasing angle and lower E's in decreasing angle. Also E₋₁, E₀ are the two edges at
+    vertex 0, and E_{K−1}, E_K the two edges at vertex j.
+
+*Crossing.*
+- Put c_i = θ(E_i) + π if E_i is upper ("a-terms") and c_i = θ(E_i) if lower ("b-terms"). The a-terms increase and
+  the b-terms decrease along the list.
+- **Start.** At vertex 0 the exterior angle θ₀ + 2π − θ_m is < π. So the first pair has a = θ₀ + π < θ_m = b.
+- **End.** At vertex j the exterior angle θ_j − θ_{j−1} is < π. So in the last pair, a = θ_{j−1} + π > θ_j = b.
+- Let p be the first pair (c_{p−1}, c_p) with a ≥ b; then 1 ≤ p ≤ K, and the pair before it has a < b. The shared
+  term c_{p−1} has index i = p − 1 ∈ [0, K − 1], so it belongs to a gap. Either:
+  - c_i is an a-term: b_{i+1} ≤ θ(E_i) + π < b_{i−1}; or
+  - c_i is a b-term: a_{i−1} < θ(E_i) ≤ a_{i+1}, i.e. θ(E_i) − π lies between θ(E_{i−1}) and θ(E_{i+1}).
+- In both cases the antipode of E_i's outward normal lies in the union of the arch's normal cones, by (a). So some
+  arch vertex M supports the direction opposite to E_i: it lies on the parallel opposite support line, and
+  t(F) < t(M) < t(T). The distance between the two lines is positive because M is off the gap line (n ≥ 3). □
+
+*Check (lambda_check.py).* 20,000 random pairs (strictly convex polygon with n = 3 … 11, random deque path). In each
+the script verifies the run and gap structure, (a), (b), the start and end inequalities, and that the selected gap is
+a Λ-gap; brute force confirms one exists. All pass.
 
 **Proof of Theorem A (assembled).**
 1. E ≤ ζw by §1.
@@ -302,8 +353,8 @@ below.
   - numerical nits.
 - Residual items:
   1. ~~The internal proofs of T–D Lemmas A.4–A.7 had not been re-read~~: they have now been checked line by line
-     (§7, "Line-by-line check"). No dependence on the triangle's shape; the only unverified dependency is the
-     published Λ-configuration theorem (Coulton–Movshovich 2006).
+     (§7, "Line-by-line check"). There is no dependence on the triangle's shape. The Λ-configuration theorem is
+     re-proved for standard paths as Lemma A.6′, so the argument has no remaining external geometric dependency.
   2. ~~A rigorous sharpness argument for the boundary max(α, β) ≤ 2φ~~: written up as Proposition S (§9),
      following the reviewer's sketch.
 
