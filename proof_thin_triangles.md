@@ -11,9 +11,9 @@ then E(T) = ζ·w, and Zalgaller's strip curve scaled by w is a shortest escape 
 **Sharpness.**
 - The arc constraint max(α, β) ≤ 2φ is sharp, and this is proved in §9 (Proposition S): for
   0 < α < 2φ < β < 90° − φ, the scaled Zalgaller curve can be strictly shortened, so E(T) < ζ·w.
-- For the corner constraint α + β ≤ 2ψ the evidence is only numerical and first-order: just past the boundary,
-  cutting the corner and re-optimising shortens the curve (thin_triangle_notes.md; corner_test.py). That constraint's
-  sharpness is not proved here.
+- The corner constraint α + β ≤ 2ψ is also sharp, proved in §10 (Proposition C): for α + β > 2ψ with α, β ≤ 2φ, an
+  explicit corner deformation built from the calibration's corner state shortens the curve. This proof is
+  computer-assisted for one uniform slack bound.
 
 The architecture follows Temerev–Doria's proof for the golden gnomon (arXiv 2607.24483, abbreviated T–D):
 balanced support calibration, convex/non-convex split, rigidity via a Λ-gap. The source measure, the ledger walk
@@ -439,8 +439,104 @@ facts are used:
   - the cut curve satisfies min_t F_ε = 1.00000000;
   - its length drops by ε − 2 sin(ε/2), as predicted.
 
-*Remark (the corner constraint).* The same strategy for α + β > 2ψ would cut the corner C. But the constraint at
-t = −90° (atom direction) is then tight on both sides, and cutting C alone also lowers h near 90°. A proof would need
-to re-optimise the rest of the curve, which is the first-order "dual price μ" computation of thin_triangle_notes.md.
-That is not written up rigorously here.
+*Remark (the corner constraint).* Cutting the corner C alone does not work: the constraint at t = −90° is tight, and
+the cut lowers it. The fix is a coordinated corner deformation whose first-order direction is the calibration's
+corner state; see §10.
+
+## 10. Sharpness of the corner constraint [A + C]
+
+**Proposition C.** Let α + β > 2ψ with α, β ≤ 2φ. Then the scaled Zalgaller curve is not a shortest escape path for
+T(α, β), so E(T) < ζ·w.
+
+Together with Proposition S (§9), every boundary point of the region in Theorem A has triangles arbitrarily close to
+it, just outside, with E(T) < ζ·w. So neither constraint can be weakened.
+
+*Set-up.*
+- Normalise w = 1 and use the frame of §0: B = 0, A = (sec φ, 0), C = (tan ψ, 1).
+- d₁ = (−cos 2ψ, sin 2ψ) is the direction of T₂ → C and d₂ = (−cos 2ψ, −sin 2ψ) that of C → T₂′. Also
+  |T₂C| = |CT₂′| = tan ψ and μ = 2 sin 2ψ.
+- Write u_A = u_{90°+α}, u_B = u_{90°−β}, κ₁ = qμ·sin(2ψ − β) and κ₂ = pμ·sin(2ψ − α).
+
+**Step 1: the ledger state is the witness.**
+- Let X = d₁ − qμ·u_B, the intermediate corner state of §4. Since d₁ − d₂ = μ·u₉₀ = μ(p·u_A + q·u_B), also
+  X = d₂ + pμ·u_A.
+- Hence X·d₁ = 1 − κ₁ and X·d₂ = 1 − κ₂.
+- By the corner identity of §4, |X| > 1 ⇔ α + β > 2ψ.
+- Write X = λ₁d₁ + λ₂d₂. Solving gives λ₂ = (qμ/2)(sin β / cos 2ψ + cos β / sin 2ψ) > 0 and
+  λ₁ = 1 − q·cos(2ψ + β)/cos 2ψ > 1 − q > 0. The last step uses 2ψ + β ≤ 2ψ + 2φ = 88.3° < 90°.
+
+**Step 2: the deformation.**
+- Fix η = |X|(|X| − 1)/(4μ) > 0 and set
+  - w = p·λ₂·sin(2ψ − α) + q·λ₁·sin(2ψ − β) + η;
+  - v₁ = −λ₁d₁ + w·e_y and v₂ = λ₂d₂ + w·e_y.
+- For d > 0, let Γ_d be Γ with the corner path T₂ → C → T₂′ replaced by T₂ → C₁ → C₂ → T₂′, where C_i = C + d·v_i.
+  Write h_d and F_d for its support function and constraint function.
+
+**Lemma C1 (length).**
+- Using |x + y| ≤ |x| + x̂·y + |y|²/(2|x|):
+
+  len Γ_d − ζ ≤ d·(d₁·v₁ − d₂·v₂ + |v₂ − v₁|) + d²·(|v₁|² + |v₂|²)/(2 tan ψ).
+
+- The first-order coefficient equals |X| − |X|² + μη = −¾|X|(|X| − 1) < 0. To see this:
+  - d₁·v₁ − d₂·v₂ = −λ₁ − λ₂ + μw, and |v₂ − v₁| = |λ₁d₁ + λ₂d₂| = |X|.
+  - λ₁ + λ₂ − μ(w − η) = λ₁(1 − κ₁) + λ₂(1 − κ₂) = λ₁X·d₁ + λ₂X·d₂ = |X|².
+- So len Γ_d < ζ for small d.
+
+**Lemma C2 (where h can decrease).**
+- **Outside int cone(C) = (90° − 2ψ, 90° + 2ψ).** The support point of Γ is not C, or C ties with T₂ or T₂′. All
+  such points remain in Γ_d. Hence h_d ≥ h there.
+- **On cone(C).** h_d(θ) ≥ max(C₁·u_θ, C₂·u_θ) = h(θ) + d·max(v₁·u_θ, v₂·u_θ).
+- **The loss zone.** Let θ = 90° − 2ψ + x. Then v₁·u_θ = −λ₁ sin x + w cos(2ψ − x) ≥ 0 whenever
+  sin x ≤ (w/λ₁) cos 2ψ. Now w/λ₁ ≥ q·sin(2ψ − β) ≥ sin²(2ψ − 2φ) = 0.1388, so this holds for x ≤ 4.5°. The mirror
+  argument with v₂ and w/λ₂ ≥ p·sin(2ψ − α) covers the other edge.
+- So h can decrease only for θ ∈ Z₀ = [90° − 2ψ + 4.5°, 90° + 2ψ − 4.5°], and by at most d·max(|v₁|, |v₂|).
+
+**Lemma C3 (near the atom direction).** Let t = −90° + τ with |τ| ≤ ψ. Use the points A, B, C₁, C₂ of Γ_d, and the
+balance identity p·u_{90°+α+τ} + q·u_{90°−β+τ} = u_{90°+τ}:
+- F_d(t) ≥ Ψ(τ) := max(0, sec φ · sin τ) + p·C₂·u_{90°+α+τ} + q·C₁·u_{90°−β+τ} = sec ψ · cos(|τ| − ψ) + d·E(τ).
+  Here E(τ) = p·v₂·u_{90°+α+τ} + q·v₁·u_{90°−β+τ}, with E(0) = η by the choice of w, and
+  |E(τ) − E(0)| ≤ K₁|τ| where K₁ = p|v₂| + q|v₁|.
+- The function sec ψ · cos(|τ| − ψ) is concave in |τ| on [0, ψ], equals 1 at 0 and sec ψ at ψ. So it is
+  ≥ 1 + (sec ψ − 1)|τ|/ψ.
+- Hence F_d(t) ≥ 1 + dη + ((sec ψ − 1)/ψ − dK₁)|τ| ≥ 1, provided d ≤ (sec ψ − 1)/(ψK₁).
+
+**Lemma C4 (uniform slack; computer-certified, corner_slack_cert.py).** For all (α, β) with α, β ∈ [2ψ − 2φ, 2φ],
+α + β ≥ 2ψ, and all t with |t + 90°| ≥ ψ (mod 360°) such that one of t, t + π + α, t + π − β lies in Z₀:
+
+  F(t) ≥ 1 + 0.02.
+
+How it is checked:
+- It uses the exact support function of Γ (a maximum over A, B, C, the four arc endpoints, and the two unit arcs on
+  their normal ranges).
+- (α, β) runs over a grid of spacing 0.001 rad and t over spacing 0.0003 rad.
+- Explicit Lipschitz bounds are used: |∂F/∂t| ≤ (1 + p + q)R and |∂F/∂α|, |∂F/∂β| ≤ (2/sin²2ψ + 1)R, with
+  R = sec φ + 1.
+- Membership in Z₀ and the cut |t + 90°| ≥ ψ are enlarged by the cell half-widths.
+- Result: over 20,299 parameter cells, min(F − 1 − Lipschitz error) = 0.0288 ≥ 0.02 (runtime 1.5 min).
+- The arithmetic is floating point. The margin of 0.0088 above the target is about 10¹³ times the rounding error.
+  Interval arithmetic would make this fully rigorous, but has not been done.
+
+*Conclusion.* Choose d > 0 smaller than each of
+- the bound in Lemma C1 that makes the length drop;
+- (sec ψ − 1)/(ψK₁), from Lemma C3;
+- 0.02 / ((1 + p + q)·max(|v₁|, |v₂|)), from Lemmas C2 and C4.
+
+Then every t falls into one of three cases:
+- |t + 90°| ≤ ψ: Lemma C3 gives F_d(t) ≥ 1.
+- Some direction of t lies in Z₀: F_d(t) ≥ F(t) − d(1 + p + q)max|v_i| ≥ 1.02 − 0.02.
+- Otherwise h_d ≥ h on all three directions, so F_d(t) ≥ F(t) ≥ 1.
+
+So Γ_d escapes T and is shorter than Γ. □
+
+*Remark.* The proof explains why the corner boundary sits exactly at α + β = 2ψ. The calibration's corner state X
+(§4) is also the first-order descent witness: a first-order improvement exists iff |X| > 1. Conversely, if
+|X| ≤ 1, then z = X is a dual certificate with |z| ≤ 1, z·d₁ = 1 − κ₁ and z·d₂ = 1 − κ₂, and no such corner
+deformation shortens the curve to first order.
+
+*Numerical end-to-end check (corner_sharp.py).*
+- Triangles: T(28.5°, 28.5°), T(27.8°, 27.8°), T(25°, 31°), T(23°, 33°), T(30°, 30°), T(32°, 32°), i.e. α + β − 2ψ
+  from +0.49° to +8.89°.
+- For d = 10⁻², 3·10⁻³ and 10⁻³, the deformed polyline has min_t F_d ≥ 1. Its length drops by amounts that match
+  the first-order prediction as d → 0.
+- |X| = 1 to 10⁻¹² on the boundary α + β = 2ψ.
 
