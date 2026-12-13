@@ -643,8 +643,24 @@ b ∈ {2.5, …, 7}, top length 0–2.2 and the top slid along the base (439 sha
   - short shapes (b ≤ 3.5) or tops near one end, where Z is not free but other paths (diagonals, bent paths) may win
     globally, or the rectangle literature may apply.
 
-So whether Corollary G is sharp for trapezoids is open. Proposition N rules out much of the complement, and the
-remaining gap is mostly the corner mechanism.
+**No polygon analogue of Proposition C at first order (atom_check.py).** Proposition C needs a circuit that is tight
+for Z at the atom orientation (AB on a width line) and whose corner state has |X| > 1. In a triangle that circuit is
+the triangle itself. In every one of the 178 undecided genuine trapezoids (top length > 0), the only tight circuit
+there is the width strip: the triangle circuit formed by the base and the two legs has F ≤ −0.07, for Z and for its
+mirror. For the strip, the corner state is X = (−cos 2ψ, 0), of norm cos 2ψ < 1. So no corner deformation shortens
+Z to first order. Together with the arc test (at every arc normal at least one of the two width orientations is not
+free), this makes Z a first-order local minimiser for all of these trapezoids. The heuristic step is that first-order
+optimality is judged from the tight constraints only.
+
+That does not mean E = ζ there. A trapezoid K_l with a short top of length l over the apex of a triangle T with
+E(T) < ζ (for example T(30°, 30°), by Proposition C) lies in the triangle T₁(l) formed by its base and legs. As
+l → 0, T₁(l) lies in (1 + ε)·T after a rigid motion, for any ε > 0. Monotonicity and scaling give
+E(K_l) ≤ (1 + ε)·E(T) < ζ for small l. So for small tops Z is a local but not a global minimiser, and the shorter
+path is a finite deformation (a truncated caliper), not an infinitesimal one.
+
+So the undecided region cannot be settled by first-order arguments. Settling it needs either explicit finite
+competitors, verified exactly as in trap_skew_cut.py, or a global lower bound that switches between the strip and
+the other circuits. Whether Corollary G is sharp for trapezoids remains open.
 
 A calibration with any family of inscribed height-w triangles (a different triangle per source direction) does not
 go beyond Corollary G. Tightness at Z gives the conditions: on the B-arc a triangle with β ≤ t + φ and α ≤ 90° − t at

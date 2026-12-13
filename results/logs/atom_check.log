@@ -1,0 +1,13 @@
+('other', False) 144
+     (2.5, 0.3, 0.7333, [(np.float64(0.0), np.float64(0.2409)), (np.float64(0.0), np.float64(0.2409))])
+     (2.5, 0.3, 0.9167, [(np.float64(0.0), np.float64(0.2435)), (np.float64(0.0), np.float64(0.2435))])
+     (2.5, 0.3, 1.1, [(np.float64(0.0), np.float64(0.2444)), (np.float64(0.0), np.float64(0.2444))])
+     (2.5, 0.3, 1.2833, [(np.float64(0.0), np.float64(0.2435)), (np.float64(0.0), np.float64(0.2435))])
+('corner-type', False) 37
+     (3.5, 0.0, 1.75, [(np.float64(-0.0), np.float64(0.2312)), (np.float64(-0.0), np.float64(0.2312))])
+     (3.5, 0.3, 1.3333, [(np.float64(0.0), np.float64(0.1777)), (np.float64(0.0), np.float64(0.1777))])
+     (3.5, 0.3, 1.6, [(np.float64(0.0), np.float64(0.1785)), (np.float64(0.0), np.float64(0.1785))])
+     (3.5, 0.3, 1.8667, [(np.float64(0.0), np.float64(0.1777)), (np.float64(0.0), np.float64(0.1777))])
+--- per-circuit values at the atom (AB on the bottom width line)
+trapezoid undecided cells with all triangle circuits strictly slack-negative at atom: 178   not: 0
+[(3.5, 0.3, 1.3333, [np.float64(-0.0717), np.float64(-0.0717)]), (3.5, 0.3, 1.6, [np.float64(-0.072), np.float64(-0.072)]), (3.5, 0.3, 1.8667, [np.float64(-0.0717), np.float64(-0.0717)]), (3.5, 0.8, 0.9, [np.float64(-0.219), np.float64(-0.219)]), (3.5, 0.8, 1.125, [np.float64(-0.2216), np.float64(-0.2216)]), (3.5, 0.8, 1.35, [np.float64(-0.2224), np.float64(-0.2224)])]
