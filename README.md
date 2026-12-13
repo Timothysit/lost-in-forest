@@ -1,5 +1,7 @@
 # Lost in a forest: thin triangles escape like strips
 
+![A thin-triangle forest with Zalgaller's escape path](assets/forest.png)
+
 *Work in progress.*
 
 ## About this project
