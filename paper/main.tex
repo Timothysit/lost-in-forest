@@ -1,6 +1,6 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref,enumitem}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,hyperref,enumitem}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 
 \newtheorem{theorem}{Theorem}
@@ -19,10 +19,11 @@
 \newcommand{\conv}{\operatorname{conv}}
 \newcommand{\TD}{T--D}
 
-\title{Thin triangles escape like strips:\\ exact solutions of Bellman's lost-in-a-forest problem}
-\author{[Author]}
+\title[Thin triangles escape like strips]{Thin triangles escape like strips:\\ exact solutions of Bellman's lost-in-a-forest problem}
+\author{Timothy P.\,H. Sit}
 \date{December 2026 (draft)}
 
+\sloppy
 \begin{document}
 
 \begin{abstract}
@@ -552,7 +553,9 @@ found reaches $|R|=1.04$. A different argument is needed for paths that are low 
 \end{enumerate}
 
 \subsection*{Acknowledgements}
-[To be completed by the author: credit for independent reviewers, and a statement on the use of AI assistance.]
+The mathematics, code and Lean formalisation in this paper were developed largely by the AI system Claude
+(Claude Opus 5.5, Anthropic), working under the author's direction. The proof received two independent reviews, both by
+Gemini 4 Neon, and the corrections from both were incorporated.
 
 %======================================================================
 \appendix
