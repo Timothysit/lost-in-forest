@@ -6,3 +6,6 @@ import LeanCert.Main
 import LeanCert.Identities
 import LeanCert.Order
 import LeanCert.Lambda
+import LeanCert.Constants
+import LeanCert.Angles
+import LeanCert.Sharpness

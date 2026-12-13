@@ -375,7 +375,10 @@ constructions (frontier and runs) select a valid Λ-gap in every case, and brute
     - The Λ-configuration theorem for standard paths (Lemma A.6′), in Lambda.lean.
     - The geometric inputs, not formalised, are that a standard path is simple and that chords of a convex polygon
       cross iff their endpoints alternate.
-  - Elementary links kept outside Lean: cot 2φ = 1.5260 ≥ 1.52, cot 2ψ = 0.6973 ≥ 0.69, ζ < 2.29, and
+  - `Constants.lean` and `Angles.lean` remove the elementary links below: ζ < 2.29, cot 2φ ≥ 1.52,
+    cot 2ψ ≥ 0.69, 2.29/(1+√2) ≤ 0.95 and the angle-to-k-region map are now all proved in Lean from the defining
+    properties of φ and ψ (`five_point_exclusion_angles`). `Sharpness.lean` checks the identities of §9 and §10.
+  - Elementary links formerly kept outside Lean: cot 2φ = 1.5260 ≥ 1.52, cot 2ψ = 0.6973 ≥ 0.69, ζ < 2.29, and
     2.29/(1+√2) = 0.9486 ≤ 0.95.
 - Recommended before circulating:
   1. an independent line-by-line read of §4–§6 against T–D;
