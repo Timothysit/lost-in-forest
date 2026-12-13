@@ -22,6 +22,10 @@ base angles a, b this reduces to one support-function inequality:
   - below ~27.6° it merges tangentially into the scaled Zalgaller curve.
 
 ## Numerical only (no certificates)
+- **Gibbs 2016, "Lost in an isosceles triangle" (viXra 1607.0015)**: a numerical phase diagram for isosceles
+  triangles. Base angle < ~28.0° gives Zalgaller's caliper; 28.0–30.8° gives a truncated caliper (a short cut
+  across the apex); then Tunnel, Trapezium, Besicovitch, and so on. This is the first numerical sighting of our
+  thin-triangle regime (see NOVELTY.md).
 - All triangles, 5° grid (Deng 2608.01393): polylines of at most 6 segments, local optimizer, results given only
   as pictures and a density plot (no tables).
 - Quadrilaterals (Deng 2611.36757): rectangles, rhombi (bent paths beat strip/diagonal below 60°),
@@ -52,6 +56,13 @@ base angles a, b this reduces to one support-function inequality:
 - 3D: the "any start" open variant and the closed variant starting from the origin ("not found", Deng 2606.13987).
 - Computability (Canel 2609.31352): how to parameterize efficiently for convex forests; non-unique optima.
 - Average-case (expected) escape distance: no recent paper touches it.
+
+## Added 2026-12-13 (novelty check)
+- Deng 2611.00569 (escape–covering duality, closed curves); Deng 2609.32931 (closed escape path of smallest
+  diameter, the dual of Lebesgue's universal cover); Treeby–Wang 2601.21867 (balls: a straight line minimises the
+  *expected* escape time, so the average-case variant is no longer untouched for balls); 2610.19585 (shortest 3-D
+  open curve of unit width, Lean plus interval arithmetic); Ognissanti 2612.07404 and Khandhawit 2612.00211 (worm
+  problem). None of these touches triangles.
 
 ## Sociology
 Almost all of this was produced Jun–Nov 2026 with heavy AI assistance (Claude, GPT, Lean). The area is moving
