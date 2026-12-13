@@ -13,7 +13,8 @@ replacing a short piece of that arc by its chord gives a shorter escape path, so
 run for the mirror image of Z.
 
 Corollary G (sufficient for E(K) = zeta w): K contains a triangle of height w in the Theorem A region with base
-and apex on the two width lines, or a w x zeta w rectangle (Zalgaller + diameter bound).
+and apex on the two width lines, or a w x l rectangle with w^2 + l^2 >= (zeta w)^2 (Jones-Schaer criterion, as quoted
+by Finch-Wetzel 2004; l >= sqrt(zeta^2 - 1) w = 2.0471 w).
 """
 import itertools
 import numpy as np
@@ -101,7 +102,7 @@ def free_arc_normals(V, mirror=False, n=721, tol=1e-9):
 
 def corollary_G(b, x1, x2):
     """Trapezoid (0,0),(b,0),(x2,1),(x1,1) with min width 1: does Corollary G (triangle or rectangle) apply?"""
-    if x2 - x1 >= ZETA - 1e-12:
+    if x2 - x1 >= np.sqrt(ZETA**2 - 1) - 1e-12:      # w x l rectangle with diagonal >= zeta w (Jones-Schaer)
         return "rectangle"
     # best apex in [x1, x2]: nearest admissible point; check a fine grid (exact enough for a map)
     for x in np.linspace(x1, x2, 401):

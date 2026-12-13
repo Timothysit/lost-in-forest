@@ -118,7 +118,7 @@ def fig_trapezoids():
                 pts.append((b, l, (x1 + l / 2) / b, cat))
     pts = np.array(pts)
     fig, axs = plt.subplots(1, 5, figsize=(7.0, 1.9), sharey=True)
-    cols = {0: ACC, 1: ACC2, 2: MUTED}; labs = {0: "E = ζw (Cor. G)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
+    cols = {0: ACC, 1: ACC2, 2: MUTED}; labs = {0: "E = ζw (Cor. G, G′)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
     for ax, l in zip(axs, (0.0, 0.3, 0.8, 1.5, 2.2)):
         sel = pts[np.isclose(pts[:, 1], l)]
         for c in (0, 1, 2):

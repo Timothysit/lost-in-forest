@@ -57,7 +57,7 @@ infimum of the lengths of escape paths. The problem of computing it was posed by
 
 Exact values are rare. Zalgaller~\cite{zalgaller} found the optimum for a strip of width $w$: a caliper-shaped curve
 of length $\zeta w$ with $\zeta=2.27829164\ldots$. Other exact solutions are known for the disk, for rectangles long
-enough~\cite{finchwetzel}, for fat regions and certain sectors~\cite{gerrietspoole,panraksa}, for the equilateral
+enough~\cite{finchwetzel,schaerwetzel}, for fat regions and certain sectors~\cite{gerrietspoole,panraksa}, for the equilateral
 triangle~\cite{besicovitch,coulton}, and for isosceles triangles with base angle in $[45^\circ,60^\circ]$~\cite{movshovich,movshovich2}.
 Most recently, Temerev and Doria~\cite{td} solved the golden gnomon (base angle $36^\circ$). Their survey notes that
 no exact answer was known for any isosceles triangle with base angle below $45^\circ$ before theirs, and none is known
@@ -117,7 +117,8 @@ Three features may be of independent interest.
 \subsection*{General convex regions}
 By monotonicity (a smaller forest is easier to escape), Theorem~\ref{thm:A} gives $E(K)=\zeta w$ for every convex $K$
 of minimum width $w$ that contains such a triangle with its base and apex on the two width lines
-(Corollary~\ref{cor:G}). A $w\times\zeta w$ rectangle also forces $E(K)=\zeta w$ (Corollary~\ref{cor:Gp}). In the
+(Corollary~\ref{cor:G}). So does a $w\times\ell$ rectangle with $\ell\ge\sqrt{\zeta^2-1}\,w$, by the
+Jones--Schaer criterion (Corollary~\ref{cor:Gp}). In the
 other direction, Proposition~\ref{prop:N} gives a simple test that proves $E(K)<\zeta w$ for a polygon. We map
 trapezoids with both tests (Figure~\ref{fig:trap}), give explicit certified shorter paths past the corner threshold
 (Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided.
@@ -431,12 +432,17 @@ region of Theorem~\ref{thm:A}. Its apex angle is obtuse, so its minimum width is
 \end{proof}
 
 \begin{corollary}\label{cor:Gp}
-If $K$ has minimum width $w$ and contains a $w\times\zeta w$ rectangle, then $E(K)=\zeta w$.
+If $K$ has minimum width $w$ and contains a $w\times\ell$ rectangle with $w^2+\ell^2\ge(\zeta w)^2$, i.e.\
+$\ell\ge\sqrt{\zeta^2-1}\,w=2.0471\,w$, then $E(K)=\zeta w$.
 \end{corollary}
 \begin{proof}
-A curve of length $L<\zeta w$ fits in a strip of width $w$ by Zalgaller's theorem. In that position its extent along
-the strip is at most $L<\zeta w$, so it fits in the rectangle.
+By the criterion of Jones and Schaer~\cite{schaerwetzel}, as quoted in \cite[p.~649]{finchwetzel}, an $a\times b$
+rectangle contains a congruent copy of every path of length $L$ if and only if $a^2+b^2\ge L^2$ and
+$\min(a,b)\ge L/\zeta$. With $a=w$ both hold for every $L<\zeta w$, so every shorter path fits in $K$.
 \end{proof}
+For $\ell\ge\zeta w$ there is a two-line proof: a path of length $L<\zeta w$ fits in a strip of width $w$ by
+Zalgaller's theorem, and its extent along the strip is at most $L$. The threshold $\sqrt{\zeta^2-1}$ is exact for
+rectangles, where the diagonal ties with Zalgaller's curve~\cite{finchwetzel}.
 
 Corollary~\ref{cor:G} covers thin trapezoids and parallelograms whose short width side reaches over a suitable
 point, but not strictly convex regions, nor thin rhombi. The latter is consistent with Deng's numerics, in which bent
@@ -470,13 +476,14 @@ $T(30^\circ,30^\circ)$, where the loss comes from the corner mechanism instead.
 \centering
 \includegraphics[width=\textwidth]{fig/trapezoids.pdf}
 \caption{Trapezoids of minimum width $1$ with base $[0,b]$ and a top of the given length, slid along the base. Blue:
-$E=\zeta$ by Corollary~\ref{cor:G}. Red: $E<\zeta$ by Proposition~\ref{prop:N}, or Proposition~\ref{prop:C} for the
+$E=\zeta$ by Corollary~\ref{cor:G} or~\ref{cor:Gp}. Red: $E<\zeta$ by Proposition~\ref{prop:N}, or Proposition~\ref{prop:C} for the
 triangles (top length $0$). Grey: undecided.}
 \label{fig:trap}
 \end{figure}
 
-For trapezoids (Figure~\ref{fig:trap}), $439$ shapes split into $164$ with $E=\zeta$, $94$ (plus the triangles of
-Proposition~\ref{prop:C}) with $E<\zeta$, and $178$ genuine trapezoids that remain undecided. No shape meets both tests.
+For trapezoids (Figure~\ref{fig:trap}), $439$ shapes split into $203$ with $E=\zeta$ (Corollaries~\ref{cor:G}
+and~\ref{cor:Gp}), $94$ (plus three triangles covered by Proposition~\ref{prop:C}) with $E<\zeta$, and $139$ genuine
+trapezoids that remain undecided. No shape meets both tests.
 In every undecided trapezoid, at the atom rotation only the width strip is tight: the triangle formed by the base and
 the legs has $F\le-0.07$. For the strip the corner state has norm $\cos2\psi<1$. Together with the arc test, this
 suggests that $Z$ is a first-order local minimiser for all of them. This is a heuristic judgement from the tight
@@ -620,6 +627,8 @@ outward normal of the gap.
   413--433.
 \bibitem{panraksa} C.~Panraksa, W.~Wichiramala, Wetzel's sector covers unit arcs, Period.\ Math.\ Hungar.\ 82 (2021),
   213--222.
+\bibitem{schaerwetzel} J.~Schaer, J.~E.~Wetzel, Boxes for curves of constant length, Israel J.\ Math.\ 12 (1972),
+  257--265; see also J.~P.~Jones, J.~Schaer, The worm problem, Univ.\ of Calgary Research Paper No.~100 (1970).
 \bibitem{td} A.~Temerev, A.~Doria, The exact solution of Bellman's lost-in-a-forest problem for the golden gnomon,
   arXiv:2607.24483 (2026).
 \bibitem{zalgaller} V.~A.~Zalgaller, How to get out of the woods? On a problem of Bellman, Mat.\ Prosveshchenie 6

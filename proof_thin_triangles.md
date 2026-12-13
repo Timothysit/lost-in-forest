@@ -590,17 +590,21 @@ L₁ lies strictly between P and Q, at distances x and y from them, with
 - **Thin trapezoids and parallelograms.** Any trapezoid whose two parallel sides are the width lines qualifies when
   the shorter side reaches over a point at distance ≥ 1.526w from both ends of the longer side, and the cot 2ψ
   inequality holds.
-- **Rectangles w × ℓ:** the triangle route needs ℓ ≥ 3.833w, but a rectangle needs no triangle (Corollary G′ below
-  gives ℓ ≥ ζw, and the literature on rectangles goes further).
+- **Rectangles w × ℓ:** the triangle route needs ℓ ≥ 3.833w, but a rectangle needs no triangle: Corollary G′ below
+  gives ℓ ≥ √(ζ² − 1)·w = 2.047w, which is sharp for rectangles.
 - **Strictly convex shapes** (for example ellipses) are not covered, because K ∩ L₁ is a single point.
 - **Thin rhombi** are not covered either: their width lines meet K in sides that are offset along the strip. This is
   consistent with Deng's numerics, in which bent paths beat the strip path for rhombi with angle below 60°.
 
-**Corollary G′ (rectangles).** If K ⊇ a w × ζw rectangle and K has minimum width w, then E(K) = ζw.
-*Proof.* Let Γ have length L < ζw. By Zalgaller's theorem Γ fits in a strip of width w; in that position its extent
-along the strip is at most L < ζw. So Γ fits in the rectangle, hence in K. With E(K) ≤ ζw this gives equality. □
-(For rectangles alone the literature proves more, down to diameter ≥ ζw; see Gerriets–Poole 1974 and Finch–Wetzel
-2004 as cited by T–D. We do not use that here.)
+**Corollary G′ (rectangles).** If K has minimum width w and contains a w × ℓ rectangle with w² + ℓ² ≥ (ζw)², i.e.
+ℓ ≥ √(ζ² − 1)·w = 2.0471w, then E(K) = ζw.
+*Proof.* By the Jones–Schaer criterion (Univ. of Calgary report, 1970; published implicitly in Schaer–Wetzel, Israel
+J. Math. 12 (1972); quoted in Finch–Wetzel 2004, p. 649), an a × b rectangle contains a congruent copy of every path of
+length L iff a² + b² ≥ L² and min(a, b) ≥ L/ζ. With a = w, both hold for every L < ζw. So every path shorter than ζw
+fits in the rectangle, hence in K, and E(K) ≥ ζw. □
+(The weaker case ℓ ≥ ζw has a two-line proof: a path of length L < ζw fits in a strip of width w by Zalgaller's
+theorem, and its extent along the strip is at most L. Finch–Wetzel also note that the threshold √(ζ² − 1) is exact
+for rectangles, where the diagonal ties with Zalgaller's curve.)
 
 **Proposition N (free arc directions; a sufficient condition for E(K) < ζw).** Let K be a convex polygon of minimum
 width w = 1, with outward normal n_b of a side realising the width, and let Z be Zalgaller's curve in its own frame.
@@ -634,18 +638,18 @@ orientation (0.0005° grid, exact support functions) and saves 1.4·10⁻⁵. Th
 
 *Trapezoid map (trapezoid_map.py).* Trapezoids (0,0), (b,0), (x₂,1), (x₁,1) of minimum width 1, with
 b ∈ {2.5, …, 7}, top length 0–2.2 and the top slid along the base (439 shapes):
-- Corollary G proves E = ζ for 164 of them.
+- Corollary G or G′ proves E = ζ for 203 of them (39 of these via the rectangle criterion, tops of length 2.2).
 - Proposition N proves E < ζ for 94.
 - No shape satisfies both, as it must be.
-- 181 are undecided. Most are of two kinds:
+- 142 are undecided: 3 triangles (Proposition C applies, so E < ζ) and 139 genuine trapezoids. Most are of two kinds:
   - some inscribed triangle meets the arc condition max(α, β) ≤ 2φ but none meets the corner condition. This is the
     trapezoid analogue of Proposition C, which is not yet proved for polygons;
   - short shapes (b ≤ 3.5) or tops near one end, where Z is not free but other paths (diagonals, bent paths) may win
-    globally, or the rectangle literature may apply.
+    globally.
 
 **No polygon analogue of Proposition C at first order (atom_check.py).** Proposition C needs a circuit that is tight
 for Z at the atom orientation (AB on a width line) and whose corner state has |X| > 1. In a triangle that circuit is
-the triangle itself. In every one of the 178 undecided genuine trapezoids (top length > 0), the only tight circuit
+the triangle itself. In every one of the undecided genuine trapezoids (top length > 0), the only tight circuit
 there is the width strip: the triangle circuit formed by the base and the two legs has F ≤ −0.07, for Z and for its
 mirror. For the strip, the corner state is X = (−cos 2ψ, 0), of norm cos 2ψ < 1. So no corner deformation shortens
 Z to first order. Together with the arc test (at every arc normal at least one of the two width orientations is not

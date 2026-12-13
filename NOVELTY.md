@@ -76,3 +76,9 @@ Reference details verified for paper/main.tex: Besicovitch 1965 (Math. Gaz. 49, 
 (Geom. Dedicata 123, 79–88), Movshovich–Wetzel 2011 (J. Combin. 2, 413–433), Movshovich 2012 (Geom. Dedicata 159,
 99–107), Alexander–Wetzel–Wichiramala (title "The Λ-property of a simple arc"), Temerev–Doria (Alexander Temerev and
 Alessio Doria), Deng (Zhipeng Deng; full titles).
+
+**Finch–Wetzel 2004 read directly (2026-12-13, user-supplied JSTOR copy).** p. 650: "Nothing seems to be known
+concerning the escape problem for nonequilateral triangles." Its rectangle section (p. 649) gives E = ζ for 1 × r
+rectangles with r ≥ √(ζ² − 1) ≈ 2.0471, via the Jones–Schaer criterion (Univ. Calgary report 1970; Schaer–Wetzel,
+Israel J. Math. 12 (1972)). That criterion is now used in Corollary G′, which moves 39 trapezoids of the §11 map from
+"undecided" to E = ζ. Verdict unchanged: no prior triangle result.
