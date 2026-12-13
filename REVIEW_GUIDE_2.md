@@ -51,8 +51,10 @@ v₁ = −λ₁d₁ + w·e_y and v₂ = λ₂d₂ + w·e_y.
      - that `h()` is the exact support function of Zalgaller's curve;
      - the Lipschitz constants, in particular |∂p/∂α| ≤ 1/sin²(α+β) and sin(α+β) ≥ sin 2ψ on the region;
      - that enlarging the Z₀ membership test by the cell half-widths really covers every point in a cell.
-   - The arithmetic is floating point; the margin is 0.0288 against a target of 0.02. Say if you think interval
-     arithmetic is needed. I am redoing it in interval arithmetic now.
+   - The float version has margin 0.0288 against a target of 0.02. It is now also certified in interval arithmetic
+     (`corner_slack_iv.py`, python-flint arb): all 207,310 boxes pass, and a negative control at target 1.15 fails.
+     Please check `h_low()`: every point it uses must lie in conv Γ, and the whole-arc support must be used only
+     when the angle ball lies inside the arc's normal range.
 6. **Conclusion.** Is the three-case split exhaustive?
    - |t + 90°| ≤ ψ;
    - some direction of t lies in Z₀;
