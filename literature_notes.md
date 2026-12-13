@@ -1,0 +1,58 @@
+# Literature notes: Bellman's lost-in-a-forest problem (state as of Dec 2026)
+
+PDFs were read from arXiv; most are recent preprints (unrefereed). E(K) = shortest escape length.
+Escape test used everywhere: a path escapes iff no congruent copy of it fits in int K. For a triangle with
+base angles a, b this reduces to one support-function inequality:
+`sin b·h(t+π+a) + sin a·h(t+π−b) + sin(a+b)·h(t) ≥ sin a·sin b` for all t.
+
+## Exact, proved
+- Disk; strip (Zalgaller, ζ = 2.27829164144); "fat" shapes (answer = diameter: square, regular n≥4, many
+  rectangles, sectors ≥60°); long rectangles (scaled strip answer).
+- Equilateral triangle: Besicovitch zigzag √(27/28) (Coulton–Movshovich 2006). Canel 2609.31352 still calls it
+  open, but cites no source more recent than 2004.
+- Isosceles, base angle in [45°, 60°]: Besicovitch zee (Movshovich–Wetzel 2011, Movshovich 2012).
+- **Golden gnomon** (isosceles, 36° base angles): C = 1.282676025459..., a 7-piece path made of segments and
+  circular arcs ("Tunnel" type). Temerev–Doria 2607.24483. Proof method: "balanced support calibration" plus a
+  rigidity argument; finite certificates checked in Lean 4 (github.com/atemerev/gnomon).
+  The rigidity step is tuned to this one angle (it needs C < 1.29). Remark 4.6: the calibration engine works for
+  any triangle, but the source measure and the rigidity step must be redone for each new angle.
+  Their numerical continuation of the isosceles family (not proved):
+  - Besicovitch zee down to ~42.29°;
+  - Tunnel regime from 42.29° down to 27.6°;
+  - below ~27.6° it merges tangentially into the scaled Zalgaller curve.
+
+## Numerical only (no certificates)
+- All triangles, 5° grid (Deng 2608.01393): polylines of at most 6 segments, local optimizer, results given only
+  as pictures and a density plot (no tables).
+- Quadrilaterals (Deng 2611.36757): rectangles, rhombi (bent paths beat strip/diagonal below 60°),
+  parallelograms, trapezoids, non-convex shapes. Polylines only; orientations checked on a grid.
+- Deng's TSPN framework (2412.10686, 2606.13987):
+  - proved: discrete optima L*_m increase to L*, so each L*_m is a lower bound;
+  - **never run to give a certified number for any open case**;
+  - the "repair operator" needed for two-sided certificates is never constructed.
+- Strip revisit (Deng 2607.18563): numerical reproduction of 2.27829, not an independent proof.
+
+## Certified lower bounds (not tight)
+- Isosceles triangle with tan β = 766/197 (β ≈ 75.58°): E ≥ 0.96716 (Deng 2609.04591), which gives a worm cover
+  of area 0.257884. Gibbs's numerical path for this triangle suggests 0.257856.
+- 30-60-90 triangle (Wichiramala–Panraksa 2606.14625):
+  - E ≥ 1.0048 at their scaling, for simple arcs only; the true value lies in [1.0048, diameter 1.1031];
+  - method: case tree over contact orders, a convex SOCP per case, repaired dual certificates;
+  - code: github.com/chatchawanpan-dev/wetzel-triangle-computation.
+- Keller 2609.21968: a quadrilateral K with E(K) ≥ 1, so convex Moser worm constant **0.239 ≤ α ≤ 0.24633**.
+  - Fully verified in the Lean kernel (github.com/ethan-keller/moser-worm-improved-bounds).
+  - The upper-bound proof is in effect a general certified lower-bound method for E of a convex polygon:
+    support inequalities at finitely many orientations, a contact-order case tree, and an LP-found prefix-sum
+    ledger.
+  - This beats every triangle cover, so triangles no longer matter for the Moser upper bound.
+
+## Explicitly open (as stated in the papers)
+- Isosceles triangles below 45°, apart from 36°; every non-isosceles triangle (no proofs at all).
+- Rigorous optimality for any quadrilateral beyond the fat/rectangle cases.
+- 3D: the "any start" open variant and the closed variant starting from the origin ("not found", Deng 2606.13987).
+- Computability (Canel 2609.31352): how to parameterize efficiently for convex forests; non-unique optima.
+- Average-case (expected) escape distance: no recent paper touches it.
+
+## Sociology
+Almost all of this was produced Jun–Nov 2026 with heavy AI assistance (Claude, GPT, Lean). The area is moving
+fast, so expect overlap within weeks.
