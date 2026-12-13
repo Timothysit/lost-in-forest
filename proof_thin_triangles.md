@@ -228,7 +228,9 @@ The gnomon is symmetric and our triangle need not be, so every use of reflection
 - **Lean 4 (lean/, Mathlib, Lean v4.37.0-rc2): compiled, no `sorry`.**
   - `LIF.five_point_exclusion` proves the §6 exclusion in trig-free k-space form. For all real kL, kR ≥ 1.52 with
     kL·kR − 1 ≥ 0.69(kL + kR), every z with h ≤ 0.95, and all 14 exceptional orders, the chain is longer than 2.29.
-    Its axioms are the standard three plus the `native_decide` evaluation of the finite check.
+    `LIF.five_point_exclusion_kernel` (lean/LeanCert/Kernel.lean) does the finite check entirely in the kernel
+    (`decide +kernel`, 27 chunks, about 17 min): **it uses only the standard axioms propext, Classical.choice and
+    Quot.sound; no `native_decide`.** A faster `native_decide` variant, `five_point_exclusion`, is also kept.
   - The soundness chain uses only the standard axioms: Cauchy–Schwarz per chord, affinity, the closed-form domain
     minimum, the corner lemma for k-boxes, the ℚ→ℝ cast, and coverage, including the unbounded tail.
   - `Identities.lean` proves (I1) and (I2) from the cubic, the corner identity, the corner-state identity and the

@@ -44,12 +44,12 @@ theorem triv_bound (o : Ord5) (q : Q4 ℝ) (kL kR : ℝ) (z : Vars ℝ) (hz : Do
   have e3 : S * (1 - Hq) ≤ (kL + kR) * (1 - Hq) := mul_le_mul_of_nonneg_right hS (by linarith)
   nlinarith
 
-theorem five_point_exclusion_of_check (hc : checkAll = true) (kL kR : ℝ)
+theorem five_point_exclusion_of_facts (hcov : CoverProp (C1 :: Ktail) boxes)
+    (hbox : boxes.all (kindOK orders) = true) (htn : trivNormsOK = true)
+    (hlast : Zq < (Kmax + C1) * (1 - Hq)) (hne : Ktail ≠ []) (hH : Hq < 1) (kL kR : ℝ)
     (hL : (C1 : ℝ) ≤ kL) (hR : (C1 : ℝ) ≤ kR) (hreg : (C2 : ℝ) * (kL + kR) ≤ kL * kR - 1)
     (o : Ord5) (ho : o ∈ orders) (z : Vars ℝ) (hz : Dom (Hq : ℝ) z) :
     (Zq : ℝ) < chain o kL kR z := by
-  simp only [checkAll, Bool.and_eq_true, decide_eq_true_eq] at hc
-  obtain ⟨⟨⟨⟨⟨hcov, hbox⟩, htn⟩, hlast⟩, hne⟩, hH⟩ := hc
   have hC1 : (0 : ℝ) ≤ C1 := by norm_num [C1]
   have hC12 : (C2 : ℝ) ≤ C1 := by norm_num [C1, C2]
   have hHr : (Hq : ℝ) < 1 := by exact_mod_cast hH
@@ -70,10 +70,7 @@ theorem five_point_exclusion_of_check (hc : checkAll = true) (kL kR : ℝ)
     obtain ⟨tL, tR⟩ := tail
     obtain ⟨a, ha, haL, haU⟩ := cover_aux Ktail C1 kL (by simpa using hne) hL (by simpa [Kmax] using tL)
     obtain ⟨b, hb, hbL, hbU⟩ := cover_aux Ktail C1 kR (by simpa using hne) hR (by simpa [Kmax] using tR)
-    have hab := List.all_eq_true.1 (List.all_eq_true.1 hcov a ha) b hb
-    obtain ⟨e, he, hmatch⟩ := List.any_eq_true.1 hab
-    simp only [Bool.and_eq_true, decide_eq_true_eq] at hmatch
-    obtain ⟨⟨⟨e1, e2⟩, e3⟩, e4⟩ := hmatch
+    obtain ⟨e, he, e1, e2, e3, e4⟩ := hcov a ha b hb
     have hk := List.all_eq_true.1 hbox e he
     rw [← e1] at haL
     rw [← e2] at haU
@@ -105,6 +102,15 @@ theorem five_point_exclusion_of_check (hc : checkAll = true) (kL kR : ℝ)
       obtain ⟨hco, hcert⟩ := hc
       rw [← hco] at hcert ⊢
       exact certOK_sound c.1 c.2 e.l1 e.u1 e.l2 e.u2 hcert kL kR haL haU hbL hbU z hz
+
+theorem five_point_exclusion_of_check (hc : checkAll = true) (kL kR : ℝ)
+    (hL : (C1 : ℝ) ≤ kL) (hR : (C1 : ℝ) ≤ kR) (hreg : (C2 : ℝ) * (kL + kR) ≤ kL * kR - 1)
+    (o : Ord5) (ho : o ∈ orders) (z : Vars ℝ) (hz : Dom (Hq : ℝ) z) :
+    (Zq : ℝ) < chain o kL kR z := by
+  simp only [checkAll, Bool.and_eq_true, decide_eq_true_eq] at hc
+  obtain ⟨⟨⟨⟨⟨hcov, hbox⟩, htn⟩, hlast⟩, hne⟩, hH⟩ := hc
+  exact five_point_exclusion_of_facts (coverOK_sound _ _ hcov) hbox htn hlast hne hH kL kR hL hR hreg
+    o ho z hz
 
 /-- The global finite check, run by the compiler. -/
 theorem checkAll_true : checkAll = true := by native_decide

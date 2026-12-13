@@ -123,6 +123,41 @@ def coverOK (L : List ℚ) (boxes : List Box) : Bool :=
   (ivs L).all fun a => (ivs L).all fun b =>
     boxes.any fun e => decide (e.l1 = a.1) && decide (e.u1 = a.2) && decide (e.l2 = b.1) && decide (e.u2 = b.2)
 
+/-- The coverage property used by the main proof. -/
+def CoverProp (L : List ℚ) (boxes : List Box) : Prop :=
+  ∀ a ∈ ivs L, ∀ b ∈ ivs L, ∃ e ∈ boxes, e.l1 = a.1 ∧ e.u1 = a.2 ∧ e.l2 = b.1 ∧ e.u2 = b.2
+
+theorem coverOK_sound (L : List ℚ) (boxes : List Box) (h : coverOK L boxes = true) :
+    CoverProp L boxes := by
+  intro a ha b hb
+  have hab := List.all_eq_true.1 (List.all_eq_true.1 h a ha) b hb
+  obtain ⟨e, he, hm⟩ := List.any_eq_true.1 hab
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hm
+  obtain ⟨⟨⟨e1, e2⟩, e3⟩, e4⟩ := hm
+  exact ⟨e, he, e1, e2, e3, e4⟩
+
+/-- All (interval, interval) pairs, row-major. -/
+def pairs (L : List ℚ) : List ((ℚ × ℚ) × (ℚ × ℚ)) := (ivs L).flatMap fun a => (ivs L).map fun b => (a, b)
+
+def boxKey (e : Box) : (ℚ × ℚ) × (ℚ × ℚ) := ((e.l1, e.u1), (e.l2, e.u2))
+
+/-- Cheap coverage check: the boxes are exactly the interval pairs, in row-major order. -/
+def coverOK2 (L : List ℚ) (boxes : List Box) : Bool := decide (pairs L = boxes.map boxKey)
+
+theorem coverOK2_sound (L : List ℚ) (boxes : List Box) (h : coverOK2 L boxes = true) :
+    CoverProp L boxes := by
+  intro a ha b hb
+  simp only [coverOK2, decide_eq_true_eq] at h
+  have hmem : (a, b) ∈ pairs L := by
+    simp only [pairs, List.mem_flatMap, List.mem_map]
+    exact ⟨a, ha, b, hb, rfl⟩
+  rw [h, List.mem_map] at hmem
+  obtain ⟨e, he, hk⟩ := hmem
+  simp only [boxKey, Prod.mk.injEq] at hk
+  obtain ⟨h1, h2⟩ := hk
+  subst h1 h2
+  exact ⟨e, he, rfl, rfl, rfl, rfl⟩
+
 /-- Every point of `[a, last]` lies in a consecutive interval of `a :: L`. -/
 theorem cover_aux : ∀ (L : List ℚ) (a : ℚ) (x : ℝ), L ≠ [] → (a : ℝ) ≤ x → x ≤ (L.getLastD a : ℝ) →
     ∃ p ∈ ivs (a :: L), (p.1 : ℝ) ≤ x ∧ x ≤ p.2
