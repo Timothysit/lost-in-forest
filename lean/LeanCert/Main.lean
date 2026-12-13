@@ -58,7 +58,7 @@ theorem five_point_exclusion_of_check (hc : checkAll = true) (kL kR : ℝ)
   -- the trivial certificate for this order
   have hpn : normOK p.2.q0 && normOK p.2.q1 && normOK p.2.q2 && normOK p.2.q3 = true :=
     List.all_eq_true.1 htn p hp
-  simp only [Bool.and_eq_true] at hpn
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hpn
   obtain ⟨⟨⟨t0, t1⟩, t2⟩, t3⟩ := hpn
   by_cases tail : (Kmax : ℝ) < kL ∨ (Kmax : ℝ) < kR
   · -- far tail: kL + kR > Kmax + C1
@@ -75,8 +75,10 @@ theorem five_point_exclusion_of_check (hc : checkAll = true) (kL kR : ℝ)
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hmatch
     obtain ⟨⟨⟨e1, e2⟩, e3⟩, e4⟩ := hmatch
     have hk := List.all_eq_true.1 hbox e he
-    rw [← e1, ← e2] at haL haU
-    rw [← e3, ← e4] at hbL hbU
+    rw [← e1] at haL
+    rw [← e2] at haU
+    rw [← e3] at hbL
+    rw [← e4] at hbU
     cases hkind : e.kind with
     | empty =>
       simp only [kindOK, hkind, Bool.and_eq_true, decide_eq_true_eq] at hk
