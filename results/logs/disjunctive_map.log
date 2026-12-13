@@ -1,0 +1,14 @@
+139 undecided genuine trapezoids; ledger stays in the unit disc (non-low convex paths) for 21
+top length >= zeta - 2 = 0.2783 (low convex paths excluded by Lemma L) for 139
+  b=2.5 l=0.8 x1=0.000 legs (90.0, 30.5) H1=1.471 worst |R| 1.12556
+  b=2.5 l=0.8 x1=1.700 legs (30.5, 90.0) H1=1.471 worst |R| 1.12556
+  b=2.5 l=1.5 x1=0.000 legs (90.0, 45.0) H1=2.500 worst |R| 1.12556
+  b=2.5 l=1.5 x1=1.000 legs (45.0, 90.0) H1=2.500 worst |R| 1.12556
+  b=2.5 l=1.5 x1=0.083 legs (85.2, 47.5) H1=2.500 worst |R| 1.12414
+  b=2.5 l=1.5 x1=0.917 legs (47.5, 85.2) H1=2.500 worst |R| 1.12414
+  b=2.5 l=0.8 x1=0.142 legs (81.9, 32.7) H1=1.471 worst |R| 1.12315
+  b=2.5 l=0.8 x1=1.558 legs (32.7, 81.9) H1=1.471 worst |R| 1.12315
+  b=2.5 l=1.5 x1=0.167 legs (80.5, 50.2) H1=2.500 worst |R| 1.12278
+  b=2.5 l=1.5 x1=0.833 legs (50.2, 80.5) H1=2.500 worst |R| 1.12278
+  b=2.5 l=1.5 x1=0.250 legs (76.0, 53.1) H1=2.500 worst |R| 1.12154
+  b=2.5 l=1.5 x1=0.750 legs (53.1, 76.0) H1=2.500 worst |R| 1.12154

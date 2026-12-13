@@ -755,3 +755,36 @@ So the disjunctive calibration proves nothing new yet. What remains is convex pa
 is below w. They escape the leg triangle at both atom rotations. The §12 competitors suggest such paths cost about
 (H₁ − 1)·ζ extra, but this calibration does not capture that. A separate argument for this class, for example a
 calibration that does not use the strip measure, is the missing piece, together with the non-convex (rigidity) part.
+
+## 13. Progress on Conjecture T (convex paths) [A + N]
+
+Setting: a trapezoid K of minimum width 1 whose width lines carry the base (length b) and the top (length l), with
+leg triangle T₁ (base angles α₁, β₁, height H₁; b = cot α₁ + cot β₁ + l). Split the convex escape paths by their
+height over their own chord FT (equivalently, their width across the gap normal).
+
+**Lemma L (low paths; elementary).** A convex escape path of height < 1 over its chord has length ≥ 2 + l.
+*Proof.* Put the chord on the x-axis with the path above it. At the rotation that puts the chord on the base line the
+path fits in the width strip, so it must escape T₁ there:
+p·h(90° + α₁) + q·h(90° − β₁) ≥ H₁ (h(−90°) = 0). Let L and R be points of the path attaining these two support
+values. With κ = p sin α₁ = q sin β₁ = sin α₁ sin β₁ / sin(α₁ + β₁) and p cos α₁ + q cos β₁ = 1, this reads
+κ(x_R − x_L) ≥ H₁ − p cos α₁·y_L − q cos β₁·y_R. The path runs from F through L and R (in some order) to T, with F and T
+on the x-axis, so its length is at least y_L + |LR| + y_R ≥ y_L + y_R + (x_R − x_L)
+≥ (1 − cot α₁)·y_L + (1 − cot β₁)·y_R + H₁/κ. When α₁, β₁ < 45° both coefficients are negative, so with y ≤ 1 the
+minimum is at y_L = y_R = 1, giving 2 − cot α₁ − cot β₁ + H₁(cot α₁ + cot β₁) = 2 + b − cot α₁ − cot β₁ = 2 + l. □
+(The branch-and-bound relaxation in scripts/polygons/low_chord_bound.py returns exactly 2 + l on four trapezoids.)
+So low paths are no threat once **l > ζ − 2 = 0.2783**, which matches the empirical threshold of Conjecture T. For a
+leg angle ≥ 45° the same argument gives a bound with y = 0 on that side.
+
+**Non-low paths: the disjunctive calibration (scripts/polygons/disjunctive_map.py, results/logs/disjunctive_map.log).**
+If the path has width ≥ 1 across the gap normal, the atom stays on the strip and only the arc sources can switch to
+the leg triangle. Worst ledger state over all switching sets, minimised over one global choice of T₁ rotation and the
+mirror frame, on all 139 undecided genuine trapezoids:
+- ≤ 1 (to grid accuracy, 1 + 5·10⁻⁴) for 27 of them, mostly tops near the centre, for b from 2.5 to 7;
+- above 1 for the other 112 (worst 1.126, right-angled trapezoids). The optimiser finds nothing below ζ for the ones
+  tried (ratios 1.0002, 1.0012 and 1.0052), so the calibration rather than the claim seems to fail there; a policy
+  that chooses the T₁ rotation per source, after the switching set is known, may do better.
+
+**Status.** For the 27 trapezoids above, every convex escape path has length ≥ ζ, with the non-low part still
+numerical. Remaining for a proof of Conjecture T on them: (1) a rigorous version of the non-low ledger bound, in the
+block style of §4; (2) the non-convex case, i.e. a rigidity argument for K in place of T (Λ-gap, placements and a
+five-point exclusion with the disjunctive escape condition); (3) extending the ledger to off-centre tops.
