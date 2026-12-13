@@ -1,0 +1,9 @@
+b=3.5 l=0.3: legs 32.01, H1=1.0938: worst|R| atom-strip 1.00000; atom-switched best 1.04071 (theta=1.0, f=0.50)
+b=3.5 l=0.8: legs 36.53, H1=1.2963: worst|R| atom-strip 1.00000; atom-switched best 1.04071 (theta=1.0, f=0.50)
+b=3.0 l=0.8: legs 42.27, H1=1.3636: worst|R| atom-strip 1.00000; atom-switched best 1.11883 (theta=1.0, f=0.50)
+b=3.9 l=0.8: legs 32.83, H1=1.2581: worst|R| atom-strip 1.00000; atom-switched best 0.99264 (theta=1.0, f=0.50)
+--- anatomy: arcs on strip, atom on T1a (b=3.5, l=0.3)
+f=0.0: max 1.66265 at absolute direction 163.41 (R direction 260.0)
+f=0.5: max 1.04071 at absolute direction 58.02 (R direction 180.0)
+f=1.0: max 1.66265 at absolute direction -16.44 (R direction 100.0)
+reference (atom on strip): 1.000000030252841

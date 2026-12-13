@@ -731,3 +731,23 @@ genuinely disjunctive one, using the strip at some orientations and the leg tria
 The family is restrictive (symmetric, with tangent segments and unit arcs), so a richer family could still find
 gains. The natural next steps are an asymmetric family for off-centre tops, and a certified lower-bound search
 (branch over orientations and circuits) for one or two undecided trapezoids.
+
+**A first attempt at a lower bound: the disjunctive calibration (disjunctive_ledger.py; convex paths only).**
+For a trapezoid K = S ∩ T₁ (width strip S, leg triangle T₁ of height H₁), escape at each rotation means escaping S or
+T₁. Take the strip measure ν. At each source direction t, an escaping path either has width ≥ 1 across t, so the
+strip inequality holds, or it fits in S at both rotations that put t on a width line. Then it escapes T₁ at both,
+and the T₁ inequality divided by H₁ holds, with the same right-hand side 1. Integrating against ν again gives total
+ζ, whichever option the path takes at each t. The lower bound len ≥ ζ follows if the angular ledger stays in the unit
+disc for every switching set. The worst case over switching sets is computed exactly, position by position, as
+max over e of Σ_s max(option values).
+- If the path has width ≥ 1 across the atom direction (the gap normal), the ledger stays in the unit disc for every
+  switching pattern on the arcs, in all four trapezoids tested (b = 3.5, l = 0.3 and 0.8; b = 3.0, l = 0.8;
+  b = 3.9, l = 0.8). So for convex paths of this kind the bound ζ holds, numerically.
+- If the atom switches to T₁, the best choice found (which T₁ rotation to use, and how to split the gap atom) still
+  reaches |R| = 1.041 for b = 3.5 and 1.119 for b = 3.0, l = 0.8. It stays below 1 only for b = 3.9, l = 0.8, a shape
+  Corollary G already covers.
+
+So the disjunctive calibration proves nothing new yet. What remains is convex paths whose height over their own chord
+is below w. They escape the leg triangle at both atom rotations. The §12 competitors suggest such paths cost about
+(H₁ − 1)·ζ extra, but this calibration does not capture that. A separate argument for this class, for example a
+calibration that does not use the strip measure, is the missing piece, together with the non-convex (rigidity) part.
