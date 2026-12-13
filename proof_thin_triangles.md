@@ -789,3 +789,32 @@ mirror frame, on all 139 undecided genuine trapezoids:
 numerical. Remaining for a proof of Conjecture T on them: (1) a rigorous version of the non-low ledger bound, in the
 block style of §4; (2) the non-convex case, i.e. a rigidity argument for K in place of T (Λ-gap, placements and a
 five-point exclusion with the disjunctive escape condition); (3) extending the ledger to off-centre tops.
+
+**Step (1) of the status list: towards a rigorous non-low ledger bound (scripts/polygons/lemma_d_check.py,
+results/logs/lemma_d_check.log).**
+
+*Structure.* For the strip-only family the ledger state lies exactly on the unit circle for every walk position from
+−16.6° to 196.6° (it is the unit tangent of Zalgaller's curve), and strictly inside elsewhere. So the bound has to be
+proved with zero slack on that range; a plain grid-plus-Lipschitz certificate cannot do it.
+
+**Lemma D (rigorous).** Let |R| = ρ ≤ 1 and let δ_s be the changes caused by switching the sources s, with sizes
+n_s = |δ_s| and inward cosines c_s = −R·δ_s/(ρ n_s). Put N(μ) = Σ_{c_s ≤ μ} n_s. If for every λ
+  Φ(λ) := N(λ)² − 2ρ Σ_{c_s ≤ λ} c_s n_s ≤ 1 − ρ²,
+then |R + Σ_{s∈W} δ_s| ≤ 1 for every switching set W. A sufficient pointwise form is N(μ) ≤ ρμ for all μ.
+*Proof.* |R + Δ|² ≤ ρ² − 2ρ Σ_W c_s n_s + (Σ_W n_s)², by |Δ| ≤ Σ_W n_s. For a fixed value of Σ_W n_s the right side is
+largest when W takes the sources of smallest c first, so its maximum over W is ρ² + max_λ Φ(λ). Finally
+Φ(λ) = 2∫₀^λ (N(μ) − ρμ) dN(μ), which is ≤ 0 if N(μ) ≤ ρμ. □
+
+*Near tangency.* A switched source t pulls the state inward by m(1 − 1/H₁)·sin(θ − t) just after the position θ
+passes t, so for small μ these sources give N(μ) = (1 − 1/H₁)·arcsin(μ) ≤ μ: the condition holds at the tangency
+for every trapezoid, because 1/H₁ > 0.
+
+*Numerical check.* With the policy and mirror frame chosen per trapezoid, Lemma D's condition holds on **19 of the
+27** trapezoids: on the unit-circle range every switch points inward and sup N(μ)/μ ≤ 0.71 for μ ≥ 0.002 (≤ 0.49
+for the base-3.5 ones), and Φ ≤ 1 − ρ² elsewhere. The other 8 pass the exact worst-case computation but not Lemma D,
+whose triangle inequality loses too much there.
+
+*What remains for a certificate on the 19.* An interval-arithmetic version of this check: on cells of walk positions,
+upper bounds for N(μ) from source cells (the changes δ_s are piecewise trigonometric in s and θ, in closed form), a
+μ-grid using the factor-1.4 margin, and the closed-form tangency bound below μ = 0.002. Then the non-convex case
+(step (2)) remains.
