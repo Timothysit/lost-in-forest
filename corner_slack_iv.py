@@ -50,7 +50,11 @@ POINTS = [polar(P) for P in [A, C] + ENDS]          # B = origin contributes 0 (
 
 
 def ball(lo, hi):
-    return arb((lo + hi) / 2, (hi - lo) / 2 * (1 + 1e-12) + 1e-300)
+    """Smallest arb ball containing the float interval [lo, hi] (floats are exact dyadics; no float rounding)."""
+    a, b = arb(lo), arb(hi)
+    bl = a.union(b)
+    assert bl.contains(a) and bl.contains(b)
+    return bl
 
 
 def lower(x):
@@ -70,8 +74,9 @@ def h_low(th, th_lo, th_hi):
     mid = (th_lo + th_hi) / 2
     k = math.floor((mid - phi_f) / (2 * pi))             # shift so the midpoint is in [phi, phi + 2pi)
     m0 = mid - 2 * pi * k
-    nu_b = min(max(m0, f(BARC[0])), f(BARC[1]))
-    nu_a = min(max(m0, f(AARC[0])), f(AARC[1]))
+    # clamp strictly inside the arcs' normal ranges, so u(nu_b) and A + u(nu_a) are points of the arcs themselves
+    nu_b = min(max(m0, f(BARC[0]) + PAD), f(BARC[1]) - PAD)
+    nu_a = min(max(m0, f(AARC[0]) + PAD), f(AARC[1]) - PAD)
     cands.append((th - arb(nu_b)).cos())                                  # point u(nu_b) of the B-arc
     PA = add(A, u(arb(nu_a)))
     ra, aa = polar(PA)
@@ -132,8 +137,8 @@ def certify_box(args):
             continue
         val = F_low(t0, t1, x0, x1, y0, y1)
         checked += 1
-        margin = float((val - 1 - ETA0).lower())
-        if margin >= 0:
+        margin = float((val - 1 - ETA0).lower())          # for reporting only
+        if val > 1 + ETA0:                                 # arb strict predicate: certainly greater
             worst = margin if worst is None else min(worst, margin)
             continue
         if depth >= 12:

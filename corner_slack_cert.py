@@ -1,4 +1,7 @@
-"""Certified slack lemma for Proposition C (corner-boundary sharpness).
+"""(Superseded by the interval-arithmetic corner_slack_iv.py. Known nit: cells straddling alpha+beta = 2psi
+use sin(alpha+beta) slightly below sin(2psi) in Pmax; negligible against the margin.)
+
+Certified slack lemma for Proposition C (corner-boundary sharpness).
 
 Claim: for all (alpha, beta) in R = {alpha, beta in [2psi - 2phi, 2phi], alpha + beta >= 2psi} and all t with
 |t + 90deg| >= psi (mod 360) such that one of t, t+pi+alpha, t+pi-beta lies (mod 2pi) in

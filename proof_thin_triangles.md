@@ -1,4 +1,4 @@
-# Thin triangles escape like strips: proof (2026-12-13; draft, revised after the first independent review)
+# Thin triangles escape like strips: proof (2026-12-13; revised after two independent reviews)
 
 **Theorem A.** Let T be a triangle whose longest side has end angles α, β, and let w be its minimum width (the
 altitude onto the longest side). If
@@ -326,6 +326,15 @@ constructions (frontier and runs) select a valid Λ-gap in every case, and brute
 
 ## 8. Status
 
+**Second independent review (REVIEW_NOTES_2.md, 2026-12-13).**
+- Scope: Propositions C and S, Lemma A.6′ and Lambda.lean, the T–D A.4–A.7 audit, and the round-1 fixes.
+- Verdict: all items ✔.
+- Every fix has been applied:
+  - the typo in Prop. S case 3 (θ ≡ t + π);
+  - hardening of corner_slack_iv.py: exact arb balls via `union`, the arb strict predicate for certification, and
+    arc points clamped strictly inside the arcs. Re-run: 207,310 boxes certified, worst margin 7.8·10⁻⁷ above 1.02;
+  - the q < 1 justification in Prop. C, step 1.
+
 **First independent review (REVIEW_NOTES.md, 2026-12-13).**
 - Verdicts: ✔ on A2, A3, A5, A6, B and C2.
 - Every fix has been applied:
@@ -419,7 +428,7 @@ facts are used:
 - By (W) with A, B: F(t) ≥ sec φ · cos θ ≥ sec φ · min(cos(φ − α + ε), cos(φ − α)) > 1.
 
 **Case 3: t + π − β ∈ I.**
-- The width direction is θ ≡ t ∈ (φ + β, φ + β + ε) ⊂ (3φ, 90°) ⊂ (90° − 2ψ, 90°), using 3φ = 49.9° > 90° − 2ψ =
+- The width direction is θ ≡ t + π ∈ (φ + β, φ + β + ε) ⊂ (3φ, 90°) ⊂ (90° − 2ψ, 90°), using 3φ = 49.9° > 90° − 2ψ =
   34.9° and φ + β + ε < 90°.
 - By (W) with C, B: F(t) ≥ tan ψ cos θ + sin θ = sec ψ · sin(θ + ψ).
 - Here θ + ψ ∈ (90° − ψ, 90° + ψ), so sin(θ + ψ) > cos ψ. Hence F(t) ≥ sec ψ · min over θ̄ ∈ {φ+β, φ+β+ε} of
@@ -463,7 +472,8 @@ it, just outside, with E(T) < ζ·w. So neither constraint can be weakened.
 - Hence X·d₁ = 1 − κ₁ and X·d₂ = 1 − κ₂.
 - By the corner identity of §4, |X| > 1 ⇔ α + β > 2ψ.
 - Write X = λ₁d₁ + λ₂d₂. Solving gives λ₂ = (qμ/2)(sin β / cos 2ψ + cos β / sin 2ψ) > 0 and
-  λ₁ = 1 − q·cos(2ψ + β)/cos 2ψ > 1 − q > 0. The last step uses 2ψ + β ≤ 2ψ + 2φ = 88.3° < 90°.
+  λ₁ = 1 − q·cos(2ψ + β)/cos 2ψ > 1 − q > 0. This uses 2ψ + β ≤ 2ψ + 2φ = 88.3° < 90°, so 0 < cos(2ψ + β) < cos 2ψ,
+  and q = sin α / sin(α + β) < 1 because α < α + β ≤ 4φ ≈ 66.5° < 90°.
 
 **Step 2: the deformation.**
 - Fix η = |X|(|X| − 1)/(4μ) > 0 and set
