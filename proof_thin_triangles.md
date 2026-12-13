@@ -36,7 +36,7 @@ certificates).
   - (I2) ⟺ 4(1 − s²) − 1 = 2s(5 − 4s²) ⟺ 8s³ − 4s² − 10s + 3 = 0.
   - (I1) ⟺ 8c² = (2s + 1)(4c² + 1) ⟺ the same cubic.
   - The given formula for sin φ is the trigonometric solution of this cubic for its root in (0, 1/2): sin φ = 0.28600.
-    The cubic's roots are −1.03, 0.286 and 1.24.
+    The cubic's roots are −1.043, 0.286 and 1.257.
 
 ## 1. Upper bound [A]
 T lies inside a strip of width w, so anything that escapes the strip escapes T. Hence E(T) ≤ ζw.
