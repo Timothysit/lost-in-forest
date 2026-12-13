@@ -8,9 +8,12 @@ altitude onto the longest side). If
 then E(T) = ζ·w, and Zalgaller's strip curve scaled by w is a shortest escape path. Here
 φ = arcsin(1/6 + (4/3)·sin(arcsin(17/64)/3)), tan ψ = sec φ / 2, and ζ = 2.27829164…
 
-Numerical tests and first-order perturbation analysis indicate that both constraints are sharp: just outside either
-boundary, local deformations appear to shorten the scaled Zalgaller curve (thin_triangle_notes.md; corner_test.py,
-onset_scan.py). Sharpness is not part of Theorem A and is not proved here.
+**Sharpness.**
+- The arc constraint max(α, β) ≤ 2φ is sharp, and this is proved in §9 (Proposition S): for
+  0 < α < 2φ < β < 90° − φ, the scaled Zalgaller curve can be strictly shortened, so E(T) < ζ·w.
+- For the corner constraint α + β ≤ 2ψ the evidence is only numerical and first-order: just past the boundary,
+  cutting the corner and re-optimising shortens the curve (thin_triangle_notes.md; corner_test.py). That constraint's
+  sharpness is not proved here.
 
 The architecture follows Temerev–Doria's proof for the golden gnomon (arXiv 2607.24483, abbreviated T–D):
 balanced support calibration, convex/non-convex split, rigidity via a Λ-gap. The source measure, the ledger walk
@@ -261,8 +264,8 @@ The gnomon is symmetric and our triangle need not be, so every use of reflection
   - numerical nits.
 - Residual items:
   1. The reviewer checked the interfaces of T–D Lemmas A.4–A.7, but did not re-read their internal proofs line by line.
-  2. The reviewer outlined a short rigorous argument for sharpness of the boundary max(α, β) ≤ 2φ. It is not yet
-     written up here.
+  2. ~~A rigorous sharpness argument for the boundary max(α, β) ≤ 2φ~~: written up as Proposition S (§9),
+     following the reviewer's sketch.
 
 - Every step is now either analytic, imported verbatim with the check above, or rigorously computer-certified
   (§6, exact rationals plus interval constants).
@@ -292,3 +295,75 @@ The gnomon is symmetric and our triangle need not be, so every use of reflection
   1. an independent line-by-line read of §4–§6 against T–D;
   2. ~~extending the Lean development to the order-theoretic lemmas (A.2, A.9)~~ (done, Order.lean);
   3. a figure set (curve, walk, migrated walk, certificate cells).
+
+## 9. Sharpness of the arc constraint [A]
+
+**Proposition S.** Let 0 < α < 2φ < β < 90° − φ. Then the scaled Zalgaller curve is not a shortest escape path for
+T = T(α, β): there is a strictly shorter one, so E(T) < ζ·w.
+
+The hypotheses ensure that the side with end angles α, β is the longest, since α + 2β < 2φ + 180° − 2φ = 180°. They
+do not involve α + β ≤ 2ψ. So for every α ∈ (0, 2φ), the region cannot be enlarged past β = 2φ.
+
+*Set-up.* Normalise w = 1. Let Γ be Zalgaller's curve in the frame of §0: B = 0, A = (sec φ, 0), C = (tan ψ, 1). Let
+T₁′ = A + u_{180°−φ} be the end of the A-arc, where the final segment T₁′B begins. Write h for the support function of
+conv Γ and
+
+  F(t) = h(t) + p·h(t+π+α) + q·h(t+π−β),  with p = sin β / sin(α+β), q = sin α / sin(α+β).
+
+Γ escapes T, so F ≥ 1 everywhere (§1–§2).
+
+*Construction.* Fix 0 < ε < min(α, β − 2φ, 90° − φ − β, 90° − φ − 2ψ). Let Γ_ε be Γ with the piece of the B-arc of
+normals (φ, φ + ε) replaced by its chord.
+- **Length.** The piece is an arc of the unit circle about B, so the length drops by ε − 2 sin(ε/2) > 0.
+- **Support function.** Each point of that arc supports only its own normal direction. So h_ε = h outside
+  I = (φ, φ + ε).
+- **Inside I.** The nearer chord endpoint is within angle ε/2 of the direction, so 0 ≤ h − h_ε ≤ 1 − cos(ε/2).
+- **So:** F_ε(t) = F(t) unless one of the three directions t, t+π+α, t+π−β lies in I. In that case
+  F_ε(t) ≥ F(t) − (1 + p + q)(1 − cos(ε/2)).
+
+It therefore suffices to give a lower bound on F(t) − 1 that does not depend on ε, in each of the three cases. Two
+facts are used:
+- **(W)** Since h is sublinear and p·u_{t+π+α} + q·u_{t+π−β} = u_{t+π}, we have F(t) ≥ h(t) + h(t+π) = width(t).
+  Also width(θ) ≥ (P − Q)·u_θ for any two points P, Q of Γ.
+- **(G) Gain lemma.** For θ = 180° − φ − δ, T₁′·u_θ − B·u_θ = tan φ · sin δ. (T₁′B is tangent to the A-circle at
+  T₁′, has length tan φ, and its outward normal is 180° − φ.)
+
+**Case 1: t ∈ I.**
+- t is a B-arc normal and t + π ∈ [180° + φ, 180° + φ + ε] lies in B's normal cone [180° − φ, 270°]. So
+  h(t) + h(t+π) = 1 and h(t+π) = B·u_{t+π}.
+- By balance, F(t) − 1 = p·[h(t+π+α) − B·u_{t+π+α}] + q·[h(t+π−β) − B·u_{t+π−β}].
+- The first bracket is ≥ 0. Write t + π − β = 180° − φ − δ with δ = β − φ − t ∈ [β − 2φ − ε, β − 2φ] ⊂ (0°, 90°).
+  By (G), the second bracket is ≥ tan φ · sin δ.
+- Hence F(t) − 1 ≥ q · tan φ · sin(β − 2φ − ε) > 0. **This is the only case that uses β > 2φ:** for β ≤ 2φ the
+  direction t + π − β stays in B's cone and the slack vanishes, which is the tightness behind Theorem A.
+
+**Case 2: t + π + α ∈ I.**
+- The width direction is θ ≡ t + π ∈ (φ − α, φ − α + ε) ⊂ (−φ, φ), using ε < α < 2φ.
+- By (W) with A, B: F(t) ≥ sec φ · cos θ ≥ sec φ · min(cos(φ − α + ε), cos(φ − α)) > 1.
+
+**Case 3: t + π − β ∈ I.**
+- The width direction is θ ≡ t ∈ (φ + β, φ + β + ε) ⊂ (3φ, 90°) ⊂ (90° − 2ψ, 90°), using 3φ = 49.9° > 90° − 2ψ =
+  34.9° and φ + β + ε < 90°.
+- By (W) with C, B: F(t) ≥ tan ψ cos θ + sin θ = sec ψ · sin(θ + ψ).
+- Here θ + ψ ∈ (90° − ψ, 90° + ψ), so sin(θ + ψ) > cos ψ. Hence F(t) ≥ sec ψ · min over θ̄ ∈ {φ+β, φ+β+ε} of
+  sin(θ̄ + ψ), which is > 1.
+
+*Conclusion.*
+- In all three cases, F(t) − 1 is bounded below by a positive number that does not depend on ε.
+  (Each bound is an infimum over an interval that shrinks with ε, so the value computed at any fixed ε₀ holds for all
+  ε ≤ ε₀.)
+- The loss (1 + p + q)(1 − cos(ε/2)) is O(ε²).
+- So for small ε, F_ε ≥ 1 everywhere: Γ_ε escapes T and is shorter than Γ. □
+
+*Numerical check (sharpness_arc.py).*
+- The gain lemma holds to 3e-16.
+- For T(10°, 2φ+1°), T(25°, 2φ+0.5°), T(1°, 36°), T(30°, 40°) and T(15°, 70°):
+  - the three slack bounds exceed the O(ε²) loss by factors of 60 to 10⁴;
+  - the cut curve satisfies min_t F_ε = 1.00000000;
+  - its length drops by ε − 2 sin(ε/2), as predicted.
+
+*Remark (the corner constraint).* The same strategy for α + β > 2ψ would cut the corner C. But the constraint at
+t = −90° (atom direction) is then tight on both sides, and cutting C alone also lowers h near 90°. A proof would need
+to re-optimise the rest of the curve, which is the first-order "dual price μ" computation of thin_triangle_notes.md.
+That is not written up rigorously here.
+
