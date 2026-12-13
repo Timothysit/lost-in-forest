@@ -1,4 +1,4 @@
-# Thin triangles escape like strips: proof outline (2026-12-13)
+# Thin triangles escape like strips: proof (2026-12-13; draft, pending independent check)
 
 **Theorem A.** Let T be a triangle whose longest side has end angles α, β, and let w be its minimum width (the
 altitude onto the longest side). If
@@ -16,8 +16,8 @@ balanced support calibration, convex/non-convex split, rigidity via a Λ-gap. Th
 and all the quantitative estimates are new. Normalise w = 1 throughout.
 
 Status legend: **[A]** analytic proof written here; **[T–D]** carries over verbatim from T–D, since it does not use the
-triangle's shape; **[N]** verified numerically, still to be certified (interval arithmetic, or explicit dual
-certificates).
+triangle's shape (audited in §7); **[C]** rigorous computer certificate (exact rational arithmetic plus interval
+constants); **[N]** numerical cross-check only, not used in the proof.
 
 ---
 
@@ -98,14 +98,54 @@ T lies inside a strip of width w, so anything that escapes the strip escapes T. 
 - [N] cross-check: angular_ledger() on a 1° grid of 2176 triangles gives max|R| ≤ 1 exactly on the region, with
   0 mismatches.
 
-## 5. Ledger with migrations (analogue of T–D Lemma 4.4) [A + N]
-- Allowed walks: P, ½Z₀, (A∖P), Z_q, Z_p, (B∖S), ½Z₀, S. Here 𝒜 = (A-window, B-arc) is the sector before the
-  corner atoms, ℬ = (A-arc, B-window) the sector after, P is a prefix of 𝒜 and S a suffix of ℬ.
-- **Prefix [A].** The scalar mass of 𝒜 is (1 + p + q)·(90° − φ − 2ψ) ≤ (1 + sec ψ)·0.3189 = 0.679 < 1, since
-  p + q = cos((α−β)/2)/cos((α+β)/2) ≤ sec ψ. So the states while P is removed lie in the disk, by the triangle
-  inequality. After ½Z₀ the state equals an unmigrated state, as in T–D.
-- **Suffix.** Use the reversal-and-reflection trick of T–D, reducing to the prefix case for T(β, α).
-- [N] check: migrated_ledger_max() over 468 triangles. Migration never increases max|R| (difference ≤ 1e-15).
+## 5. Ledger with migrations (analogue of T–D Lemma 4.4) [A]
+Notation:
+- W(α, β) = (½Z₀, 𝒜, Z_q, Z_p, ℬ, ½Z₀) is the walk of §4. Here 𝒜 = (A-window, B-arc) is the sector before the
+  corner atoms and ℬ = (A-arc, B-window) the sector after. The atom is split evenly, so both halves equal ½μ·u_{−90°}.
+- Since the vectors sum to 0, the state after removing a set X of vectors is R = −Σ_{v∈X} v.
+
+**Lemma 5.1.** Let T = T(α, β) lie in the region. Let P be any prefix of 𝒜 and S any suffix of ℬ, in fan order;
+blocks may be subdivided arbitrarily. Then every state of the migrated walk
+
+  W_{P,S} = (P, ½Z₀, 𝒜∖P, Z_q, Z_p, ℬ∖S, ½Z₀, S)
+
+has |R| ≤ 1.
+
+*Proof.* Split the states of W_{P,S} into three consecutive groups.
+
+1. **Early states: while P is removed, before the first ½Z₀.**
+   - Such a state is −(a partial sum of P), so its norm is at most the scalar mass of 𝒜.
+   - That mass is (p + q + 1)·W, where W = π/2 − φ − 2ψ = 0.31889.
+   - p + q = (sin α + sin β)/sin(α + β) = cos((α−β)/2)/cos((α+β)/2) ≤ sec(ψ) = 1.1278, because α + β ≤ 2ψ.
+   - So the mass is ≤ 2.1278 · 0.31889 = 0.6786 < 1.
+2. **Middle states: from the first ½Z₀ until ℬ∖S is exhausted.**
+   - Since P is a prefix of 𝒜, the removed set is ½Z₀ together with an initial fan segment of
+     (𝒜, Z_q, Z_p, ℬ∖S).
+   - This is exactly the removed set of the unmigrated walk W at the corresponding moment. S is still pending in
+     both walks, because S is a suffix of ℬ.
+   - So these are states of W, and |R| ≤ 1 by §4. This includes the state right after the first ½Z₀, which equals
+     W's state after ½Z₀ and P.
+3. **Late states: from the last ½Z₀ on, with S pending.** Use time reversal plus reflection.
+   - Reversing a walk replaces the state after k removals by minus the state after n − k removals, so norms are
+     unchanged.
+   - Let σ be the reflection (x, y) ↦ (−x, y). It fixes the gap normal −90° and the atom, and maps u_θ to u_{180°−θ}.
+     It therefore reverses CCW angular order, and it preserves norms.
+   - σ maps ν to itself: the B-arc normals [φ, 90°−2ψ] go to the A-arc normals [90°+2ψ, 180°−φ], and the atom −90°
+     goes to itself.
+   - For a source t, put t′ = 180° − t. Then σ sends the triple
+     (u_t, p·u_{t+π+α}, q·u_{t+π−β}) to (u_{t′}, p·u_{t′+π−α}, q·u_{t′+π+β}).
+     This is exactly the triple of T(β, α) at t′: its weights are p′ = sin α/sin(α+β) = q on u_{t′+π+β}, and
+     q′ = sin β/sin(α+β) = p on u_{t′+π−α}.
+   - Hence **σ(reverse W(α, β)) = W(β, α)**, block by block, with σ(reverse ℬ) = 𝒜′ and σ(reverse 𝒜) = ℬ′.
+     This was checked numerically to 1e-12 for several (α, β).
+   - Under this map the suffix S of ℬ becomes a prefix P′ of 𝒜′, and the late states of W_{P,S}(α, β) become the
+     early states of W_{P′,∅}(β, α).
+   - Those are bounded by group 1 applied to T(β, α), which lies in the region since the region is symmetric.
+     The bound depends on p + q, which is symmetric too. □
+
+Remarks:
+- The same symmetry gives the A-window bound of §4 from the B-window bound for T(β, α).
+- [N] cross-check: migrated_ledger_max() over 468 triangles. Migration never increases max|R| (difference ≤ 1e-15).
 
 ## 6. Non-convex paths: rigidity (analogue of T–D Prop. 5.1)
 - **Λ-gap [T–D Lemma A.7 + Lemma A.5 + Theorem A.6].** A non-convex standard minimiser has a gap FT, an
@@ -114,7 +154,7 @@ T lies inside a strip of width w, so anything that escapes the strip escapes T. 
   - Put T's longest side on the gap line, with the path on the triangle's side. Since h < 1, the apex is clear.
   - Slide until the arm at the α end supports the path (contact B); the other arm must then be crossed (point D).
   - Repeat with the roles of the arms exchanged, which is the same as the configuration for T(β, α).
-- **Outer-order exclusion — CERTIFIED (certify_fivepoint.py, results/fivepoint_certificate.json).**
+- **[C] Outer-order exclusion — CERTIFIED (certify_fivepoint.py, results/fivepoint_certificate.json).**
   - There are 14 temporal orders of F, B, M, D, T with F ≺ M ≺ T in which B or D lies outside (F, T).
   - Setting: x_F ≥ 0, x_T ≥ x_F, x_M ≥ h·cot α, 0 ≤ y_B, y_D ≤ h ≤ h_max. The claim is that every 4-chord chain
     through the five points, in such an order, is longer than ζ.
@@ -141,13 +181,51 @@ T lies inside a strip of width w, so anything that escapes the strip escapes T. 
 - [N] consistency check: the uncertified local optima found by random search (Z-shaped paths) all have
   len ≥ 1.155ζ. That is above the five-point barrier, so they are allowed to be "exceptional".
 
-## 7. What remains for a complete, rigorous proof
-1. ~~Certify §6's outer-order exclusion over the continuum of (α, β)~~ — done (certify_fivepoint.py): rigorous,
-   with exact rational arithmetic plus interval constants. The worst bound is 2.4534 > ζ.
-2. **Write the suffix-migration argument of §5 in full.** Check that reversal plus reflection maps the T(α, β)
-   walk to the T(β, α) walk, including where the half-atoms sit.
-3. ~~Prove (I1) and (I2) symbolically~~ — done in §0: both are equivalent to Zalgaller's cubic.
-4. **Re-check the T–D lemmas imported verbatim** (A.1, A.2, A.4, A.5, A.6, A.7, A.9) against the general-triangle
-   setting. The only triangle-specific inputs are the one-segment case, h_max < w, and the clearance r(B) > 0,
-   which needs h < w.
-5. Optional: formalise the finite checks (T–D used Lean 4).
+## 7. Audit of the results imported from T–D
+
+The only triangle-specific inputs, each checked here, are:
+- the escape criterion with general weights;
+- the one-segment case;
+- h_max < w;
+- the arm clearance at the support contact;
+- the separation of the corner atoms from the continuous blocks.
+
+The gnomon is symmetric and our triangle need not be, so every use of reflection had to be re-checked.
+
+| T–D result | Uses the triangle? | Status for T(α, β) |
+|---|---|---|
+| Lemma 3.1 (reflection invariance) | yes: G is symmetric | **Replaced**: P escapes T(α, β) ⇔ σP escapes T(β, α). Every use below runs the argument for the pair {T(α, β), T(β, α)}; the region and all the lemmas proved here are symmetric. |
+| Lemma 3.2 (escape criterion) | weights only | Holds with weights (sin(α+β), sin β, sin α) and offset sin α sin β. The proof (an explicit translation via Cramer's rule, determinant ±sin of a side angle ≠ 0) is unchanged. |
+| Lemmas 4.1, 4.2 (aggregation, Abel summation) | no | verbatim |
+| Prop. A.1 (standard polygonal reduction) | only via continuity and monotonicity of Φ(conv ·) = min_t(LHS of the criterion) | verbatim: Φ is 1-Lipschitz in Hausdorff distance (up to the factor 1 + p + q), positively homogeneous and monotone under hull inclusion |
+| Lemma A.2 (endpoint peeling, cyclic bitonicity) | no | verbatim |
+| Lemma A.4 (outer cap) | no | verbatim |
+| Lemma A.5 (two-gap estimate) | no; needs an admissible class closed under hull-enlarging replacements with no more segments | the escape class is monotone under hull inclusion, so verbatim |
+| Theorem A.6 (Λ-configuration) | no | verbatim |
+| Lemma A.7 (selected Λ-gap) | only L < C | gives h < ζ/(1+√2) = 0.94370 < 1 = w |
+| §A.3 placement | the arms | left arm x = y·cot α, right arm x = c_T − y·cot β with c_T = cot α + cot β. The clearance at B is r(B) = c_T(1 − y_B) > 0 since y_B ≤ h < 1. The translation argument (Δx > Δy·cot α, Δx + Δy·cot β < min r) is unchanged. Right-arm support is the left-arm case for T(β, α) via σ. |
+| Lemma A.8 (outer-order exclusion) | yes | **Replaced** by §6 (certified). Its constraints add only x_F ≥ 0 and x_M ≥ h cot α, which hold because the path lies right of the supporting left arm. T–D's orientation x_F ≤ x_T is obtained by time reversal, which preserves the set of 14 exceptional orders and the conclusion. |
+| Ledger frame (reflection in the gap line) | T–D need it because their atom points up | **Not needed**: our atom is at −90°, the outward normal of a lower gap, which is already the metric frame. The arm outward normals (−sin α, cos α) and (sin β, cos β) are exactly the corner-atom directions 90° + α and 90° − β. In fan order they lie on either side of the M-direction 90°, giving (A.16): F < Z_q ≤ M ≤ Z_p < T. If the complementary chain F → M → T is traversed CW rather than CCW, apply σ (→ T(β, α)). |
+| Lemma A.9 (anchored sweep) | no (order theory) | verbatim |
+| Lemma A.10 (fan-to-ledger interface) | block order | Needs every continuous block to lie outside the window between the corner atoms. The B-arc ends at 90° − 2ψ ≤ 90° − β and the A-arc starts at 90° + 2ψ ≥ 90° + α, true since α, β ≤ 2φ < 2ψ. Then 𝒜 is everything before Z_q and ℬ everything after Z_p, and the migrations are those of Lemma 5.1. Equal-rank pieces (same vertex) and atom splits at an exposed edge are handled exactly as in T–D. |
+| Prop. 5.1, one-segment case | side lengths | a segment escapes iff ℓ ≥ c_T = cot α + cot β ≥ 2 cot ψ = 3.833 > ζ (cot is convex, so the minimum on α + β ≤ 2ψ is at α = β = ψ) |
+
+**Proof of Theorem A (assembled).**
+1. E ≤ ζw by §1.
+2. Suppose a shorter escape path exists. Prop. A.1 gives a standard polygonal minimiser η with len η < ζ.
+3. η is not one segment (§3).
+4. If η is convex, §4 gives len η ≥ ζ.
+5. If η is non-convex, the Λ-gap gives h < 1. The certified exclusion (§6) puts both arm contacts strictly inside
+   (F, T). The sweep then gives a fan order with one prefix and one suffix migration, and Lemma 5.1 bounds every
+   ledger state, so len η ≥ ζ.
+6. Either way len η ≥ ζ, a contradiction. □
+
+## 8. Status
+- Every step is now either analytic, imported verbatim with the check above, or rigorously computer-certified
+  (§6, exact rationals plus interval constants).
+- The remaining numerical checks (angular-ledger map, migration test, competitor scans) are cross-checks only and
+  are not used in the proof.
+- Recommended before circulating:
+  1. an independent line-by-line read of §4–§6 against T–D;
+  2. optionally, formalising the §6 certificate and the order-theoretic lemmas (T–D used Lean 4);
+  3. a figure set (curve, walk, migrated walk, certificate cells).
