@@ -4,9 +4,11 @@
 
 ## About this project
 
-<!-- Timothy: your layman intro goes here (your experience, and what you think has been done, in simple terms). -->
+Recently, there has been a lot of news about researchers using AI to solve big mathematical problems such as the Riemann hypothesis and more recently the abc conjecture. This got me curious about to what extent such efforts actually require a good human prompter with high level understanding of mathematics in order to produce useful results. So, as an experiment over the weekend, I decided to pick what seemed to me to be a recreational unsolved mathematical problem based on watching Numberphile videos, and see what comes out of it. Originally I wanted to work on the moving sofa problem but I was told by Claude that this is basically solved, so I took its suggestion and "worked" on the lost-in-a-forest problem instead. And it seemed to have made some progress for forests in the shape of thin triangles that I think will at least be harmless, and hopefully at most somewhat useful to someone out there, to share.
 
-*(Intro to be written.)*
+I (as a neuroscientist with some very mild mathematical background) provided little intellectual input. But I do find these mathematical puzzles fun to think about and I also like to make visualizations. So although my weekend has ended and I should get back to my normal work soon, I do want to work on a blog post / some form of long-form to explain the original mathematical puzzle, and (hopefully) gain some understanding of the putative advances presented here and communicate it with cool visualizations. But for now I only leave you with the technical pdf and lean code Claude has generated and a table to remind me what to do next.
+
+Tim (2026-12-13)
 
 ## Status
 
