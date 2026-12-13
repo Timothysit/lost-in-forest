@@ -12,8 +12,8 @@ then E(T) = ζ·w, and Zalgaller's strip curve scaled by w is a shortest escape 
 - The arc constraint max(α, β) ≤ 2φ is sharp, and this is proved in §9 (Proposition S): for
   0 < α < 2φ < β < 90° − φ, the scaled Zalgaller curve can be strictly shortened, so E(T) < ζ·w.
 - The corner constraint α + β ≤ 2ψ is also sharp, proved in §10 (Proposition C): for α + β > 2ψ with α, β ≤ 2φ, an
-  explicit corner deformation built from the calibration's corner state shortens the curve. This proof is
-  computer-assisted for one uniform slack bound.
+  explicit corner deformation built from the calibration's corner state shortens the curve. One uniform slack bound
+  is computer-certified in interval arithmetic.
 
 The architecture follows Temerev–Doria's proof for the golden gnomon (arXiv 2607.24483, abbreviated T–D):
 balanced support calibration, convex/non-convex split, rigidity via a Λ-gap. The source measure, the ledger walk
@@ -500,7 +500,7 @@ balance identity p·u_{90°+α+τ} + q·u_{90°−β+τ} = u_{90°+τ}:
   ≥ 1 + (sec ψ − 1)|τ|/ψ.
 - Hence F_d(t) ≥ 1 + dη + ((sec ψ − 1)/ψ − dK₁)|τ| ≥ 1, provided d ≤ (sec ψ − 1)/(ψK₁).
 
-**Lemma C4 (uniform slack; computer-certified, corner_slack_cert.py).** For all (α, β) with α, β ∈ [2ψ − 2φ, 2φ],
+**Lemma C4 (uniform slack; certified in interval arithmetic, corner_slack_iv.py).** For all (α, β) with α, β ∈ [2ψ − 2φ, 2φ],
 α + β ≥ 2ψ, and all t with |t + 90°| ≥ ψ (mod 360°) such that one of t, t + π + α, t + π − β lies in Z₀:
 
   F(t) ≥ 1 + 0.02.
@@ -512,9 +512,19 @@ How it is checked:
 - Explicit Lipschitz bounds are used: |∂F/∂t| ≤ (1 + p + q)R and |∂F/∂α|, |∂F/∂β| ≤ (2/sin²2ψ + 1)R, with
   R = sec φ + 1.
 - Membership in Z₀ and the cut |t + 90°| ≥ ψ are enlarged by the cell half-widths.
-- Result: over 20,299 parameter cells, min(F − 1 − Lipschitz error) = 0.0288 ≥ 0.02 (runtime 1.5 min).
-- The arithmetic is floating point. The margin of 0.0088 above the target is about 10¹³ times the rounding error.
-  Interval arithmetic would make this fully rigorous, but has not been done.
+- Result (floating point, corner_slack_cert.py): over 20,299 parameter cells, min(F − 1 − Lipschitz error) =
+  0.0288 ≥ 0.02 (runtime 1.5 min).
+- **Rigorous version (corner_slack_iv.py, python-flint arb ball arithmetic, 80 bits).**
+  - φ, ψ, the curve points, p and q are arb enclosures.
+  - The parameter region (padded) is covered by 229 boxes of width ≈ 0.01 rad, and t by intervals of width 0.004.
+  - On each 3-D box, h is bounded below by the maximum over curve pieces of the lower end of an enclosure. The pieces
+    are A, C, the four arc endpoints, two extra points of conv Γ, and the whole-arc support when the angle ball lies
+    in an arc's normal range. h ≥ 0 because B = 0 is on the curve.
+  - Boxes are skipped only if, by outward-padded tests, no point satisfies the hypothesis. Others must have
+    lower(F) ≥ 1.02, and are adaptively split until they do.
+  - **Result:** all 207,310 checked boxes certified. The certificate lives in results/logs/corner_slack_iv.log.
+  - **Negative control:** with target 1.15 the check fails (1,027 of 2,668 sampled cells fall below), so it is
+    not vacuous.
 
 *Conclusion.* Choose d > 0 smaller than each of
 - the bound in Lemma C1 that makes the length drop;
