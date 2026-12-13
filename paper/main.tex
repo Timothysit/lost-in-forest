@@ -1,0 +1,620 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref,enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ui}[1]{u_{#1}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\TD}{T--D}
+
+\title{Thin triangles escape like strips:\\ exact solutions of Bellman's lost-in-a-forest problem}
+\author{[Author]}
+\date{December 2026 (draft)}
+
+\begin{document}
+
+\begin{abstract}
+Bellman's lost-in-a-forest problem asks, for a convex region $K$, for the shortest path that is guaranteed to
+reach the boundary of $K$ from an unknown starting point and orientation. Equivalently, it asks for the shortest
+curve no congruent copy of which fits inside $K$. Exact answers are known for very few regions. We prove that every
+triangle whose longest side has end angles $\alpha,\beta$ with
+\[
+  \alpha+\beta\le 2\psi\approx 55.11^\circ \quad\text{and}\quad \max(\alpha,\beta)\le 2\varphi\approx 33.24^\circ
+\]
+has escape length $\zeta w$, where $w$ is its minimum width and $\zeta=2.27829\ldots$ is Zalgaller's constant for
+the strip. The optimal path is Zalgaller's strip curve. Both inequalities are sharp: just outside either one, the
+scaled Zalgaller curve can be shortened. This gives the first exact solutions for scalene triangles, and for isosceles
+triangles with base angle below $36^\circ$, and proves a numerical conjecture of Gibbs (2016) with the exact threshold
+$27.555^\circ$. The proof adapts the balanced-support calibration that Temerev and Doria used for the golden gnomon,
+with a new source measure, a new ledger analysis, and computer-certified finite steps, which are checked in Lean~4 and
+in interval arithmetic. For general convex regions we obtain a sufficient condition for $E(K)=\zeta w$, a criterion
+showing $E(K)<\zeta w$, explicit shorter paths beyond the corner threshold, and a conjecture about thin trapezoids.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Let $K\subset\R^2$ be a convex body. A rectifiable curve $\Gamma$ \emph{escapes} $K$ if no image of $\Gamma$ under a
+proper rigid motion lies in the interior of $K$. A hiker lost in a forest shaped like $K$, who knows the shape but
+not their position or heading, reaches the edge by walking any escape path. The \emph{escape length} $E(K)$ is the
+infimum of the lengths of escape paths. Bellman posed the problem of computing it in 1955.
+
+Exact values are rare. Zalgaller~\cite{zalgaller} found the optimum for a strip of width $w$: a caliper-shaped curve
+of length $\zeta w$ with $\zeta=2.27829164\ldots$. Other exact solutions are known for the disk, for rectangles long
+enough~\cite{finchwetzel}, for fat regions and certain sectors~\cite{gerrietspoole,panraksa}, for the equilateral
+triangle~\cite{besicovitch}, and for isosceles triangles with base angle in $[45^\circ,60^\circ]$~\cite{movshovich}.
+Most recently, Temerev and Doria~\cite{td} solved the golden gnomon (base angle $36^\circ$). Their survey notes that
+no exact answer was known for any isosceles triangle with base angle below $45^\circ$ before theirs, and none is known
+for any scalene triangle. Numerically, Gibbs~\cite{gibbs} observed that for isosceles triangles with base angle below
+about $28^\circ$ the optimum appears to be Zalgaller's curve, and Temerev and Doria saw their branch merge into it
+near $27.6^\circ$. Deng~\cite{deng-tri} surveyed general triangles numerically.
+
+Every triangle $T$ lies in a strip whose width is the minimum width $w$ of $T$, so $E(T)\le\zeta w$. Our main result
+says that for thin triangles this trivial bound is exact, and identifies the region precisely.
+
+\begin{theorem}[Thin triangles]\label{thm:A}
+Let $T$ be a triangle whose longest side has end angles $\alpha$ and $\beta$, and let $w$ be the altitude onto that
+side. If
+\[
+  \alpha+\beta\le 2\psi \qquad\text{and}\qquad \max(\alpha,\beta)\le 2\varphi,
+\]
+then $E(T)=\zeta w$, and Zalgaller's curve scaled by $w$ is a shortest escape path. Here
+$\sin\varphi=\tfrac16+\tfrac43\sin\!\big(\tfrac13\arcsin\tfrac{17}{64}\big)$, $\tan\psi=\tfrac12\sec\varphi$, so
+$2\psi=55.1107^\circ$ and $2\varphi=33.2369^\circ$.
+\end{theorem}
+
+\begin{theorem}[Sharpness]\label{thm:B}
+Neither condition can be weakened.
+\begin{enumerate}[label=(\alph*)]
+\item If $0<\alpha<2\varphi<\beta<90^\circ-\varphi$, the scaled Zalgaller curve can be strictly shortened, so
+  $E(T)<\zeta w$ (Proposition~\ref{prop:S}).
+\item If $\alpha+\beta>2\psi$ and $\alpha,\beta\le2\varphi$, the scaled Zalgaller curve can be strictly shortened,
+  so $E(T)<\zeta w$ (Proposition~\ref{prop:C}). One uniform estimate in this proof is certified in interval
+  arithmetic.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig/curve.pdf}\hfill
+\includegraphics[width=0.36\textwidth]{fig/region.pdf}
+\caption{Left: Zalgaller's curve (blue) inside the thin triangle $T(20^\circ,30^\circ)$ of height $1$. No
+congruent copy of it fits inside the triangle. Right: the region of Theorem~\ref{thm:A} in the $(\alpha,\beta)$ plane.
+The red edges are the arc boundary $\max(\alpha,\beta)=2\varphi$ and the blue edge is the corner boundary
+$\alpha+\beta=2\psi$; both are sharp (Theorem~\ref{thm:B}). On the diagonal the threshold is $\psi=27.555^\circ$, the
+isosceles transition observed numerically by Gibbs and by Temerev--Doria.}
+\label{fig:region}
+\end{figure}
+
+Three features may be of independent interest.
+\begin{itemize}
+\item \emph{The constants.} The thresholds are angles of Zalgaller's curve itself. The two identities
+  $\sin2\psi=\tan\varphi+\tan\psi$ and $\cos2\psi=2\sin\varphi$, each equivalent to Zalgaller's cubic
+  $8s^3-4s^2-10s+3=0$ for $s=\sin\varphi$, drive the whole analysis.
+\item \emph{The mechanism.} The calibration's intermediate state at the corner of the curve, a vector $X$ with
+  $|X|\le1$ exactly when $\alpha+\beta\le2\psi$, is also the first-order descent direction once $|X|>1$. So the same
+  quantity proves optimality on one side of the corner boundary and its failure on the other.
+\item \emph{The arc threshold} $2\varphi$ does not occur for isosceles triangles at all, since there
+  $\max(\alpha,\beta)=\alpha\le\psi<2\varphi$. No isosceles numerics could have detected it.
+\end{itemize}
+
+\subsection*{General convex regions}
+By monotonicity (a smaller forest is easier to escape), Theorem~\ref{thm:A} gives $E(K)=\zeta w$ for every convex $K$
+of minimum width $w$ that contains such a triangle with its base and apex on the two width lines
+(Corollary~\ref{cor:G}). A $w\times\zeta w$ rectangle also forces $E(K)=\zeta w$ (Corollary~\ref{cor:Gp}). In the
+other direction, Proposition~\ref{prop:N} gives a simple test that proves $E(K)<\zeta w$ for a polygon. We map
+trapezoids with both tests (Figure~\ref{fig:trap}), give explicit certified shorter paths past the corner threshold
+(Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided.
+
+\subsection*{Computer assistance}
+Three finite steps are computer-checked.
+\begin{itemize}
+\item The five-point exclusion of Section~\ref{sec:nonconvex} is checked in exact rational arithmetic, and again in
+  Lean~4. The Lean proof checks it entirely in the kernel and uses only the standard axioms.
+\item The uniform slack bound in the proof of Proposition~\ref{prop:C} is certified in ball arithmetic.
+\item The competitors of Section~\ref{sec:trunc} are checked in floating point with explicit Lipschitz bounds.
+\end{itemize}
+Lean also proves the constants, the identities, the order-theoretic lemmas of the rigidity argument, and a
+self-contained $\Lambda$-configuration lemma. Appendix~\ref{app:computer} lists what is and is not formalised.
+
+\subsection*{Relation to Temerev--Doria} The architecture of the proof follows \cite{td} (abbreviated \TD): a
+balanced support calibration, a convex/non-convex split, and rigidity via a $\Lambda$-gap. The source measure, the
+ledger walk and its block structure, the migration lemma and all quantitative estimates are new. We re-checked
+every lemma imported from \TD{} for dependence on the shape of the triangle (Appendix~\ref{app:audit}), and re-proved
+the $\Lambda$-configuration theorem in the case used.
+
+%======================================================================
+\section{Zalgaller's curve, the escape criterion, and the calibration}\label{sec:prelim}
+%======================================================================
+
+Normalise $w=1$. Write $\ui{\theta}=(\cos\theta,\sin\theta)$ and let $h_P(\theta)=\max_{x\in P}x\cdot\ui\theta$ be
+the support function.
+
+\subsection{Zalgaller's curve}
+Place $B=0$, $A=(\sec\varphi,0)$ and $C=(\tan\psi,1)$. The curve $Z$ runs from $A$ along a tangent segment of length
+$\tan\varphi$, around the unit circle about $B$ through the outward normals $[\varphi,90^\circ-2\psi]$, along a
+tangent segment of length $\tan\psi$ to $C$, and then back to $B$ along the mirror image under
+$x\mapsto\sec\varphi-x$. It is convex: it follows the boundary of its hull counterclockwise, and its single
+\emph{gap} is the segment $BA$, with outward normal $-90^\circ$.
+
+\begin{lemma}\label{lem:identities}
+$\sin2\psi=\tan\varphi+\tan\psi$ and $\cos2\psi=2\sin\varphi$. Consequently $\len Z=\zeta=\pi-2\varphi-4\psi+2\sin2\psi$.
+\end{lemma}
+\begin{proof}
+Write $s=\sin\varphi$ and $c=\cos\varphi$, so $\tan\psi=1/(2c)$. Then $\cos2\psi=(4c^2-1)/(4c^2+1)$ and
+$\sin2\psi=4c/(4c^2+1)$. The second identity is equivalent to $4(1-s^2)-1=2s(5-4s^2)$, i.e.\
+$8s^3-4s^2-10s+3=0$. The first is equivalent to $8c^2=(2s+1)(4c^2+1)$, which is the same cubic. The stated formula is
+the trigonometric solution for its root in $(0,\tfrac12)$, $s=0.28600$. (The other roots are $-1.043$ and
+$1.257$.)
+\end{proof}
+
+\subsection{The escape criterion}
+Let $T=T(\alpha,\beta)$ be the triangle of height $1$ whose base has end angles $\alpha$ (left) and $\beta$ (right),
+and put $p=\sin\beta/\sin(\alpha+\beta)$ and $q=\sin\alpha/\sin(\alpha+\beta)$.
+
+\begin{lemma}[cf.\ {\TD, Lemma 3.2}]\label{lem:criterion}
+A compact set $P$ escapes $T$ if and only if for every $t$
+\begin{equation}\label{eq:criterion}
+  F(t):=h(t)+p\,h(t+\pi+\alpha)+q\,h(t+\pi-\beta)\ \ge\ 1,\qquad h=h_{\conv P}.
+\end{equation}
+Moreover $\ui t+p\,\ui{t+\pi+\alpha}+q\,\ui{t+\pi-\beta}=0$.
+\end{lemma}
+The proof in \TD{} is an explicit translation via Cramer's rule; it is unchanged with general weights. Since $h$ is
+sublinear, the balance identity gives $F(t)\ge h(t)+h(t+\pi)=\mathrm{width}(t)$, recovering the strip bound.
+
+\subsection{The calibration}
+Let $\nu$ be the dual solution of the strip problem: density $1$ on the arc normals
+$[\varphi,90^\circ-2\psi]\cup[90^\circ+2\psi,180^\circ-\varphi]$, together with an atom of mass $\mu=2\sin2\psi$ at
+$-90^\circ$. By Lemma~\ref{lem:identities} its total mass is $2(\tfrac\pi2-\varphi-2\psi)+\mu=\zeta$.
+
+Integrating \eqref{eq:criterion} against $\nu$, or against any rotation of $\nu$, gives
+$\sum_j h(v_j)\ge\zeta$ for an explicit balanced family of vectors $v_j$: the source vector $\ui t$ with weight
+$\nu$, and the arm vectors $p\,\ui{t+\pi+\alpha}$ and $q\,\ui{t+\pi-\beta}$. Conversely, for a polygonal path
+$P_0P_1\cdots P_n$, assign each vector to a vertex supporting it, and let $R_i$ be the sum of the vectors assigned to
+vertices $P_i,\ldots,P_n$. Abel summation (\TD, Lemmas 4.1--4.2) gives
+\begin{equation}\label{eq:abel}
+  \sum_j h(v_j)=\sum_i R_{i+1}\cdot(P_{i+1}-P_i)\ \le\ \len P \qquad\text{whenever all } |R_i|\le1.
+\end{equation}
+So the \emph{ledger states} $R_i$ staying in the unit disc implies $\len P\ge\zeta$. On $Z$ itself the criterion is
+tight on the support of $\nu$, and $R$ is the unit tangent.
+
+%======================================================================
+\section{Convex paths: the angular ledger}\label{sec:convex}
+%======================================================================
+
+By \TD, Proposition A.1, a counterexample to Theorem~\ref{thm:A} would yield a \emph{standard} polygonal escape path
+of length $<\zeta$: simple, with vertices exactly its hull vertices, each visited once, and shortest among escape
+paths with at most $N$ segments. A single segment escapes only if it is at least the longest side,
+$\cot\alpha+\cot\beta\ge2\cot\psi=3.833>\zeta$. So assume at least two segments.
+
+Rotate $\nu$ so that its atom points along the outward normal of a gap, and split the atom equally between the gap's
+endpoints. (On $Z$ this split is forced: the final state must be the unit tangent, and its $y$-component forces
+$f=\tfrac12$ through $\mu=2\sin2\psi$, after which $\cos2\psi=2\sin\varphi$ puts the state on the unit circle.)
+Listing the vectors in counterclockwise angular order from the gap normal gives the \emph{walk}
+\[
+  \tfrac12Z_0\ \big|\ \text{A-window}\ \big|\ \text{B-arc}\ \big|\ Z_q\ \big|\ Z_p\ \big|\ \text{A-arc}\ \big|\
+  \text{B-window}\ \big|\ \tfrac12 Z_0 .
+\]
+Here $Z_q=q\mu\,\ui{90^\circ-\beta}$ and $Z_p=p\mu\,\ui{90^\circ+\alpha}$ are the arm vectors of the atom (the
+\emph{corner atoms}), and the windows hold the arm vectors of the arc sources.
+
+\begin{proposition}[Ledger lemma]\label{prop:ledger}
+If $T(\alpha,\beta)$ is in the region of Theorem~\ref{thm:A}, every state of the walk satisfies $|R|\le1$.
+\end{proposition}
+\begin{proof}
+\emph{Block separation.} The A-window ends at $\alpha-\varphi$ and the B-arc starts at $\varphi$. The A-arc ends at
+$180^\circ-\varphi$ and the B-window starts at $180^\circ+\varphi-\beta$. So the blocks appear in the order displayed
+exactly when $\max(\alpha,\beta)\le2\varphi$. The corner atoms lie between the arc blocks because
+$\alpha,\beta\le2\varphi<2\psi$.
+
+\emph{Arc blocks.} Only unit-density source vectors are present, so $dR/d\theta=-\ui\theta$ with $R\perp\ui\theta$:
+the state moves along the unit circle, and its values at block ends are the tangents of $Z$.
+
+\emph{Corner.} Before the corner atoms $R=d_1=(-\cos2\psi,\sin2\psi)$, and afterwards
+$R=d_2=(-\cos2\psi,-\sin2\psi)$. The intermediate state $X=d_1-q\mu\,\ui{90^\circ-\beta}$ satisfies
+\[
+  1-|X|^2=q\mu\big(2\sin(2\psi-\beta)-q\mu\big),\qquad
+  \sin(\alpha+\beta)\sin(2\psi-\beta)-\sin\alpha\sin2\psi=-\sin(\alpha+\beta-2\psi)\sin\beta,
+\]
+so $|X|\le1$ if and only if $\alpha+\beta\le2\psi$.
+
+\emph{Window blocks.} In the B-window, on each piece $R(\theta)=K+c\,\ui\theta^{\perp}$, so
+$g(\theta):=R(\theta)\cdot\ui\theta$ is a sinusoid on each piece and $d|R|^2/d\theta=-2c\,g$. The block spans
+$18.27^\circ+\alpha+\beta<90^\circ$, and
+$g(\theta)=-\sin2\psi\sin\theta+\sum(\text{positive integrals of }\cos(\sigma-\theta)\text{ with }
+\sigma-\theta\in[0^\circ,90^\circ))$, so $g\ge0$ for $\theta\ge180^\circ$. On the remaining stretch
+$[180^\circ+\varphi-\beta,180^\circ]$, $g$ is a single sinusoid with $g=\sin(2\varphi-\beta)\ge0$ at the left end and
+$g>0$ at $180^\circ$. Hence $|R|$ is non-increasing across the block, from the unit tangent
+$(-\sin\varphi,-\cos\varphi)$ to $(0,-\sin2\psi)$. The A-window follows by the symmetry $\sigma\circ\mathrm{reverse}$
+of Lemma~\ref{lem:sigma}, which maps the walk of $T(\alpha,\beta)$ to that of $T(\beta,\alpha)$.
+\end{proof}
+
+\begin{lemma}\label{lem:sigma}
+Let $\sigma(x,y)=(-x,y)$. Then $\sigma$ applied to the reversed walk of $T(\alpha,\beta)$ is the walk of
+$T(\beta,\alpha)$, block by block.
+\end{lemma}
+\begin{proof}
+Reversal replaces the state after $k$ removals by minus the state after $n-k$ removals. The map $\sigma$ fixes the
+atom and reverses angular order. For a source $t$, put $t'=180^\circ-t$: the triple
+$(\ui t,p\,\ui{t+\pi+\alpha},q\,\ui{t+\pi-\beta})$ goes to $(\ui{t'},p\,\ui{t'+\pi-\alpha},q\,\ui{t'+\pi+\beta})$,
+the triple of $T(\beta,\alpha)$ at $t'$.
+\end{proof}
+
+\begin{corollary}\label{cor:convex}
+Every convex escape path for $T$ has length at least $\zeta$.
+\end{corollary}
+\begin{proof}
+A convex standard path traversed counterclockwise visits its hull vertices in fan order, so its ledger states are a
+subset of the walk's states. Proposition~\ref{prop:ledger} and \eqref{eq:abel} apply. A clockwise path is the
+reflection of a counterclockwise path for $T(\beta,\alpha)$, and the region is symmetric. Ties at exposed edges are
+harmless: continuous blocks have measure zero at a single normal, and a corner atom pointing along an exposed edge
+normal can be given to either endpoint, which keeps the states among those of the walk.
+\end{proof}
+
+%======================================================================
+\section{Non-convex paths: rigidity}\label{sec:nonconvex}
+%======================================================================
+
+\subsection{The $\Lambda$-gap}
+The vertices of a standard path are visited in a cyclically bitonic order (\TD, Lemma A.2). We need a gap with a
+point of the path on the opposite support line visited in between.
+
+\begin{lemma}[$\Lambda$-configuration for standard paths]\label{lem:lambda}
+Let $\eta$ be a standard path with at least three hull vertices. Then there are a gap $FT$, with $F$ visited before
+$T$, and a hull vertex $M$ on the support line parallel to $FT$ on the opposite side, visited strictly between $F$
+and $T$.
+\end{lemma}
+\begin{proof}
+Label the hull vertices $0,\ldots,m$ counterclockwise from the start. Edge $e_g$ joins $g$ and $g+1$, with $e_m=(m,0)$.
+Lift the outward-normal angles to $\theta_0<\cdots<\theta_m<\theta_0+2\pi$, so vertex $k\ge1$ has normal cone
+$[\theta_{k-1},\theta_k]$, and every exterior angle is $<\pi$. After each step the unvisited vertices form an
+interval $[l,r]$, and each step removes $l$ or $r$. The frontier edges are $e_{l-1}$ and $e_r$; put
+$f=\theta_{l-1}+\pi-\theta_r$, which increases with every step. Initially $f=\theta_0+\pi-\theta_m<0$. If $f$ stayed
+negative until a single vertex $c$ remained, then $f=\theta_{c-1}+\pi-\theta_c>0$, which is impossible. So let $c$ be
+the vertex whose removal first makes $f\ge0$. If $c=l$, then $\theta_r-\pi\in[\theta_{c-1},\theta_c]$: $c$ supports
+the antipode of $e_r$, which has one end visited and one not, so it is a gap, and $c$ is visited between its ends. The
+case $c=r$ is symmetric.
+\end{proof}
+
+The theorem of Coulton--Movshovich~\cite{coulton} and Alexander--Wetzel--Wichiramala~\cite{aww} covers all simple
+arcs. Lemma~\ref{lem:lambda} is the case needed here, and it is formalised in Lean (Appendix~\ref{app:computer}).
+With \TD, Lemmas A.4, A.5 and A.7, which we checked do not use the shape of the triangle (Appendix~\ref{app:audit}), a
+non-convex standard minimiser has a $\Lambda$-gap of height $h$ with
+$\len\ge(1+\sqrt2)h$. Hence
+\[
+  h<h_{\max}:=\zeta/(1+\sqrt2)=0.9437<1.
+\]
+
+\subsection{Placements and the five-point exclusion}
+Put the base of $T$ on the gap line, with the path on the triangle's side. Since $h<1$ the apex is clear. Slide $T$
+until the left arm supports the path at a contact $B$; the right arm must then be crossed, at a point $D$. The
+configuration with the arms exchanged is the same one for $T(\beta,\alpha)$.
+
+\begin{proposition}[Five-point exclusion; computer-certified]\label{prop:five}
+Let $(\alpha,\beta)$ be in the region of Theorem~\ref{thm:A}. In each of the $14$ temporal orders of $F,B,M,D,T$ with
+$F\prec M\prec T$ in which $B$ or $D$ lies outside the interval $(F,T)$, every four-chord chain through the five
+points, subject to $x_F\ge0$, $x_T\ge x_F$, $x_M\ge h\cot\alpha$ and $0\le y_B,y_D\le h\le h_{\max}$, is longer
+than $\zeta$.
+\end{proposition}
+
+\begin{proof}[Certificate]
+For vectors $q_i$ with $|q_i|\le1$, the chain is at least $\sum_i q_i\cdot(P_{i+1}-P_i)$. This is affine in
+$z=(x_F,\,x_T-x_F,\,y_B,\,y_D,\,x_M-h\cot\alpha,\,h)$, with coefficients affine in $(\cot\alpha,\cot\beta)$. Its
+minimum over the $z$-domain has a closed form, and over a box of $(\cot\alpha,\cot\beta)$ it is attained at a corner.
+Rational $q_i$ are chosen cell by cell, by maximising this concave bound and rounding, and then checked exactly.
+The constants $\cot$, $\zeta$, $h_{\max}$, $2\varphi$ and $2\psi$ enter through outward-rounded interval bounds.
+Where $\alpha$ or $\beta<1.25^\circ$, every chain passes through $B$ and $D$, which are at least
+$(\cot\alpha+\cot\beta)(1-h_{\max})>\zeta$ apart. All $279$ cells covering the region are certified, with worst
+bound $2.4534>\zeta$. Right-arm support reduces to left-arm support for $T(\beta,\alpha)$ by reflection, and $F$ to
+the right of $T$ reduces to the left by time reversal, which preserves the $14$ orders. The same check is carried out
+in Lean~4 on the trigonometry-free form in $(\cot\alpha,\cot\beta)$, entirely in the kernel.
+\end{proof}
+
+So in a counterexample both arm contacts lie strictly between $F$ and $T$.
+
+\subsection{The anchored sweep and migrations}
+Cutting the bitonic temporal order at $FT$, both anchors lie in its increasing phase (\TD, Lemma A.9; formalised).
+The contacts visited before $F$ form a fan prefix $P_1$ of the sector $\mathcal A$ before the corner atoms, but they
+are visited in deque order rather than fan order. Likewise the contacts after $T$ form a fan suffix $S_1$ of the
+sector $\mathcal B$ after them. The vectors in the interior normal cones of $F$ and $T$ ($P_0$ and $S_0$) are removed
+together with the half-atoms there, and everything else is removed in weak fan order.
+
+\begin{lemma}[Migrations]\label{lem:migr}
+For $T$ in the region, every state of a walk of the form
+\[
+  (P_1\text{ in any order},\ \tfrac12Z_0+P_0,\ \mathcal A\setminus P,\ Z_q,\ Z_p,\ \mathcal B\setminus S,\
+  \tfrac12Z_0+S_0,\ S_1\text{ in any order})
+\]
+has $|R|\le1$, where $P=P_0\sqcup P_1$ is a fan prefix of $\mathcal A$ and $S=S_1\sqcup S_0$ a fan suffix of
+$\mathcal B$.
+\end{lemma}
+\begin{proof}
+States before $F$ are $-\sum_{v\in X}v$ with $X\subseteq\mathcal A$, of norm at most the mass of $\mathcal A$. That
+mass is $(1+p+q)(\tfrac\pi2-\varphi-2\psi)$, and $p+q=\cos\frac{\alpha-\beta}2/\cos\frac{\alpha+\beta}2\le\sec\psi$,
+so it is at most $2.12795\times0.31889=0.67858<1$. From just after $F$ to just before $T$ the removed set is a fan
+prefix of the walk, so Proposition~\ref{prop:ledger} applies. After $T$ the states are $+\sum_{v\in Y}v$ with
+$Y\subseteq\mathcal B$, again of norm at most $0.67858$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+$E(T)\le\zeta$ because $T$ lies in a strip of width $1$. If a shorter escape path existed, there would be a standard
+polygonal one, $\eta$, with $\len\eta<\zeta$. It is not a single segment. If $\eta$ is convex, Corollary~\ref{cor:convex}
+gives a contradiction. Otherwise $\eta$ has a $\Lambda$-gap of height $<1$. Proposition~\ref{prop:five} puts both arm
+contacts inside $(F,T)$, the sweep produces a walk of the form in Lemma~\ref{lem:migr}, and \eqref{eq:abel} gives
+$\len\eta\ge\zeta$, a contradiction.
+\end{proof}
+
+%======================================================================
+\section{Sharpness}\label{sec:sharp}
+%======================================================================
+
+\begin{proposition}[Arc boundary]\label{prop:S}
+If $0<\alpha<2\varphi<\beta<90^\circ-\varphi$, then $E(T(\alpha,\beta))<\zeta w$.
+\end{proposition}
+\begin{proof}
+These hypotheses make the base the longest side, and do not involve $\alpha+\beta$. Let $Z_\varepsilon$ be $Z$ with
+the piece of the arc about $B$ with normals $I=(\varphi,\varphi+\varepsilon)$ replaced by its chord. This saves
+$\varepsilon-2\sin(\varepsilon/2)>0$. The support function changes only on $I$, and there by at most
+$1-\cos(\varepsilon/2)$, so $F_\varepsilon(t)\ge F(t)-(1+p+q)(1-\cos\frac\varepsilon2)$ when one of $t$,
+$t+\pi+\alpha$, $t+\pi-\beta$ lies in $I$, and $F_\varepsilon(t)=F(t)$ otherwise. It suffices to bound $F-1$ below,
+independently of $\varepsilon$, in these three cases. Let $T_1'=A+\ui{180^\circ-\varphi}$. The \emph{gain lemma}
+says $T_1'\cdot\ui\theta-B\cdot\ui\theta=\tan\varphi\sin\delta$ for $\theta=180^\circ-\varphi-\delta$.
+\begin{itemize}
+\item $t\in I$: then $h(t)+h(t+\pi)=1$ with $h(t+\pi)$ attained at $B$, and by balance
+  $F(t)-1\ge q\tan\varphi\sin(\beta-2\varphi-\varepsilon)>0$. This is the only place where $\beta>2\varphi$ is used;
+  for $\beta\le2\varphi$ this slack vanishes, which is the tightness behind Theorem~\ref{thm:A}.
+\item $t+\pi+\alpha\in I$: the width direction $\theta\equiv t+\pi$ lies in $(-\varphi,\varphi)$, and the points $A$, $B$ give
+  $F(t)\ge\sec\varphi\cos\theta>1$.
+\item $t+\pi-\beta\in I$: the width direction lies in $(90^\circ-2\psi,90^\circ)$, and $C$, $B$ give
+  $F(t)\ge\sec\psi\sin(\theta+\psi)>1$.
+\end{itemize}
+For small $\varepsilon$ the $O(\varepsilon^2)$ loss is smaller than these bounds, so $Z_\varepsilon$ escapes.
+\end{proof}
+
+\begin{proposition}[Corner boundary]\label{prop:C}
+If $\alpha+\beta>2\psi$ and $\alpha,\beta\le2\varphi$, then $E(T(\alpha,\beta))<\zeta w$.
+\end{proposition}
+\begin{proof}[Sketch; full details in the accompanying notes]
+Write $d_1=(-\cos2\psi,\sin2\psi)$ and $d_2=(-\cos2\psi,-\sin2\psi)$ for the directions of the two segments at $C$.
+The corner state $X=d_1-q\mu\,\ui{90^\circ-\beta}=d_2+p\mu\,\ui{90^\circ+\alpha}$ has $|X|>1$, and
+$X=\lambda_1d_1+\lambda_2d_2$ with $\lambda_1,\lambda_2>0$. Replace $C$ by the two points $C+d\,v_1$ and
+$C+d\,v_2$, where $v_1=-\lambda_1d_1+\omega e_y$, $v_2=\lambda_2d_2+\omega e_y$, and
+$\omega=p\lambda_2\sin(2\psi-\alpha)+q\lambda_1\sin(2\psi-\beta)+\eta$ for a small $\eta>0$.
+\begin{enumerate}[label=(C\arabic*)]
+\item The length changes by $-\tfrac34|X|(|X|-1)\,d+O(d^2)<0$ (with $\eta=|X|(|X|-1)/(4\mu)$).
+\item The support function can decrease only for directions in
+  $Z_0=[90^\circ-2\psi+4.5^\circ,\,90^\circ+2\psi-4.5^\circ]$, and there by $O(d)$.
+\item Near the atom, $|t+90^\circ|\le\psi$, the criterion satisfies
+  $F_d(t)\ge\sec\psi\cos(|t+90^\circ|-\psi)+d\,E(t+90^\circ)\ge1$, with $E(0)=\eta$, for small $d$.
+\item For all $(\alpha,\beta)$ in the relevant range and all other $t$ for which one of the three directions lies in
+  $Z_0$, $F(t)\ge1.02$. This is certified in ball arithmetic (python-flint, 80 bits): $207{,}310$ boxes, with a
+  negative control showing that the check is not vacuous.
+\end{enumerate}
+Together these give $F_d\ge1$ everywhere for small $d>0$, with a strictly shorter curve. Conversely, if $|X|\le1$,
+then $X$ itself is a dual certificate showing that no such corner deformation helps to first order.
+\end{proof}
+
+%======================================================================
+\section{General convex regions}\label{sec:general}
+%======================================================================
+
+If $K'\subseteq K$ then $E(K')\le E(K)$, since a path escaping $K$ escapes $K'$. Every convex $K$ of minimum width
+$w$ lies in a strip of width $w$, so $E(K)\le\zeta w$.
+
+\begin{corollary}\label{cor:G}
+Let $K$ have minimum width $w$, attained by support lines $L_1,L_2$. Suppose $P,Q\in K\cap L_1$ and $V\in K\cap L_2$,
+with the foot of $V$ on $L_1$ between $P$ and $Q$ at distances $x$ and $y$ from them, and
+\[
+  x\ge w\cot2\varphi,\qquad y\ge w\cot2\varphi,\qquad xy-w^2\ge w(x+y)\cot2\psi
+\]
+($\cot2\varphi=1.5260$, $\cot2\psi=0.6973$). Then $E(K)=\zeta w$.
+\end{corollary}
+\begin{proof}
+The triangle $PQV\subseteq K$ has end angles $\arctan(w/x)$ and $\arctan(w/y)$, and the inequalities are exactly the
+region of Theorem~\ref{thm:A}. Its apex angle is obtuse, so its minimum width is $w$.
+\end{proof}
+
+\begin{corollary}\label{cor:Gp}
+If $K$ has minimum width $w$ and contains a $w\times\zeta w$ rectangle, then $E(K)=\zeta w$.
+\end{corollary}
+\begin{proof}
+A curve of length $L<\zeta w$ fits in a strip of width $w$ by Zalgaller's theorem. In that position its extent along
+the strip is at most $L<\zeta w$, so it fits in the rectangle.
+\end{proof}
+
+Corollary~\ref{cor:G} covers thin trapezoids and parallelograms whose short width side reaches over a suitable
+point, but not strictly convex regions, nor thin rhombi. The latter is consistent with Deng's numerics, in which bent
+paths win for rhombi~\cite{deng-quad}.
+
+\subsection{A test for $E(K)<\zeta w$}
+For a convex polygon, escape at a rotation $r$ is a disjunction over the \emph{circuits} of its side normals. These
+are the opposite pairs and the positively spanning triples $\{n_i\}$, with weights $\lambda_i>0$ such that
+$\sum\lambda_in_i=0$. Write
+\[
+  F_c(r)=\sum_i\lambda_i\,h_Z(n_i-r)-\sum_i\lambda_i h_K(n_i).
+\]
+Then the curve escapes at $r$ if and only if $\max_cF_c(r)\ge0$. Call $r$ \emph{free} if $\max_cF_c(r)>0$.
+
+\begin{proposition}\label{prop:N}
+Let $K$ be a convex polygon of minimum width $1$, realised by a side with outward normal $n_b$. If for some arc
+normal $t$ of $Z$ both rotations $n_b-t$ and $n_b+\pi-t$ are free, then $E(K)<\zeta$. The same holds for the mirror
+image of $Z$.
+\end{proposition}
+\begin{proof}
+Freeness is open, so it holds with a margin $m>0$ for all $t$ in a short interval $J$ of arc normals. Replace that
+piece of arc by its chord. The support function changes only on $J$, by at most $1-\cos(|J|/2)$. At a rotation that
+puts no direction of $J$ on a width line, the new curve still has width at least $1$ across the width lines, so it
+escapes. At the other rotations some circuit keeps a margin $m-O(|J|^2)>0$.
+\end{proof}
+
+On triangles this test reproduces the arc boundary of Theorem~\ref{thm:A} exactly. It finds nothing at
+$T(30^\circ,30^\circ)$, where the loss comes from the corner mechanism instead.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/trapezoids.pdf}
+\caption{Trapezoids of minimum width $1$ with base $[0,b]$ and a top of the given length, slid along the base. Blue:
+$E=\zeta$ by Corollary~\ref{cor:G}. Red: $E<\zeta$ by Proposition~\ref{prop:N}, or Proposition~\ref{prop:C} for the
+triangles (top length $0$). Grey: undecided.}
+\label{fig:trap}
+\end{figure}
+
+For trapezoids (Figure~\ref{fig:trap}), $439$ shapes split into $164$ with $E=\zeta$, $94$ (plus the triangles of
+Proposition~\ref{prop:C}) with $E<\zeta$, and $178$ genuine trapezoids that remain undecided. No shape meets both tests.
+In every undecided trapezoid, at the atom rotation only the width strip is tight: the triangle formed by the base and
+the legs has $F\le-0.07$. For the strip the corner state has norm $\cos2\psi<1$. Together with the arc test, this
+suggests that $Z$ is a first-order local minimiser for all of them. This is a heuristic judgement from the tight
+constraints, not a proof. Local is not global, though. A trapezoid whose very short top sits over the apex of a
+triangle with $E<\zeta$ lies inside a slight enlargement of that triangle, so $E<\zeta$ for short enough tops. The
+shorter path there is a finite deformation, not an infinitesimal one.
+
+%======================================================================
+\section{Beyond the corner: truncated calipers}\label{sec:trunc}
+%======================================================================
+
+Past the corner boundary the optimum truncates the corner $C$, as Gibbs observed numerically. We use the
+two-parameter family
+\[
+  A=(a,0)\to\text{unit arc about }B\to C_1=(\tfrac a2+e,\,c_y)\to C_2=(\tfrac a2-e,\,c_y)\to\text{mirror image}\to B,
+\]
+with tangent segments, and with $c_y$ fixed by the atom constraint $c_y+e\tan g=H$ of the triangle used at the atom
+(base angle $g$, height $H$). All pieces are exact. Escape is checked against every circuit at $4\times10^6$
+rotations, using the bound that a support function of a set within distance $R$ of $B$ is $R$-Lipschitz in the angle.
+The curve is scaled by $1+4\times10^{-6}$ to provide the margin. This is a floating-point certificate.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$g$ & certified length & $1-L/\zeta$ \\ \midrule
+$28.0^\circ$ & $2.2781606$ & $5.8\times10^{-5}$\\
+$28.5^\circ$ & $2.2776619$ & $2.8\times10^{-4}$\\
+$29.0^\circ$ & $2.2767919$ & $6.6\times10^{-4}$\\
+$30.0^\circ$ & $2.2738969$ & $1.9\times10^{-3}$\\
+$31.0^\circ$ & $2.2693952$ & $3.9\times10^{-3}$\\
+$33.0^\circ$ & $2.2552642$ & $1.0\times10^{-2}$\\ \bottomrule
+\end{tabular}
+\caption{Certified escape paths shorter than $\zeta$ for isosceles triangles $T(g,g)$ of height $1$. The corner
+boundary is at $g=\psi=27.555^\circ$.}
+\label{tab:trunc}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{fig/truncated.pdf}
+\caption{The certified truncated caliper for $T(30^\circ,30^\circ)$ (blue) and Zalgaller's curve (dashed).}
+\label{fig:trunc}
+\end{figure}
+
+For symmetric trapezoids near these triangles, the same family, now escaping the leg triangle of height $H_1>1$ at
+the atom, certifies $E<\zeta$ only for tops of length about $0.02$. From length $0.05$ on, its best curve is longer
+than $\zeta$: the cost is roughly $(H_1-1)\zeta$, with $H_1-1\approx0.28\times$(top length), which soon outweighs the
+gain from truncation.
+
+\begin{conjecture}\label{conj:T}
+Most trapezoids left undecided in Figure~\ref{fig:trap}, in particular those with a top of length at least $0.3$
+centred over a base of length at least $3.5$, have $E=\zeta w$. In particular, Corollary~\ref{cor:G} is far from
+sharp for trapezoids.
+\end{conjecture}
+
+A natural line of attack is a \emph{disjunctive} calibration. At each source direction, an escaping path either has
+width at least $1$ across it, or escapes the leg triangle at both matching rotations. Either inequality integrates to
+the same total $\zeta$. For convex paths whose width across the gap normal is at least $1$, the ledger stays in the
+unit disc for every switching pattern, in each trapezoid we tested. When the atom itself switches, the best choice we
+found reaches $|R|=1.04$. A different argument is needed for paths that are low over their chord.
+
+%======================================================================
+\section{Open problems}
+%======================================================================
+\begin{enumerate}
+\item Prove Conjecture~\ref{conj:T}, or find the true criterion for $E(K)=\zeta w$ among trapezoids.
+\item Determine $E(T)$ just past each boundary. Past the corner boundary, prove that the truncated caliper is optimal
+  (Gibbs's phase 2). Past the arc boundary, find the structure of the optimum; this regime is invisible in the
+  isosceles family.
+\item Prove uniqueness of the minimiser in the open region. The equality analysis of the calibration points to it, but
+  a rigorous proof needs the calibration for rectifiable curves, since the minimiser has arcs.
+\item Formalise the calibration itself (the angular ledger and Lemma~\ref{lem:migr}) in Lean.
+\end{enumerate}
+
+\subsection*{Acknowledgements}
+[To be completed by the author: credit for independent reviewers, and a statement on the use of AI assistance.]
+
+%======================================================================
+\appendix
+\section{Computer-assisted components}\label{app:computer}
+%======================================================================
+All code is in the accompanying repository.
+\begin{itemize}
+\item \textbf{Five-point exclusion} (Proposition~\ref{prop:five}): \texttt{certify\_fivepoint.py}, exact rationals with
+  interval constants (14\,s). In Lean~4 (Mathlib), \texttt{LIF.five\_point\_exclusion\_kernel} checks the finite
+  certificate with \texttt{decide +kernel} in 27 chunks (about 17 minutes) and uses only \texttt{propext},
+  \texttt{Classical.choice} and \texttt{Quot.sound}. The soundness chain (Cauchy--Schwarz per chord, affinity, the
+  closed-form minimum, the corner lemma, the cast from $\mathbb Q$ to $\R$, coverage including the unbounded tail) is
+  proved over $\R$. \texttt{five\_point\_exclusion\_angles} restates it in the angles $(\alpha,\beta)$. The constants
+  $\zeta<2.29$, $\cot2\varphi\ge1.52$ and $\cot2\psi\ge0.69$ are proved in Lean from the defining properties of
+  $\varphi$ and $\psi$ (\texttt{Constants.lean}).
+\item \textbf{Identities} (\texttt{Identities.lean}, \texttt{Sharpness.lean}): Lemma~\ref{lem:identities}, the corner
+  identity, the gain lemma, and the closed forms used in Propositions~\ref{prop:S} and~\ref{prop:C}.
+\item \textbf{Order theory} (\texttt{Order.lean}, \texttt{Lambda.lean}): \TD{} Lemmas A.2 and A.9 in combinatorial
+  form, the three-phase structure, and Lemma~\ref{lem:lambda}. The geometric inputs, that a standard path is simple
+  and that chords of a convex polygon cross exactly when their endpoints alternate, are not formalised.
+\item \textbf{Corner slack} (Proposition~\ref{prop:C}, (C4)): \texttt{corner\_slack\_iv.py}, python-flint ball
+  arithmetic.
+\item \textbf{Competitors} (Section~\ref{sec:trunc}): \texttt{truncated.py} and \texttt{trapezoid\_competitors.py},
+  floating point with Lipschitz bounds.
+\item \textbf{Not formalised:} the calibration (Sections~\ref{sec:prelim}--\ref{sec:convex} and
+  Lemma~\ref{lem:migr}), the polygonal reduction, and \TD{} Lemmas A.4--A.5. These are written proofs, checked by
+  two independent readers.
+\end{itemize}
+
+\section{Results imported from Temerev--Doria}\label{app:audit}
+The only triangle-specific inputs are the escape criterion with general weights, the one-segment case,
+$h_{\max}<w$, the clearance of the arm at the support contact, and the separation of the corner atoms from the
+continuous blocks. The gnomon is symmetric while our triangles need not be, so every use of reflection was replaced
+by pairing $T(\alpha,\beta)$ with $T(\beta,\alpha)$. Lemmas 4.1--4.2 (aggregation and Abel summation), A.1 (reduction),
+A.2 (endpoint peeling), A.4 (outer cap), A.5 (two-gap estimate), A.7 (selected $\Lambda$-gap) and A.9 (anchored
+sweep) were read line by line and use nothing about the shape. A.5 needs only a class of paths closed under
+hull-enlarging replacements with no more segments, which holds because escape is monotone under hull inclusion.
+Lemma A.8 (outer-order exclusion) is replaced by Proposition~\ref{prop:five}, and Theorem A.6 by
+Lemma~\ref{lem:lambda}. \TD's reflection into a separate ledger frame is not needed: our atom already points along the
+outward normal of the gap.
+
+\begin{thebibliography}{99}
+\bibitem{aww} R.~Alexander, J.~E.~Wetzel, W.~Wichiramala, The $\Lambda$-property of arcs, arXiv:1907.06155 (2019).
+\bibitem{besicovitch} A.~S.~Besicovitch, On arcs that cannot be covered by an open equilateral triangle of side 1,
+  Math.\ Gaz.\ 49 (1965), 286--288; see also \cite{td} for the escape formulation.
+\bibitem{coulton} P.~Coulton, Y.~Movshovich, Besicovitch triangles cover unit arcs, Geom.\ Dedicata 123 (2006).
+\bibitem{deng-tri} Deng, Universal triangle covering curve and polygonal chain, arXiv:2608.01393 (2026).
+\bibitem{deng-quad} Deng, Numerical investigation of Bellman's lost-in-a-forest problem for quadrilaterals,
+  arXiv:2611.36757 (2026).
+\bibitem{finchwetzel} S.~R.~Finch, J.~E.~Wetzel, Lost in a forest, Amer.\ Math.\ Monthly 111 (2004), 645--654.
+\bibitem{gerrietspoole} J.~Gerriets, G.~Poole, Convex regions which cover arcs of constant length, Amer.\ Math.\ Monthly
+  81 (1974), 36--41.
+\bibitem{gibbs} P.~Gibbs, Lost in an isosceles triangle, viXra:1607.0015 (2016); Bellman's escape problem for convex
+  polygons, viXra:1606.0050 (2016).
+\bibitem{movshovich} Y.~Movshovich, J.~E.~Wetzel (2011) and Y.~Movshovich (2012): isosceles triangles with base
+  angle in $[45^\circ,60^\circ]$, as cited in \cite{td}. [Exact references to be filled in.]
+\bibitem{panraksa} C.~Panraksa, W.~Wichiramala, Wetzel's sector covers unit arcs, Period.\ Math.\ Hungar.\ 82 (2021),
+  213--222.
+\bibitem{td} A.~Temerev, L.~Doria, The exact solution of Bellman's lost-in-a-forest problem for the golden gnomon,
+  arXiv:2607.24483 (2026).
+\bibitem{zalgaller} V.~A.~Zalgaller, How to get out of the woods? On a problem of Bellman, Mat.\ Prosveshchenie 6
+  (1961), 191--195.
+\end{thebibliography}
+
+\end{document}
