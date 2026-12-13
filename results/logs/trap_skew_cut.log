@@ -1,0 +1,5 @@
+eps 0.0 deg: min over orientations of max(F_strip, F_T1) = -4.441e-16 at 145.127; length saved 0.000e+00 (ratio 1.0000000)
+eps 1.0 deg: min over orientations of max(F_strip, F_T1) = -4.441e-16 at 145.127; length saved 2.215e-07 (ratio 0.9999999)
+eps 2.0 deg: min over orientations of max(F_strip, F_T1) = -4.441e-16 at 145.127; length saved 1.772e-06 (ratio 0.9999992)
+eps 3.0 deg: min over orientations of max(F_strip, F_T1) = -4.441e-16 at 145.127; length saved 5.981e-06 (ratio 0.9999974)
+eps 4.0 deg: min over orientations of max(F_strip, F_T1) = -4.441e-16 at 145.127; length saved 1.418e-05 (ratio 0.9999938)

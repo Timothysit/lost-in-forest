@@ -1,3 +1,5 @@
+"""Superseded: see freeness.py / proof §11. trap_skew actually has E < zeta (Proposition N); the optimiser's
+~1e-4 noise hides the 1.4e-5 gain."""
 import sys; import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from multiprocessing import Pool

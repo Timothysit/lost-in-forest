@@ -590,22 +590,68 @@ L₁ lies strictly between P and Q, at distances x and y from them, with
 - **Thin trapezoids and parallelograms.** Any trapezoid whose two parallel sides are the width lines qualifies when
   the shorter side reaches over a point at distance ≥ 1.526w from both ends of the longer side, and the cot 2ψ
   inequality holds.
-- **Rectangles w × ℓ:** ℓ ≥ 3.833w suffices. This is weaker than the known exact condition, diameter ≥ ζw, i.e.
-  ℓ ≥ 2.05w (Finch–Wetzel). So Corollary G is a sufficient condition, not sharp in general.
+- **Rectangles w × ℓ:** the triangle route needs ℓ ≥ 3.833w, but a rectangle needs no triangle (Corollary G′ below
+  gives ℓ ≥ ζw, and the literature on rectangles goes further).
 - **Strictly convex shapes** (for example ellipses) are not covered, because K ∩ L₁ is a single point.
 - **Thin rhombi** are not covered either: their width lines meet K in sides that are offset along the strip. This is
   consistent with Deng's numerics, in which bent paths beat the strip path for rhombi with angle below 60°.
 
-A sharp general criterion would run the calibration with K's own constraint circuits rather than through an
-inscribed triangle. That is not attempted here.
+**Corollary G′ (rectangles).** If K ⊇ a w × ζw rectangle and K has minimum width w, then E(K) = ζw.
+*Proof.* Let Γ have length L < ζw. By Zalgaller's theorem Γ fits in a strip of width w; in that position its extent
+along the strip is at most L < ζw. So Γ fits in the rectangle, hence in K. With E(K) ≤ ζw this gives equality. □
+(For rectangles alone the literature proves more, down to diameter ≥ ζw; see Gerriets–Poole 1974 and Finch–Wetzel
+2004 as cited by T–D. We do not use that here.)
 
-*Numerical check (trapezoid_check.py).* Both trapezoids have width 1.
-- Trapezoid (0,0), (5,0), (3,1), (1.5,1) satisfies Corollary G. Its optimised escape length is 1.00028·ζ, which is
-  ζ within discretisation error.
-- Trapezoid (0,0), (4,0), (3.6,1), (3.2,1), whose top sits near one end, fails Corollary G. It still gives
-  1.00013·ζ.
+**Proposition N (free arc directions; a sufficient condition for E(K) < ζw).** Let K be a convex polygon of minimum
+width w = 1, with outward normal n_b of a side realising the width, and let Z be Zalgaller's curve in its own frame.
+For a rotation r write F_c(r) = Σ λ_i h_{Z}(n_i − r) − Σ λ_i h_K(n_i) for each *circuit* c of K's side normals
+(an opposite pair, or a positively spanning triple, with Σ λ_i n_i = 0, λ > 0). Z escapes K at r iff max_c F_c(r) ≥ 0.
+Call r *free* if max_c F_c(r) > 0. Suppose there is an arc normal t of Z (t in the open B-arc range (φ, 90° − 2ψ) or
+A-arc range (90° + 2ψ, 180° − φ)) such that both r = n_b − t and r = n_b + π − t are free. Then E(K) < ζ.
+The same holds with Z replaced by its mirror image.
 
-So the sharp criterion for polygons is strictly wider than Corollary G.
+*Proof.*
+- Freeness is an open condition, so both orientations are free with margin m > 0 for every t in a closed interval
+  J ∋ t of length ε, inside the arc range.
+- Replace the arc piece of Z with normals in J by its chord. The new curve Z′ is shorter by ε − 2 sin(ε/2) > 0.
+- h_{Z′} = h_Z outside J, because on a circular arc each point supports only its own normal. On J,
+  h_Z − (1 − cos(ε/2)) ≤ h_{Z′} ≤ h_Z.
+- Take any rotation r. If neither n_b − r nor n_b + π − r lies in J, the width of Z′ across the width lines is that of
+  Z, which is ≥ 1. So Z′ escapes the strip of width 1 containing K, hence escapes K.
+- Otherwise r = n_b − t′ or r = n_b + π − t′ with t′ ∈ J. Some circuit has F_c(Z, r) ≥ m, and
+  F_c(Z′, r) ≥ m − (Σ λ_i)(1 − cos(ε/2)) > 0 once ε is small. So Z′ escapes K at r. □
+
+This generalises the chord cut of Proposition S. On triangles the test reproduces Theorem A's arc boundary: it finds
+free arc normals exactly when max(α, β) > 2φ, and none at (30°, 30°), where the loss comes from the corner
+mechanism of Proposition C instead (freeness.py).
+
+*Correction of an earlier remark.* An earlier draft of this section said that the trapezoid
+(0,0), (4,0), (3.6,1), (3.2,1) has E = ζ (optimiser ratio 1.00013), and so that the sharp criterion is strictly
+wider than Corollary G. That was wrong. Z is free at both width orientations for B-arc normals t ∈ (φ, 21.4°), so
+Proposition N gives E < ζ. A direct check (trap_skew_cut.py) confirms it: cutting the arc over normals (φ, φ + 4°) still escapes at every
+orientation (0.0005° grid, exact support functions) and saves 1.4·10⁻⁵. That is below the optimiser's noise of about
+10⁻⁴, which is why the optimiser missed it.
+
+*Trapezoid map (trapezoid_map.py).* Trapezoids (0,0), (b,0), (x₂,1), (x₁,1) of minimum width 1, with
+b ∈ {2.5, …, 7}, top length 0–2.2 and the top slid along the base (439 shapes):
+- Corollary G proves E = ζ for 164 of them.
+- Proposition N proves E < ζ for 94.
+- No shape satisfies both, as it must be.
+- 181 are undecided. Most are of two kinds:
+  - some inscribed triangle meets the arc condition max(α, β) ≤ 2φ but none meets the corner condition. This is the
+    trapezoid analogue of Proposition C, which is not yet proved for polygons;
+  - short shapes (b ≤ 3.5) or tops near one end, where Z is not free but other paths (diagonals, bent paths) may win
+    globally, or the rectangle literature may apply.
+
+So whether Corollary G is sharp for trapezoids is open. Proposition N rules out much of the complement, and the
+remaining gap is mostly the corner mechanism.
+
+A calibration with any family of inscribed height-w triangles (a different triangle per source direction) does not
+go beyond Corollary G. Tightness at Z gives the conditions: on the B-arc a triangle with β ≤ t + φ and α ≤ 90° − t at
+source normal t (so β ≤ 2φ is needed near t = φ), the mirror on the A-arc, and α + β ≤ 2ψ at the atom; a ledger scan
+confirms these are also sufficient for convex paths. For a set of apex positions forming an interval, these hold exactly
+when one apex works for all three. Closing the gap therefore needs genuinely disjunctive arguments, which use the
+strip at some orientations and other circuits at others.
 
 **Remark U (uniqueness; sketch only, not a theorem here).** The equality analysis of the calibration points to the
 scaled Zalgaller curve being the *unique* shortest escape path when α + β < 2ψ and max(α, β) ≤ 2φ.

@@ -1,0 +1,7 @@
+triangle (20,30): free arc normals? False
+triangle (20,33): free arc normals? False
+triangle (20,34): free arc normals? True
+triangle (30,30): free arc normals? False
+triangle (10,40): free arc normals? True
+triangle (27.5,27.5): free arc normals? False
+trap_skew: free arc normals 16.64..21.41 deg (189 grid points); G: None
