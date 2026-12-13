@@ -235,9 +235,17 @@ The gnomon is symmetric and our triangle need not be, so every use of reflection
     minimum, the corner lemma for k-boxes, the ℚ→ℝ cast, and coverage, including the unbounded tail.
   - `Identities.lean` proves (I1) and (I2) from the cubic, the corner identity, the corner-state identity and the
     sum-to-product mass identity, all with the standard axioms only.
+  - `Order.lean` proves the order theory of §6 (standard axioms only):
+    - T–D Lemma A.2 in combinatorial form: a non-crossing Hamiltonian path moves only between cyclically adjacent
+      remaining vertices;
+    - the remaining sets are intervals with the current vertex at an end, hence no valley and unimodal times;
+    - the three phases (A.15) for every gap position;
+    - T–D Lemma A.9 (anchored sweep: anchors central, one prefix, one suffix, the rest in fan order).
+    - The geometric inputs, not formalised, are that a standard path is simple and that chords of a convex polygon
+      cross iff their endpoints alternate.
   - Elementary links kept outside Lean: cot 2φ = 1.5260 ≥ 1.52, cot 2ψ = 0.6973 ≥ 0.69, ζ < 2.29, and
     2.29/(1+√2) = 0.9486 ≤ 0.95.
 - Recommended before circulating:
   1. an independent line-by-line read of §4–§6 against T–D;
-  2. optionally, extending the Lean development to the order-theoretic lemmas (A.2, A.9);
+  2. ~~extending the Lean development to the order-theoretic lemmas (A.2, A.9)~~ (done, Order.lean);
   3. a figure set (curve, walk, migrated walk, certificate cells).
