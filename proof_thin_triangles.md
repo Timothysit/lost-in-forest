@@ -283,51 +283,36 @@ below.
 gap FT (F ≺ T) and some hull vertex M on the parallel opposite support line satisfy F ≺ M ≺ T.
 
 *Set-up.*
-- Label the hull vertices 0, …, m (m = n − 1) counterclockwise from the start. A reflection, which preserves the
-  claim, makes the first step go to vertex 1.
-- Edge e_k joins k to k + 1, with e_m = (m, 0). Its outward-normal angles lift to θ₀ < θ₁ < … < θ_m < θ₀ + 2π.
-- Vertex k's normal cone is [θ_{k−1}, θ_k] (for k = 0, [θ_m − 2π, θ₀]). The cones of the vertices strictly between
-  two edges e_a, e_b of one chain fill [θ_a, θ_b].
-- Each exterior angle of the strictly convex hull is < π.
-- The visiting times are unimodal with peak at the last vertex j (Order.lean `unimodal`): they increase on the upper
-  chain 1, …, j and decrease on the lower chain j+1, …, m. Upper edges are e₀, …, e_{j−1}; lower edges are
-  e_j, …, e_m.
+- Label the hull vertices 0, …, m counterclockwise from the start. Edge e_g joins g and g + 1, with e_m = (m, 0).
+- The outward-normal angles lift to θ₀ < … < θ_m < θ₀ + 2π, and vertex k ≥ 1 has normal cone [θ_{k−1}, θ_k].
+- Each exterior angle is < π: θ₀ + 2π − θ_m < π at the start, and θ_k − θ_{k−1} < π at k ≥ 1.
 
-*Runs.*
-- Write η = 0, R₁, R₂, …, R_r with maximal runs R_i. Odd runs lie on the upper chain, even runs on the lower chain.
-- Each run is a block of consecutive labels traversed along its chain: up the upper chain, down the lower chain. This
-  is the deque order: repeated choices from one end of the remaining interval.
-- Let x_i be the last vertex of R_i, so x_r = j. The untraversed hull edges (gaps) are:
-  - G₀ = e_m, joining 0 and the first vertex of R₂. Its arch is R₁. If r = 1, η is convex and e_m is its only gap.
-  - G_i (1 ≤ i ≤ r − 2), joining x_i to the first vertex of R_{i+2}, the next vertex on the same chain. Its arch is
-    R_{i+1}.
-  - G_{r−1}, joining x_{r−1} and j, only if |R_r| ≥ 2. Its arch is R_r ∖ {j}.
-- Their earlier endpoints are visited at times 0 < t(x₁) < t(x₂) < …, so this is also their temporal order.
-- Set E₋₁ = e₀ (the first link), E_i = G_i (0 ≤ i ≤ K − 1), and E_K = the last link. The last link is a hull edge,
-  since the final two remaining vertices are adjacent.
-- Reading off the runs gives two facts:
-  - (a) the arch of E_i is exactly the set of vertices strictly between E_{i−1} and E_{i+1}, which lie on the chain
-    opposite to E_i. So the E's alternate between the chains, and the arch's normal cones fill the interval between
-    θ(E_{i−1}) and θ(E_{i+1}).
-  - (b) Upper E's appear in increasing angle and lower E's in decreasing angle. Also E₋₁, E₀ are the two edges at
-    vertex 0, and E_{K−1}, E_K the two edges at vertex j.
+*Frontier argument.*
+- By Order.lean `suffix_ivl`, after each step the unvisited vertices form an interval [l, r] ⊆ [1, m], and each step
+  removes l or r.
+- The visited region is bounded by the frontier edges e_{l−1} (upper side) and e_r (lower side). Put
+  f = θ_{l−1} + π − θ_r.
+- Each step raises l or lowers r, so f increases.
+- **Start.** Initially [l, r] = [1, m], so f = θ₀ + π − θ_m < 0.
+- **End.** If f stayed negative until one vertex c remained, then l = r = c gives f = θ_{c−1} + π − θ_c > 0, a
+  contradiction.
+- So at some step f first becomes ≥ 0. Let c be the vertex removed at that step.
+  - **If c = l:** the other frontier e_r is unchanged, and θ_{l−1} + π < θ_r ≤ θ_l + π. So θ_r − π lies in
+    [θ_{c−1}, θ_c], the normal cone of c. The edge e_r has its far end r + 1 (or 0) already visited and r still
+    unvisited. So e_r is a gap, and c is visited strictly between its two ends.
+  - **If c = r:** symmetrically, θ_{r−1} ≤ θ_{l−1} + π < θ_r. So c supports the antipode of e_{l−1}, whose end l − 1
+    is visited and whose end l is not.
+- In both cases M = c lies on the support line parallel to the gap, on the opposite side, and F ≺ M ≺ T. □
 
-*Crossing.*
-- Put c_i = θ(E_i) + π if E_i is upper ("a-terms") and c_i = θ(E_i) if lower ("b-terms"). The a-terms increase and
-  the b-terms decrease along the list.
-- **Start.** At vertex 0 the exterior angle θ₀ + 2π − θ_m is < π. So the first pair has a = θ₀ + π < θ_m = b.
-- **End.** At vertex j the exterior angle θ_j − θ_{j−1} is < π. So in the last pair, a = θ_{j−1} + π > θ_j = b.
-- Let p be the first pair (c_{p−1}, c_p) with a ≥ b; then 1 ≤ p ≤ K, and the pair before it has a < b. The shared
-  term c_{p−1} has index i = p − 1 ∈ [0, K − 1], so it belongs to a gap. Either:
-  - c_i is an a-term: b_{i+1} ≤ θ(E_i) + π < b_{i−1}; or
-  - c_i is a b-term: a_{i−1} < θ(E_i) ≤ a_{i+1}, i.e. θ(E_i) − π lies between θ(E_{i−1}) and θ(E_{i+1}).
-- In both cases the antipode of E_i's outward normal lies in the union of the arch's normal cones, by (a). So some
-  arch vertex M supports the direction opposite to E_i: it lies on the parallel opposite support line, and
-  t(F) < t(M) < t(T). The distance between the two lines is positive because M is off the gap line (n ≥ 3). □
+*Lean.* This is `LIF.lambda_configuration` in lean/LeanCert/Lambda.lean, which uses only the standard axioms. Its
+hypotheses are the start and turn inequalities above. It does not need the first step to go to vertex 1.
 
-*Check (lambda_check.py).* 20,000 random pairs (strictly convex polygon with n = 3 … 11, random deque path). In each
-the script verifies the run and gap structure, (a), (b), the start and end inequalities, and that the selected gap is
-a Λ-gap; brute force confirms one exists. All pass.
+*Earlier, longer proof.* The run decomposition (runs alternate between the chains, each gap's arch is the run between
+its neighbouring edges, then a crossing of the two monotone angle sequences) reaches the same conclusion. It is kept
+in lambda_check.py as a second construction.
+
+*Check (lambda_check.py).* 20,000 random pairs (strictly convex polygon with n = 3 … 11, random deque path). Both
+constructions (frontier and runs) select a valid Λ-gap in every case, and brute force confirms one exists.
 
 **Proof of Theorem A (assembled).**
 1. E ≤ ζw by §1.
@@ -378,6 +363,7 @@ a Λ-gap; brute force confirms one exists. All pass.
     - the remaining sets are intervals with the current vertex at an end, hence no valley and unimodal times;
     - the three phases (A.15) for every gap position;
     - T–D Lemma A.9 (anchored sweep: anchors central, one prefix, one suffix, the rest in fan order).
+    - The Λ-configuration theorem for standard paths (Lemma A.6′), in Lambda.lean.
     - The geometric inputs, not formalised, are that a standard path is simple and that chords of a convex polygon
       cross iff their endpoints alternate.
   - Elementary links kept outside Lean: cot 2φ = 1.5260 ≥ 1.52, cot 2ψ = 0.6973 ≥ 0.69, ζ < 2.29, and

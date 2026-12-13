@@ -79,6 +79,22 @@ def check(n):
     assert pstar - 1 >= 1 and pstar - 1 <= K
     assert is_lambda(gap), (path, gap)
     assert any(is_lambda(k) for k in gaps)
+    # frontier argument (the proof formalised in lean/LeanCert/Lambda.lean): f = th[l-1] + pi - th[r] over time
+    l, r = 1, m
+    found = None
+    for s_ in range(1, m + 1):
+        v = path[s_]
+        f_old = th[l - 1] + np.pi - th[r]
+        assert f_old < 0
+        if v == l: l += 1
+        else: assert v == r; r -= 1
+        if l > r: break
+        if th[l - 1] + np.pi - th[r] >= 0:
+            found = (v, r if v == l - 1 else l - 1); break
+    assert found is not None
+    M, g = found
+    F, T, A = arch(g)
+    assert M in A and is_lambda(g), (path, found)
     return K
 
 
