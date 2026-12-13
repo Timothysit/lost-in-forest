@@ -683,3 +683,51 @@ scaled Zalgaller curve being the *unique* shortest escape path when α + β < 2�
 Making this rigorous needs the calibration and the rigidity step for general rectifiable curves (cf. T–D
 Remark 4.3), because the minimiser is not polygonal. That has not been done.
 
+
+## 12. Truncated calipers: explicit competitors past the corner boundary [C, floating point]
+
+**Family (truncated.py).** Symmetric curves of width 1 with two parameters (a, e):
+A = (a, 0) → tangent segment → unit arc about B = 0 → tangent segment → C₁ = (a/2 + e, c_y) → C₂ = (a/2 − e, c_y) →
+the mirror image back to B. The height c_y is fixed by the atom constraint of the triangle used there:
+c_y + e·tan g = H, where g is that triangle's base angle and H its height. Zalgaller's curve is a = sec φ, e = 0.
+Everything is exact (segments and circular arcs); only the escape check is numerical.
+
+**Certificate.** After optimising (a, e), the curve is scaled by σ = 1 + 4·10⁻⁶. Escape is checked on
+4·10⁶ rotations against every circuit of K, with exact support functions. The check needs a margin above the grid
+error (Σλ)·σR·π/M, using that a support function of a set within distance R of B is R-Lipschitz in the angle. This
+is a floating-point certificate. An interval-arithmetic version, as in corner_slack_iv.py, would make it rigorous.
+
+**Isosceles triangles T(g, g), height 1** (corner boundary at g = ψ = 27.555°; results/logs/truncated_isosceles.log):
+
+| g | certified length | 1 − L/ζ |
+|---|---|---|
+| 28.0° | 2.2781606 | 5.8·10⁻⁵ |
+| 28.5° | 2.2776619 | 2.8·10⁻⁴ |
+| 29.0° | 2.2767919 | 6.6·10⁻⁴ |
+| 30.0° | 2.2738969 | 1.9·10⁻³ |
+| 31.0° | 2.2693952 | 3.9·10⁻³ |
+| 33.0° | 2.2552642 | 1.0·10⁻² |
+
+These are upper bounds for E(T). They give explicit numbers for Proposition C, and match Gibbs's "truncated
+caliper" phase (about 28°–30.8°). Above 30.8° Gibbs reports a different phase, so the true values there may be
+lower still.
+
+**Symmetric trapezoids near these triangles (trapezoid_competitors.py, results/logs/trapezoid_competitors.log).**
+Base b, centred top of length l. The curve has to escape the triangle T₁ formed by the base and the legs at the
+atom, and T₁ has height H₁ > 1, so the family is used with g = leg angle and H = H₁.
+- A certified gain appears only for very short tops: l = 0.02 at b = 3.3 (gain 7·10⁻⁵) and at b = 3.1 (4.9·10⁻³).
+- For l ≥ 0.05 at b ≤ 3.6, and for every l > 0 at b ≥ 3.4, the best curve in the family is longer than ζ. The penalty
+  is roughly (H₁ − 1)·ζ, and H₁ − 1 grows like 0.28·l, which soon outweighs the truncation gain of 10⁻⁴ to 10⁻².
+
+**What this says about the undecided trapezoids of §11.** The rigorous continuity argument (E(K_l) < ζ for small l)
+is real but reaches only a sliver: tops of length a few hundredths. For the undecided trapezoids in the map
+(top length ≥ 0.3), Zalgaller's curve is a first-order local minimiser (§11), and this family finds nothing shorter.
+That is evidence, not proof, for
+
+**Conjecture T.** For most of the undecided trapezoids, in particular those with a top of length ≥ 0.3 centred over
+a base of length ≥ 3.5, E = ζ. If so, Corollary G is far from sharp for trapezoids, and the true criterion is a
+genuinely disjunctive one, using the strip at some orientations and the leg triangle at others.
+
+The family is restrictive (symmetric, with tangent segments and unit arcs), so a richer family could still find
+gains. The natural next steps are an asymmetric family for off-centre tops, and a certified lower-bound search
+(branch over orientations and circuits) for one or two undecided trapezoids.

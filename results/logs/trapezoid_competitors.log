@@ -1,0 +1,35 @@
+b=3.60 l=0.00: leg angle 29.055 H1=1.0000  best length 2.2766740 gain +7.10e-04  E < zeta (certified)
+b=3.60 l=0.02: leg angle 29.190 H1=1.0056  best length 2.2858848 gain -3.33e-03  no certified gain
+b=3.60 l=0.05: leg angle 29.396 H1=1.0141  best length 2.2999345 gain -9.50e-03  no certified gain
+b=3.60 l=0.10: leg angle 29.745 H1=1.0286  best length 2.3240253 gain -2.01e-02  no certified gain
+b=3.60 l=0.20: leg angle 30.466 H1=1.0588  best length 2.3748340 gain -4.24e-02  no certified gain
+b=3.60 l=0.30: leg angle 31.218 H1=1.0909  best length 2.4293731 gain -6.63e-02  no certified gain
+b=3.60 l=0.50: leg angle 32.829 H1=1.1613  best length 2.5506571 gain -1.20e-01  no certified gain
+b=3.50 l=0.00: leg angle 29.745 H1=1.0000  best length 2.2747850 gain +1.54e-03  E < zeta (certified)
+b=3.50 l=0.02: leg angle 29.887 H1=1.0057  best length 2.2842454 gain -2.61e-03  no certified gain
+b=3.50 l=0.05: leg angle 30.101 H1=1.0145  best length 2.2986779 gain -8.95e-03  no certified gain
+b=3.50 l=0.10: leg angle 30.466 H1=1.0294  best length 2.3234292 gain -1.98e-02  no certified gain
+b=3.50 l=0.20: leg angle 31.218 H1=1.0606  best length 2.3756456 gain -4.27e-02  no certified gain
+b=3.50 l=0.30: leg angle 32.005 H1=1.0938  best length 2.4317110 gain -6.73e-02  no certified gain
+b=3.50 l=0.50: leg angle 33.690 H1=1.1667  best length 2.5564122 gain -1.22e-01  no certified gain
+b=3.40 l=0.00: leg angle 30.466 H1=1.0000  best length 2.2720058 gain +2.76e-03  E < zeta (certified)
+b=3.40 l=0.02: leg angle 30.613 H1=1.0059  best length 2.2817130 gain -1.50e-03  no certified gain
+b=3.40 l=0.05: leg angle 30.838 H1=1.0149  best length 2.2965238 gain -8.00e-03  no certified gain
+b=3.40 l=0.10: leg angle 31.218 H1=1.0303  best length 2.3219273 gain -1.92e-02  no certified gain
+b=3.40 l=0.20: leg angle 32.005 H1=1.0625  best length 2.3755310 gain -4.27e-02  no certified gain
+b=3.40 l=0.30: leg angle 32.829 H1=1.0968  best length 2.4330960 gain -6.79e-02  no certified gain
+b=3.40 l=0.50: leg angle 34.592 H1=1.1724  best length 2.5611310 gain -1.24e-01  no certified gain
+b=3.30 l=0.00: leg angle 31.218 H1=1.0000  best length 2.2681905 gain +4.43e-03  E < zeta (certified)
+b=3.30 l=0.02: leg angle 31.373 H1=1.0061  best length 2.2781391 gain +6.69e-05  E < zeta (certified)
+b=3.30 l=0.05: leg angle 31.608 H1=1.0154  best length 2.2933198 gain -6.60e-03  no certified gain
+b=3.30 l=0.10: leg angle 32.005 H1=1.0312  best length 2.3193603 gain -1.80e-02  no certified gain
+b=3.30 l=0.20: leg angle 32.829 H1=1.0645  best length 2.3743155 gain -4.21e-02  no certified gain
+b=3.30 l=0.30: leg angle 33.690 H1=1.1000  best length 2.4333348 gain -6.81e-02  no certified gain
+b=3.30 l=0.50: leg angle 35.538 H1=1.1786  best length 2.5645718 gain -1.26e-01  no certified gain
+b=3.10 l=0.00: leg angle 32.829 H1=1.0000  best length 2.2567544 gain +9.45e-03  E < zeta (certified)
+b=3.10 l=0.02: leg angle 32.998 H1=1.0065  best length 2.2671574 gain +4.89e-03  E < zeta (certified)
+b=3.10 l=0.05: leg angle 33.254 H1=1.0164  best length 2.2830328 gain -2.08e-03  no certified gain
+b=3.10 l=0.10: leg angle 33.690 H1=1.0333  best length 2.3102666 gain -1.40e-02  no certified gain
+b=3.10 l=0.20: leg angle 34.592 H1=1.0690  best length 2.3677378 gain -3.93e-02  no certified gain
+b=3.10 l=0.30: leg angle 35.538 H1=1.1071  best length 2.4294362 gain -6.63e-02  no certified gain
+b=3.10 l=0.50: leg angle 37.569 H1=1.1923  best length 2.5664391 gain -1.26e-01  no certified gain

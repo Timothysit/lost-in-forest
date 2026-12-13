@@ -1,0 +1,7 @@
+isosceles triangles T(g, g), height 1; corner boundary g = psi = 27.555330148442547
+T(28.0): a=1.041539 e=0.017057 sigma=1.0000040  certified length 2.27816060  1 - L/zeta = 5.752e-05  certified True (margin 3.1e-06 > 2.7e-06)
+T(28.5): a=1.039278 e=0.036016 sigma=1.0000040  certified length 2.27766188  1 - L/zeta = 2.764e-04  certified True (margin 3.1e-06 > 2.7e-06)
+T(29.0): a=1.037065 e=0.054735 sigma=1.0000040  certified length 2.27679190  1 - L/zeta = 6.583e-04  certified True (margin 3.1e-06 > 2.7e-06)
+T(30.0): a=1.032796 e=0.091429 sigma=1.0000040  certified length 2.27389694  1 - L/zeta = 1.929e-03  certified True (margin 3.1e-06 > 2.7e-06)
+T(31.0): a=1.028744 e=0.127093 sigma=1.0000040  certified length 2.26939515  1 - L/zeta = 3.905e-03  certified True (margin 3.1e-06 > 2.7e-06)
+T(33.0): a=1.021344 e=0.195165 sigma=1.0000040  certified length 2.25526415  1 - L/zeta = 1.011e-02  certified True (margin 3.1e-06 > 2.7e-06)
