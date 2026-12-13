@@ -137,3 +137,33 @@ def angular_ledger(a_deg, b_deg, n_arc=2000, mirror=False):
         if best is None or m < best[0]:
             best = (m, f)
     return best
+
+
+def angular_walk(a_deg, b_deg, n_arc=400):
+    """Angular-order vector list (CCW from the gap normal) split into the gnomon-style blocks:
+    returns (Vhalf, sectorA, Z1, Z2, sectorB) with sectorA = vectors before the first corner-window atom,
+    sectorB = vectors after the second; Vhalf = half of the gap atom."""
+    dirs, mass, src, role = vectors(a_deg, b_deg, n_arc=n_arc)
+    U = np.c_[np.cos(dirs), np.sin(dirs)] * mass[:, None]
+    atom_src = src.max()                                   # atom is the last source
+    is_atom0 = (src == atom_src) & (role == 0)
+    z = np.flatnonzero((src == atom_src) & (role != 0))
+    rel = np.mod(dirs + np.pi/2, 2*np.pi)
+    zr = np.sort(rel[z]); z_order = z[np.argsort(rel[z])]
+    others = np.flatnonzero(src != atom_src)
+    others = others[np.argsort(rel[others], kind="stable")]
+    A = others[rel[others] < zr[0]]; B = others[rel[others] > zr[1]]
+    assert len(A) + len(B) == len(others), "a continuous block falls between the two corner atoms"
+    return U[is_atom0].sum(0) / 2, U[A], U[z_order[0]], U[z_order[1]], U[B]
+
+
+def migrated_ledger_max(a_deg, b_deg, n_arc=400):
+    """max |R| over all walks P, 1/2 Z0, A\\P, Z1, Z2, B\\S, 1/2 Z0, S (P prefix of A, S suffix of B)."""
+    H, A, Z1, Z2, B = angular_walk(a_deg, b_deg, n_arc)
+    best = 0.0
+    for i in range(0, len(A) + 1, max(1, len(A) // 60)):
+        for j in range(0, len(B) + 1, max(1, len(B) // 60)):
+            steps = np.vstack([A[:i], H, A[i:], Z1, Z2, B[:len(B) - j], H, B[len(B) - j:]])
+            R = -np.cumsum(steps, 0)                   # total is 0, so the suffix state = -(prefix sum)
+            best = max(best, np.linalg.norm(R[:-1], axis=1).max())
+    return best
