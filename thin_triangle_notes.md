@@ -75,3 +75,58 @@ longest side.
    (Zalgaller / Adhikari–Pitman) should transfer. The hard part is the global "rigidity" step that rules out far-away
    competitors.
 3. Certified two-sided numerics (Keller-style) at a few interior triangles, as evidence.
+
+## Lower bound via balanced support calibration (calibration.py)
+
+The framework is from Temerev–Doria 2607.24483 §3–4 (their Remark 4.6 says it applies to any triangle).
+- **Source measure** ν, in Zalgaller's frame:
+  - density 1 on the B-arc normals [φ, 90° − 2ψ] and on the A-arc normals [90° + 2ψ, 180° − φ];
+  - an atom μ = 2 sin 2ψ at −90° (the normal of AB, away from C);
+  - total mass π − 2φ − 4ψ + 2 sin 2ψ = ζ, using **sin 2ψ = tan φ + tan ψ**.
+- **Triangle inequality** at source t, with width normalised to 1:
+  h(t) + p·h(t+π+α) + q·h(t+π−β) ≥ 1, where p = sin β / sin(α+β) and q = sin α / sin(α+β), and
+  u_t + p·u_{t+π+α} + q·u_{t+π−β} = 0.
+  This is the strip's vector u_{t+π} split in two.
+- **Sandwich.** Integrating against ν gives Σ h(v_j) ≥ ζ. Abel summation gives Σ h(v_j) = Σ R_{i+1}·(P_{i+1} − P_i)
+  ≤ len, provided every suffix state |R_i| ≤ 1.
+- **On Zalgaller's curve the calibration is exactly tight.** S = len = ζ, and the ledger R is the unit tangent
+  (|R| = 1 + 1e-8 numerically, after the atom is split between A and B).
+
+### Ledger on saved optimal paths (ledger_scan.py → results/ledger_saved_paths.json)
+The atom is aligned with a hull-edge normal and split between that edge's two ends.
+- **Inside the region:** every optimal path has max|R| = 1.00000.
+- **Outside:** max|R| > 1, starting exactly at the boundary: (25,31) gives 1.0073, (28,28) gives 1.008, β = 35
+  gives about 1.0001. It grows steadily further out.
+
+### Competitors (competitor_scan.py → results/competitors.json, results/uncertified_competitors.png)
+- 490 local optima from random starts, for T(10,20), (20,30), (25,29), (5,32) and (15,15).
+- Every path shorter than 1.15ζ is certified (max|R| ≤ 1 + 1e-4).
+- The 23 uncertified paths all have len ≥ 1.155ζ, and **all are non-convex Z-shaped paths ("zees", two gaps)**.
+
+### KEY LEMMA (convex case): path-independent angular ledger
+- Take a convex standard path, traversed CCW, so its hull vertices are visited in boundary order and there is one
+  gap AB. Rotate ν so that the atom lies on the gap normal.
+- Every vector is then assigned in **CCW angular order from the gap normal**. The ledger states are therefore a
+  subset of R(θ) = Σ {vectors with direction in [θ, gap + 2π)}, plus the atom split. This depends only on (α, β),
+  not on the path. CW paths reduce to T(β, α) by reflection.
+- `angular_ledger()` computes this. **On a 1° grid of 2176 triangles, max|R| ≤ 1 holds iff α+β ≤ 2ψ and
+  max(α, β) ≤ 2φ (0 mismatches).**
+- Analytic content:
+  - The window blocks do not interleave with the arc blocks iff max(α, β) ≤ 2φ. The A-window ends at −φ+α and
+    the B-arc starts at φ; the A-arc ends at 180°−φ and the B-window starts at 180°+φ−β.
+  - Corner C: the state before is the unit tangent d₁ = (−cos 2ψ, sin 2ψ). Removing the q-piece first gives
+    X = d₁ − qμ·u_{90°−β}, and
+    sin(α+β)·sin(2ψ−β) − sin α·sin 2ψ = −sin(α+β−2ψ)·sin β.
+    So **|X| ≤ 1 iff α + β ≤ 2ψ**: the calibration's unit-disk condition at C is the corner-truncation threshold.
+  - Arc blocks: only role-0 vectors, so R rotates along the unit circle exactly as Zalgaller's tangent does.
+  - **Still to write:** an analytic bound for the states inside the two endpoint window blocks, where p- and
+    q-pieces interleave by angle (in the style of Temerev–Doria's radial monotonicity (4.14)). Numerically safe.
+- **Consequence (modulo that write-up): every convex escape path of T in the region has length ≥ ζ·w.**
+
+### Remaining for the full theorem: non-convex paths (rigidity)
+- After the standard polygonal reduction (Temerev–Doria Prop. A.1), a non-convex standard path has at least
+  2 gaps. Numerically the shortest such escape paths are zees at ≥ 1.155ζ w, a 15% margin.
+- Candidate tools:
+  - Adhikari–Pitman surgery / the T–D two-gap estimate (len ≥ (1+√2)h for a gap of strip width h with the arch
+    crossing). This needs h ≥ ζw/(1+√2) ≈ 0.944w in a suitable gap direction.
+  - Alternatively, a second calibration adapted to deque orders.

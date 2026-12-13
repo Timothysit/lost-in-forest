@@ -1,0 +1,65 @@
+T(10,20): 98 paths; shortest 1.00074 (max|R| 1.0000); uncertified 1, shortest uncertified len/zeta = 1.30371
+    len/zeta 1.00074  max|R| 1.0000  S/zeta 1.0007  nv 10
+    len/zeta 1.00080  max|R| 1.0000  S/zeta 1.0008  nv 14
+    len/zeta 1.00080  max|R| 1.0000  S/zeta 1.0008  nv 14
+    len/zeta 1.00098  max|R| 1.0000  S/zeta 1.0010  nv 8
+    len/zeta 1.00101  max|R| 1.0000  S/zeta 1.0010  nv 8
+    len/zeta 1.00104  max|R| 1.0000  S/zeta 1.0010  nv 10
+    len/zeta 1.00120  max|R| 1.0000  S/zeta 1.0012  nv 14
+    len/zeta 1.00121  max|R| 1.0000  S/zeta 1.0012  nv 10
+    len/zeta 1.00130  max|R| 1.0000  S/zeta 1.0013  nv 14
+    len/zeta 1.00134  max|R| 1.0000  S/zeta 1.0013  nv 14
+    len/zeta 1.00143  max|R| 1.0000  S/zeta 1.0014  nv 10
+    len/zeta 1.00150  max|R| 1.0000  S/zeta 1.0015  nv 8
+T(20,30): 98 paths; shortest 1.00090 (max|R| 1.0000); uncertified 8, shortest uncertified len/zeta = 1.18709
+    len/zeta 1.00090  max|R| 1.0000  S/zeta 1.0009  nv 14
+    len/zeta 1.00123  max|R| 1.0000  S/zeta 1.0012  nv 14
+    len/zeta 1.00143  max|R| 1.0000  S/zeta 1.0014  nv 8
+    len/zeta 1.00144  max|R| 1.0000  S/zeta 1.0014  nv 14
+    len/zeta 1.00145  max|R| 1.0000  S/zeta 1.0015  nv 14
+    len/zeta 1.00147  max|R| 1.0000  S/zeta 1.0015  nv 10
+    len/zeta 1.00148  max|R| 1.0000  S/zeta 1.0015  nv 10
+    len/zeta 1.00149  max|R| 1.0000  S/zeta 1.0015  nv 8
+    len/zeta 1.00151  max|R| 1.0000  S/zeta 1.0015  nv 8
+    len/zeta 1.00157  max|R| 1.0000  S/zeta 1.0016  nv 10
+    len/zeta 1.00168  max|R| 1.0000  S/zeta 1.0017  nv 6
+    len/zeta 1.00172  max|R| 1.0000  S/zeta 1.0017  nv 8
+T(25,29): 98 paths; shortest 1.00075 (max|R| 1.0000); uncertified 11, shortest uncertified len/zeta = 1.15502
+    len/zeta 1.00075  max|R| 1.0000  S/zeta 1.0007  nv 14
+    len/zeta 1.00085  max|R| 1.0000  S/zeta 1.0008  nv 14
+    len/zeta 1.00092  max|R| 1.0000  S/zeta 1.0009  nv 10
+    len/zeta 1.00095  max|R| 1.0000  S/zeta 1.0010  nv 10
+    len/zeta 1.00096  max|R| 1.0000  S/zeta 1.0010  nv 8
+    len/zeta 1.00105  max|R| 1.0000  S/zeta 1.0011  nv 10
+    len/zeta 1.00117  max|R| 1.0000  S/zeta 1.0012  nv 14
+    len/zeta 1.00119  max|R| 1.0000  S/zeta 1.0012  nv 8
+    len/zeta 1.00148  max|R| 1.0000  S/zeta 1.0014  nv 14
+    len/zeta 1.00154  max|R| 1.0000  S/zeta 1.0015  nv 10
+    len/zeta 1.00167  max|R| 1.0000  S/zeta 1.0017  nv 6
+    len/zeta 1.00174  max|R| 1.0000  S/zeta 1.0017  nv 8
+T(5,32): 98 paths; shortest 1.00057 (max|R| 1.0000); uncertified 1, shortest uncertified len/zeta = 1.36898
+    len/zeta 1.00057  max|R| 1.0000  S/zeta 1.0006  nv 14
+    len/zeta 1.00090  max|R| 1.0000  S/zeta 1.0009  nv 14
+    len/zeta 1.00097  max|R| 1.0000  S/zeta 1.0010  nv 8
+    len/zeta 1.00099  max|R| 1.0000  S/zeta 1.0010  nv 14
+    len/zeta 1.00112  max|R| 1.0000  S/zeta 1.0011  nv 8
+    len/zeta 1.00114  max|R| 1.0000  S/zeta 1.0011  nv 14
+    len/zeta 1.00117  max|R| 1.0000  S/zeta 1.0012  nv 8
+    len/zeta 1.00121  max|R| 1.0000  S/zeta 1.0012  nv 14
+    len/zeta 1.00124  max|R| 1.0000  S/zeta 1.0012  nv 14
+    len/zeta 1.00126  max|R| 1.0000  S/zeta 1.0013  nv 10
+    len/zeta 1.00137  max|R| 1.0000  S/zeta 1.0014  nv 10
+    len/zeta 1.00146  max|R| 1.0000  S/zeta 1.0015  nv 6
+T(15,15): 98 paths; shortest 1.00047 (max|R| 1.0000); uncertified 2, shortest uncertified len/zeta = 1.28310
+    len/zeta 1.00047  max|R| 1.0000  S/zeta 1.0005  nv 14
+    len/zeta 1.00070  max|R| 1.0000  S/zeta 1.0007  nv 14
+    len/zeta 1.00071  max|R| 1.0000  S/zeta 1.0007  nv 14
+    len/zeta 1.00075  max|R| 1.0000  S/zeta 1.0007  nv 10
+    len/zeta 1.00100  max|R| 1.0000  S/zeta 1.0010  nv 8
+    len/zeta 1.00103  max|R| 1.0000  S/zeta 1.0010  nv 10
+    len/zeta 1.00126  max|R| 1.0000  S/zeta 1.0013  nv 14
+    len/zeta 1.00130  max|R| 1.0000  S/zeta 1.0013  nv 10
+    len/zeta 1.00139  max|R| 1.0000  S/zeta 1.0014  nv 6
+    len/zeta 1.00143  max|R| 1.0000  S/zeta 1.0014  nv 8
+    len/zeta 1.00146  max|R| 1.0000  S/zeta 1.0015  nv 10
+    len/zeta 1.00148  max|R| 1.0000  S/zeta 1.0015  nv 14
