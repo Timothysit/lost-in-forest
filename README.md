@@ -1,4 +1,4 @@
-# Lost in a forest: thin triangles escape like strips
+# The shortest escape path from a thin triangular forest
 
 ![A thin-triangle forest with Zalgaller's escape path](assets/forest.png)
 
@@ -19,7 +19,7 @@ The write-up is [paper/main.pdf](paper/main.pdf); the full working notes are in
 
 | | Work | Where |
 |---|---|---|
-| ✅ | **Main theorem**: thin triangles escape like strips | [Paper](paper/main.pdf) |
+| ✅ | **Main theorem**: a thin triangular forest is exactly as hard to escape as an endless corridor of the same width | [Paper](paper/main.pdf) |
 | ✅ | **Computer-checked steps** (Lean 4, interval arithmetic) | [lean/](lean/), [Paper](paper/main.pdf) App. A |
 | ✅ | **Novelty check** | [NOVELTY.md](NOVELTY.md) |
 | 🚧 | **Blog post**: layman intro to the problem and my experience | Planned |

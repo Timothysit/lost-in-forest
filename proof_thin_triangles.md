@@ -1,4 +1,4 @@
-# Thin triangles escape like strips: proof (2026-12-13; revised after two independent reviews)
+# The shortest escape path from a thin triangular forest: proof (2026-12-13; revised after two independent reviews)
 
 **Theorem A.** Let T be a triangle whose longest side has end angles α, β, and let w be its minimum width (the
 altitude onto the longest side). If
