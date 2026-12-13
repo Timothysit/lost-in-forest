@@ -48,7 +48,7 @@ are not part of the theorem.
   2. **The left end.** At θ = 180° + φ − β the state is the final unit tangent (−sin φ, −cos φ). That is, nothing
      between the end of the A-arc block (180° − φ) and the start of the B-window changes R. This uses β ≤ 2φ.
   3. **The stretch below 180°.** On [180° + φ − β, 180°] the formula is a *single* sinusoid. The q-pieces start at
-     the left end; the p-pieces start at 180° + φ + α > 180°. The q-pieces end at 270° − 2ψ − β ≥ 181.7°, so no
+     the left end; the p-pieces start at 180° + φ + α > 180°. The q-pieces end at 270° − 2ψ − β ≥ 181.65°, so no
      breakpoint falls inside.
   4. The positivity argument for θ ≥ 180° needs hi_p − θ < 90°. The block length is 18.27° + α + β ≤ 73.4°.
   5. A sinusoid on an interval shorter than 180° that is ≥ 0 at both ends is ≥ 0 throughout.
@@ -107,7 +107,7 @@ are not part of the theorem.
 
 ### A8. Calibration set-up (§2) and the identities (§0)
 1. The escape criterion carries the weights (sin(α+β), sin β, sin α) on the normals (t, t+π+α, t+π−β), with offset
-   sin α sin β. This needs the orientation convention to match: angle α at the left end, β at the right.
+   sin(α+β) under w = 1. This needs the orientation convention to match: angle α at the left end, β at the right.
 2. The source measure has density 1 on the two arc ranges plus an atom μ = 2 sin 2ψ at −90°. Its total mass is ζ.
 3. (I1) sin 2ψ = tan φ + tan ψ and (I2) cos 2ψ = 2 sin φ are both equivalent to Zalgaller's cubic
    8s³ − 4s² − 10s + 3 = 0 with s = sin φ. This is checked in Lean given the cubic. Please confirm that sin φ, as

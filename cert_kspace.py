@@ -4,7 +4,7 @@ Statement certified (and later checked in Lean):
   For all real kL, kR with  kL >= C1, kR >= C1, kL*kR - 1 >= C2*(kL + kR)   [contains the angle region S]
   and every z in the domain  xF, d, s >= 0, 0 <= yB, yD <= h <= H,
   and every one of the 14 exceptional orders o:   chain_o(kL, kR, z) > Z.
-Constants: C1 = 152/100 <= cot(2 phi) = 1.52488..., C2 = 69/100 <= cot(2 psi) = 0.69767...,
+Constants: C1 = 152/100 <= cot(2 phi) = 1.52602..., C2 = 69/100 <= cot(2 psi) = 0.69733...,
            Z = 229/100 > zeta = 2.27829..., H = 95/100 >= Z/(1+sqrt 2) = 0.94856...
 
 Cover: boxes [k_i, k_{i+1}] x [k_j, k_{j+1}] over the breakpoints K (C1 = K[0] < ... < K[-1] = KMAX). Points with
