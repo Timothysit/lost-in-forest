@@ -59,3 +59,20 @@
   equilateral discussion. Every 2026 survey that cites it implies this.
 - **Wording.** Present the isosceles case as "proving Gibbs's numerical conjecture (2016)", and call the corner
   threshold the analytic explanation of the transitions observed by Gibbs (≈ 28°) and Temerev–Doria (≈ 27.6°).
+
+## Re-check, 2026-12-13 (before posting)
+- arXiv API (sorted by date, entries since 2026-11-01) for "lost in a forest", Bellman ∧ forest, "escape path",
+  Zalgaller, "worm problem", broadworm, Bellman ∧ triangle ∧ escape, "unit arcs" ∧ cover. New since the first check:
+  Panraksa–Wichiramala, arXiv 2611.16204 (a trimmed 30° Wetzel sector covers unit arcs). It is a worm-cover result
+  for a sector, with a method of the same family (support inequalities with vector coefficients summing to zero, and
+  rational interval arithmetic), but it has no triangle or escape-length claim. Worth citing as related method work.
+- Latest versions of the key preprints: T–D 2607.24483 still v1; Deng 2608.01393 v2 and 2611.36757 v1 (both
+  numerical); Deng 2606.13987 is now v4 (2026-11-30): searched in full, mentions triangles only as future work and
+  cites Gibbs for isosceles triangles. No thin-triangle result anywhere.
+- Extended web search for exact or scalene thin-triangle solutions: nothing new.
+- Verdict unchanged.
+
+Reference details verified for paper/main.tex: Besicovitch 1965 (Math. Gaz. 49, 286–288), Coulton–Movshovich 2006
+(Geom. Dedicata 123, 79–88), Movshovich–Wetzel 2011 (J. Combin. 2, 413–433), Movshovich 2012 (Geom. Dedicata 159,
+99–107), Alexander–Wetzel–Wichiramala (title "The Λ-property of a simple arc"), Temerev–Doria (Alexander Temerev and
+Alessio Doria), Deng (Zhipeng Deng; full titles).

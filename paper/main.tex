@@ -53,12 +53,12 @@ showing $E(K)<\zeta w$, explicit shorter paths beyond the corner threshold, and 
 Let $K\subset\R^2$ be a convex body. A rectifiable curve $\Gamma$ \emph{escapes} $K$ if no image of $\Gamma$ under a
 proper rigid motion lies in the interior of $K$. A hiker lost in a forest shaped like $K$, who knows the shape but
 not their position or heading, reaches the edge by walking any escape path. The \emph{escape length} $E(K)$ is the
-infimum of the lengths of escape paths. Bellman posed the problem of computing it in 1955.
+infimum of the lengths of escape paths. The problem of computing it was posed by Bellman~\cite{bellman}.
 
 Exact values are rare. Zalgaller~\cite{zalgaller} found the optimum for a strip of width $w$: a caliper-shaped curve
 of length $\zeta w$ with $\zeta=2.27829164\ldots$. Other exact solutions are known for the disk, for rectangles long
 enough~\cite{finchwetzel}, for fat regions and certain sectors~\cite{gerrietspoole,panraksa}, for the equilateral
-triangle~\cite{besicovitch}, and for isosceles triangles with base angle in $[45^\circ,60^\circ]$~\cite{movshovich}.
+triangle~\cite{besicovitch,coulton}, and for isosceles triangles with base angle in $[45^\circ,60^\circ]$~\cite{movshovich,movshovich2}.
 Most recently, Temerev and Doria~\cite{td} solved the golden gnomon (base angle $36^\circ$). Their survey notes that
 no exact answer was known for any isosceles triangle with base angle below $45^\circ$ before theirs, and none is known
 for any scalene triangle. Numerically, Gibbs~\cite{gibbs} observed that for isosceles triangles with base angle below
@@ -598,23 +598,29 @@ Lemma~\ref{lem:lambda}. \TD's reflection into a separate ledger frame is not nee
 outward normal of the gap.
 
 \begin{thebibliography}{99}
-\bibitem{aww} R.~Alexander, J.~E.~Wetzel, W.~Wichiramala, The $\Lambda$-property of arcs, arXiv:1907.06155 (2019).
+\bibitem{aww} J.~R.~Alexander, J.~E.~Wetzel, W.~Wichiramala, The $\Lambda$-property of a simple arc,
+  arXiv:1907.06155 (2019).
+\bibitem{bellman} R.~Bellman, A minimization problem, in ``Research problems'', Bull.\ Amer.\ Math.\ Soc.\ 62 (1956),
+  270.
 \bibitem{besicovitch} A.~S.~Besicovitch, On arcs that cannot be covered by an open equilateral triangle of side 1,
-  Math.\ Gaz.\ 49 (1965), 286--288; see also \cite{td} for the escape formulation.
-\bibitem{coulton} P.~Coulton, Y.~Movshovich, Besicovitch triangles cover unit arcs, Geom.\ Dedicata 123 (2006).
-\bibitem{deng-tri} Deng, Universal triangle covering curve and polygonal chain, arXiv:2608.01393 (2026).
-\bibitem{deng-quad} Deng, Numerical investigation of Bellman's lost-in-a-forest problem for quadrilaterals,
-  arXiv:2611.36757 (2026).
+  Math.\ Gaz.\ 49 (1965), 286--288.
+\bibitem{coulton} P.~Coulton, Y.~Movshovich, Besicovitch triangles cover unit arcs, Geom.\ Dedicata 123 (2006),
+  79--88.
+\bibitem{deng-tri} Z.~Deng, Universal triangle covering curve and polygonal chain: escaping forest and fitting worm,
+  arXiv:2608.01393 (2026).
+\bibitem{deng-quad} Z.~Deng, Numerical investigation of shortest escape path of quadrilaterals in Bellman's
+  lost-in-a-forest problem, arXiv:2611.36757 (2026).
 \bibitem{finchwetzel} S.~R.~Finch, J.~E.~Wetzel, Lost in a forest, Amer.\ Math.\ Monthly 111 (2004), 645--654.
 \bibitem{gerrietspoole} J.~Gerriets, G.~Poole, Convex regions which cover arcs of constant length, Amer.\ Math.\ Monthly
   81 (1974), 36--41.
 \bibitem{gibbs} P.~Gibbs, Lost in an isosceles triangle, viXra:1607.0015 (2016); Bellman's escape problem for convex
   polygons, viXra:1606.0050 (2016).
-\bibitem{movshovich} Y.~Movshovich, J.~E.~Wetzel (2011) and Y.~Movshovich (2012): isosceles triangles with base
-  angle in $[45^\circ,60^\circ]$, as cited in \cite{td}. [Exact references to be filled in.]
+\bibitem{movshovich2} Y.~Movshovich, Besicovitch triangles extended, Geom.\ Dedicata 159 (2012), 99--107.
+\bibitem{movshovich} Y.~Movshovich, J.~E.~Wetzel, Escape paths of Besicovitch triangles, J.~Combin.\ 2 (2011),
+  413--433.
 \bibitem{panraksa} C.~Panraksa, W.~Wichiramala, Wetzel's sector covers unit arcs, Period.\ Math.\ Hungar.\ 82 (2021),
   213--222.
-\bibitem{td} A.~Temerev, L.~Doria, The exact solution of Bellman's lost-in-a-forest problem for the golden gnomon,
+\bibitem{td} A.~Temerev, A.~Doria, The exact solution of Bellman's lost-in-a-forest problem for the golden gnomon,
   arXiv:2607.24483 (2026).
 \bibitem{zalgaller} V.~A.~Zalgaller, How to get out of the woods? On a problem of Bellman, Mat.\ Prosveshchenie 6
   (1961), 191--195.
