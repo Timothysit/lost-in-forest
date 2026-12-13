@@ -240,6 +240,44 @@ The gnomon is symmetric and our triangle need not be, so every use of reflection
 | Lemma A.10 (fan-to-ledger interface) | block order | Needs every continuous block to lie outside the window between the corner atoms. The B-arc ends at 90° − 2ψ ≤ 90° − β and the A-arc starts at 90° + 2ψ ≥ 90° + α, true since α, β ≤ 2φ < 2ψ. Then 𝒜 is everything before Z_q and ℬ everything after Z_p. The sorted walk is (P₁, ½Z₀ + P₀, 𝒜∖P, Z_q, Z_p, ℬ∖S, ½Z₀ + S₀, S₁), with P₁ and S₁ in deque order: exactly the form of Lemma 5.1. Equal-rank pieces (same vertex) and atom splits at an exposed edge are handled exactly as in T–D. |
 | Prop. 5.1, one-segment case | side lengths | a segment escapes iff ℓ ≥ c_T = cot α + cot β ≥ 2 cot ψ = 3.833 > ζ (cot is convex, so the minimum on α + β ≤ 2ψ is at α = β = ψ) |
 
+**Line-by-line check of T–D Lemmas A.4–A.7 (2026-12-13).** The proofs were read in full; the step-by-step record is
+below.
+
+- **Lemma A.4 (outer cap).** Pure geometry of the path and its hull; no triangle appears.
+  - *Second gap.* After C₁ is removed, C₂ is an end of the remaining interval and stays so until selected. L₁ is
+    C₂'s predecessor, and L₁ ≠ C₁ because C₁C₂ is a gap. After L₁ the ends are L₂ and C₂, with L₂ ≠ C₂ because C₂
+    is not terminal. Hence L₁L₂ is never traversed. All of this follows from the deque order (Order.lean).
+  - *Hull containment in case (R).* Every vertex of the chain C₁ → L₁ that avoids C₂ is gone by time L₁; the
+    remaining set is the arc C₂ … L₂. Then ∂conv(H ∪ {E}) = [E, C₁] ∪ C ∪ [L₁, E], with C₂ and L₂ on the segments.
+  - *Segment count.* The suffix after L₁ has ≥ 2 segments and the cap adds 1.
+  - The "reflect in a vertical line" step is an isometry of the path alone.
+- **Lemma A.5 (two-gap estimate).** Uses only a class of paths closed under replacements with no more segments and
+  a larger hull. The escape class of T(α, β) has this property, since the escape criterion is monotone in h.
+  - *WLOG step.* Transporting by an isometry or time reversal maps the escape class of T to that of the image
+    triangle. That class has the same closure property and the image path is minimal in it, so the abstract lemma
+    is unaffected by T being scalene.
+  - *Parallel case.* Three disjoint strip crossings give length ≥ 3h.
+  - *Excluding (L).* The CCW edge directions from L₂→L₁ round to C₁→C₂ lie in [π, 2π], so the arch's height is at
+    most (L₁)_y < (L₂)_y ≤ h. This contradicts M lying on the arch.
+  - *Step (i).* Otherwise the cap [L₁, P] would be shorter, since |L₁P| < |L₁C₂|.
+  - *Step (ii).* |L₁E| ≥ |L₁C₂| + |C₂L₂| and |L₁L₂′|² = t₁² + t₂² − 2t₁t₂·cos 2θ ≤ t₁² together give θ < π/4.
+  - *Step (iii).* det(M′, M) = −2d₀h and det(M′, L₂′) = t₂(d₀ sin θ − h cos θ) ≥ 0. The distance from M to the line
+    EM′ is 2hd₀/√(d₀² + h²) ≥ √2·h because d₀ > h. Adding C₁ ⇝ M (length ≥ h) gives (1+√2)h.
+- **Theorem A.6 (Λ-configuration).** An external published result: Coulton–Movshovich, Geom. Dedicata 123 (2006),
+  Theorem 5.1; also Alexander–Wetzel–Wichiramala, arXiv 1907.06155. It concerns simple arcs only. It is the one
+  imported result not re-proved here; T–D also treat it as imported.
+- **Lemma A.7 (selected Λ-gap).**
+  - Standard paths have positive width.
+  - The two Λ-points on one support line are the endpoints of an untraversed hull edge: a traversed collinear segment
+    would force M onto that line.
+  - M can be taken to be a hull vertex.
+  - At least one gap endpoint is non-terminal, otherwise the path is convex (Lemma A.2).
+  - The only triangle input is L < ζ, giving h < ζ/(1+√2) = 0.9437 < w.
+- **Verdict.** No step uses the triangle's shape or symmetry. The proofs check out as written. The only dependency
+  not re-verified here is the published Theorem A.6.
+- T–D's own Lean development covers the metric core of A.5, i.e. steps (ii) and (iii). Its planar combinatorics
+  (excluding (L), and the surgery of A.4) are prose in T–D and were checked by hand here.
+
 **Proof of Theorem A (assembled).**
 1. E ≤ ζw by §1.
 2. Suppose a shorter escape path exists. Prop. A.1 gives a standard polygonal minimiser η with len η < ζ.
@@ -263,7 +301,9 @@ The gnomon is symmetric and our triangle need not be, so every use of reflection
   - exposed-edge ties;
   - numerical nits.
 - Residual items:
-  1. The reviewer checked the interfaces of T–D Lemmas A.4–A.7, but did not re-read their internal proofs line by line.
+  1. ~~The internal proofs of T–D Lemmas A.4–A.7 had not been re-read~~: they have now been checked line by line
+     (§7, "Line-by-line check"). No dependence on the triangle's shape; the only unverified dependency is the
+     published Λ-configuration theorem (Coulton–Movshovich 2006).
   2. ~~A rigorous sharpness argument for the boundary max(α, β) ≤ 2φ~~: written up as Proposition S (§9),
      following the reviewer's sketch.
 
