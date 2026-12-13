@@ -1,0 +1,2 @@
+ZETA_UP=2.278291641440 HMAX_UP=0.943699296926 2phi<=33.236862809 2psi<=55.110660297; 289 initial cells, 14 orders
+certified 279 cells in 14s; worst certified lower bound 2.453360 > zeta_up 2.278292 on cell (27.25, 29.25, 27.25, 29.25)

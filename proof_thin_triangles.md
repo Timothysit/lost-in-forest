@@ -114,14 +114,27 @@ T lies inside a strip of width w, so anything that escapes the strip escapes T. 
   - Put T's longest side on the gap line, with the path on the triangle's side. Since h < 1, the apex is clear.
   - Slide until the arm at the α end supports the path (contact B); the other arm must then be crossed (point D).
   - Repeat with the roles of the arms exchanged, which is the same as the configuration for T(β, α).
-- **Outer-order exclusion [N] (fivepoint.py).**
+- **Outer-order exclusion — CERTIFIED (certify_fivepoint.py, results/fivepoint_certificate.json).**
   - There are 14 temporal orders of F, B, M, D, T with F ≺ M ≺ T in which B or D lies outside (F, T).
-  - For each, the shortest 4-chord chain through the five points was computed. The variables are x_F ≤ x_T, the
-    heights 0 ≤ y_B, y_D ≤ h ≤ h_max, and x_M; the side constraint is x ≥ y·cot α. The problem is jointly convex
-    and was solved exactly with Clarabel.
-  - **The minimum over the region is 2.5110 > ζ = 2.2783** (a 10.2% margin), attained at α = β = ψ by the order
-    FBMTD with h = y_B = y_D = 0.688.
-  - So in a counterexample both arm contacts lie in the open interval (F, T).
+  - Setting: x_F ≥ 0, x_T ≥ x_F, x_M ≥ h·cot α, 0 ≤ y_B, y_D ≤ h ≤ h_max. The claim is that every 4-chord chain
+    through the five points, in such an order, is longer than ζ.
+  - **Certificate.** For rational vectors |q_i| ≤ 1 (checked exactly), chain ≥ Σ q_i·(P_{i+1} − P_i). This is
+    affine in z = (x_F, x_T − x_F, y_B, y_D, x_M − h cot α, h), with coefficients affine in (cot α, cot β).
+    - Its minimum over the z-domain is exact and closed-form: the recession coefficients must be ≥ 0, each y_* gives
+      min(0, c)·h, and h gives min(0, ·)·h_max.
+    - Over a box of (cot α, cot β) the minimum sits at the 4 corners.
+    - The q_i are chosen per cell by maximising this concave bound, then rounded to rationals.
+  - **Inputs.** Outward-rounded interval bounds (mpmath.iv, 120 bits, converted exactly to rationals) for cot,
+    ζ, h_max, 2φ and 2ψ. All other arithmetic is exact (Fractions).
+  - **Near-degenerate cells.** Where α or β < 1.25°: every chain passes through B and D, which are at least
+    (cot α + cot β)(1 − h_max) apart horizontally, and this exceeds ζ.
+  - **Result.** 279 cells (2° grid) cover S = {α, β ≤ 2φ, α + β ≤ 2ψ}. **Every cell is certified. The worst
+    certified bound is 2.4534 > ζ = 2.2783**, on the cell [27.25°, 29.25°]², which slightly overshoots the corner
+    of S. Runtime is 14 s.
+  - **Coverage of all placements.** Right-arm support reduces to left-arm support for T(β, α) by reflection; S is
+    symmetric. F to the right of T reduces to F to the left by time reversal, and the 14 orders are closed under
+    reversal. So the single certified configuration covers every case.
+  - Conclusion: in a counterexample both arm contacts lie in the open interval (F, T).
 - **Anchored sweep [T–D Lemma A.9, pure order theory].** Cut the cyclically bitonic temporal order at FT. Both
   anchors lie in the increasing phase, and the out-of-order contacts form one fan prefix of 𝒜 and one fan suffix of
   ℬ. These are exactly the migrations in §5, so |R| ≤ 1 and len ≥ ζ, a contradiction.
@@ -129,11 +142,8 @@ T lies inside a strip of width w, so anything that escapes the strip escapes T. 
   len ≥ 1.155ζ. That is above the five-point barrier, so they are allowed to be "exceptional".
 
 ## 7. What remains for a complete, rigorous proof
-1. **Certify §6's outer-order exclusion over the continuum of (α, β).**
-   - Either extract dual unit vectors (q₀, …, q₃) from the convex programs, as in T–D's table (A.13), giving
-     piecewise-constant certificates on a finite cover of the region, with Lipschitz control in (α, β);
-   - or use interval arithmetic.
-   - The 10% margin makes this routine.
+1. ~~Certify §6's outer-order exclusion over the continuum of (α, β)~~ — done (certify_fivepoint.py): rigorous,
+   with exact rational arithmetic plus interval constants. The worst bound is 2.4534 > ζ.
 2. **Write the suffix-migration argument of §5 in full.** Check that reversal plus reflection maps the T(α, β)
    walk to the T(β, α) walk, including where the half-atoms sit.
 3. ~~Prove (I1) and (I2) symbolically~~ — done in §0: both are equivalent to Zalgaller's cubic.
