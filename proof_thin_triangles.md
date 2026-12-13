@@ -773,7 +773,8 @@ on the x-axis, so its length is at least y_L + |LR| + y_R ≥ y_L + y_R + (x_R �
 minimum is at y_L = y_R = 1, giving 2 − cot α₁ − cot β₁ + H₁(cot α₁ + cot β₁) = 2 + b − cot α₁ − cot β₁ = 2 + l. □
 (The branch-and-bound relaxation in scripts/polygons/low_chord_bound.py returns exactly 2 + l on four trapezoids.)
 So low paths are no threat once **l > ζ − 2 = 0.2783**, which matches the empirical threshold of Conjecture T. For a
-leg angle ≥ 45° the same argument gives a bound with y = 0 on that side.
+leg angle ≥ 45° the minimum on that side is at y = 0 instead; in general the bound is
+b + min(0, 1 − cot α₁) + min(0, 1 − cot β₁), which is ≥ 2.3 > ζ on all 27 trapezoids listed below.
 
 **Non-low paths: the disjunctive calibration (scripts/polygons/disjunctive_map.py, results/logs/disjunctive_map.log).**
 If the path has width ≥ 1 across the gap normal, the atom stays on the strip and only the arc sources can switch to
