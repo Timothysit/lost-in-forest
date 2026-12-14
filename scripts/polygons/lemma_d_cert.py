@@ -57,18 +57,23 @@ Z = [("OFFa", arb(0), 2 * PSI), ("TR1", 2 * PSI, PI / 2 - PHI), ("G1", PI / 2 - 
 
 
 class Trap:
-    def __init__(self, b, l, x1, mirror):
+    def __init__(self, b, l, x1, mirror, xr=None, bml=None):
+        """Parameters may be arb balls (boxes). xr = b - x1 - l and bml = b - l can be passed directly to keep a box
+        tight. All T1 weights are written in closed forms without cancellation:
+        cot a1 = x1, cot b1 = xr, 1/H1 = (b - l)/b, p1/H1 = sqrt(1 + x1^2)/b, q1/H1 = sqrt(1 + xr^2)/b, kappa = l/b."""
         b, l, x1 = arb(b), arb(l), arb(x1)
-        a1, b1 = arb.atan2(arb(1), x1), arb.atan2(arb(1), b - x1 - l)
+        xr = b - x1 - l if xr is None else arb(xr)
+        bml = b - l if bml is None else arb(bml)
         if mirror:
-            a1, b1 = b1, a1
+            x1, xr = xr, x1
+        a1, b1 = arb.atan2(arb(1), x1), arb.atan2(arb(1), xr)
         self.a1, self.b1 = a1, b1
-        self.H1 = b / (1 / a1.tan() + 1 / b1.tan())
-        p1, q1 = b1.sin() / (a1 + b1).sin(), a1.sin() / (a1 + b1).sin()
+        self.H1 = b / bml
+        wa, wb = (1 + x1 * x1).sqrt() / b, (1 + xr * xr).sqrt() / b       # p1 / H1 and q1 / H1
         # offsets o with (T1 weight, strip weight); delta = sum over remaining offsets of (wT - wS) u(t + o)
-        self.offs = [(arb(0), 1 / self.H1, arb(1)), (PI, arb(0), arb(1)),
-                     (PI + a1, p1 / self.H1, arb(0)), (PI - b1, q1 / self.H1, arb(0))]
-        self.kappa = 1 - 1 / self.H1
+        self.offs = [(arb(0), bml / b, arb(1)), (PI, arb(0), arb(1)),
+                     (PI + a1, wa, arb(0)), (PI - b1, wb, arb(0))]
+        self.kappa = l / b
 
 
 def rel(xa, xb):
@@ -159,10 +164,14 @@ def events(T, th, R, cells):
         for pat in itertools.product(*choices):
             if all(p == "R" for p in pat) or all(p == "P" for p in pat):
                 continue                                               # delta = 0 by the balance identities
+            # delta = sum over remaining offsets = -(sum over passed offsets), by the exact balance identities
+            # (the full sum vanishes for every true parameter value); use the shorter sum to avoid cancellation
             C = [arb(0), arb(0)]
+            use = "R" if sum(p == "R" for p in pat) <= sum(p == "P" for p in pat) else "P"
+            sg = 1 if use == "R" else -1
             for (o, wT, wS), p in zip(T.offs, pat):
-                if p == "R":
-                    C[0] += (wT - wS) * o.cos(); C[1] += (wT - wS) * o.sin()
+                if p == use:
+                    C[0] += sg * (wT - wS) * o.cos(); C[1] += sg * (wT - wS) * o.sin()
             n = (C[0] * C[0] + C[1] * C[1]).sqrt()
             if n.upper() < 1e-12:
                 ev.append((-1.0, mass * up(n) + 1e-300)); continue
@@ -262,8 +271,8 @@ def zone_cells(name, h, D=None):
 
 
 def run(job):
-    (b, l, x1, mirror), zone, idx, h, K = job[:5]
-    T = Trap(b, l, x1, mirror)
+    params, zone, idx, h, K = job[:5]
+    T = Trap(*params)
     th, mid = list(zone_cells(zone, h, *job[5:]))[idx]
     cells = source_cells(K)
     if zone.startswith("OFF") or zone.startswith("TR"):

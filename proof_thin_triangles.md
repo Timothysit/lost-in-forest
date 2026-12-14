@@ -947,3 +947,33 @@ Not formalised: the derivation of the configuration from a path (Lemma NC's geom
 
 Corollary G does not cover these trapezoids (they were "undecided" in the trapezoid map), so these are new exact
 values. The 19 parameter sets are 13 congruence classes: 7 symmetric trapezoids and 6 mirror pairs.
+
+**Theorem T′ (isosceles trapezoids, a two-parameter family).** Every isosceles trapezoid of minimum width 1 with
+base 3 ≤ b ≤ 3.9 and top 0.3 ≤ l ≤ b − 1.6 (top centred, so x₁ = x_r = (b − l)/2 ≥ 0.8) has E(K) = ζ. Together with
+Corollary G, which covers every isosceles trapezoid with b ≥ 3.833 (the triangle from the base to the midpoint of the
+top is admissible there), **every isosceles trapezoid with b ≥ 3, 0.3 ≤ l ≤ b − 1.6 has E = ζ.**
+
+*Proof.* The argument of Theorem T, with both certificates run over boxes of parameters.
+- *Elementary parts.*
+  - The minimum width is 1, since the width across a leg is b/√(1 + x₁²) > 1.
+  - Lemma L gives length ≥ 2 + l ≥ 2.3 when x₁ ≥ 1, and ≥ b ≥ 3 otherwise.
+  - Both base angles are acute, and h < 1, so the disjunctive condition and Lemma NC's placements apply.
+- *Non-convex paths (scripts/polygons/region_nc_cert.py, results/logs/region_nc_cert.log).* On a box
+  [b₀, b₁] × [l₀, l₁], since y ≥ 0 and h ≥ 0, G1 and G2 of every trapezoid in the box imply
+  G1′: (x_R − x_L) + x₁^max y_L + x_r^max y_R ≥ b₀ and G2′: (b − l)^max h + (x_R′ − x_L′) − x₁^min y_R′ − x_r^min y_L′ ≥ b₀.
+  These have rational coefficients, so one exact certificate per order (the method of Lemma NC) covers the box.
+  162 boxes, adaptively split from 0.1 down to 0.0125, all 840 orders each: worst bound 2.2788 > ζ (6 min).
+- *Convex paths (scripts/polygons/region_d_cert.py, results/logs/region_d_cert.log).* lemma_d_cert.py run with the
+  parameters as arb balls (b, l, and x₁ = x_r, treated as independent balls; b − l passed directly). To keep boxes
+  tight, the leg-triangle weights are written without cancellation:
+  - 1/H₁ = (b − l)/b, p₁/H₁ = √(1+x₁²)/b, q₁/H₁ = √(1+x_r²)/b and κ = l/b;
+  - each δ is computed as the shorter of Σ_remaining and −Σ_passed. These are equal for every true parameter, by the
+    balance identities.
+  These rewrites leave the 19-point log unchanged. Result: 201 boxes (h = 0.01, K = 60), with Lemma P and its
+  fallback cells per box (1 min).
+- *Negative controls (all rejected):* convex boxes at b = 2.4, l = 1.5 and b = 3, l = 1.8 (c ≥ −1.24); a non-convex
+  box at b = 2.4, l = 0.3 (bound 2.263 < ζ).
+
+Floating-point maps suggest the method also works for some b in [2.6, 3), with tops near 0.5 to 1.1; this is not
+certified. The asymmetric (three-parameter) family and Lean versions of the box certificates are not done. Theorem T′
+has not had an independent review.
