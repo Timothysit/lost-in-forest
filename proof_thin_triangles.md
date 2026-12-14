@@ -877,3 +877,47 @@ scripts/polygons/nonconvex_calibration.py; logs in results/logs/).**
 - *Consequence.* Step (2) needs a different dual measure for paths with a low gap, or a direct computer-assisted
   lower bound for non-convex paths (a larger analogue of the five-point exclusion, exploiting the 5–35% margins).
   Both are open.
+
+**Step (2), route 2: a direct lower bound for non-convex paths (scripts/polygons/nonconvex_cert.py,
+results/logs/nonconvex_cert.log).** The strip measure is not needed: a short witness-point argument suffices.
+
+*Lemma NC.* Let K be one of the 19 trapezoids and γ a non-convex standard escape path with len γ < ζ. By Lemmas A.5,
+A.6′ and A.7 (which use only that the escape class is monotone under hull inclusion), γ has a Λ-gap FT with an
+opposite hull vertex M (on the support line parallel to FT), F ≺ M ≺ T, and height h ≤ len/(1+√2) < ζ/(1+√2) < 1.
+Put F = (0, 0), T on the positive x-axis (time reversal) and the hull in 0 ≤ y ≤ h.
+- With FT on the base line, γ lies in the open strip, so it must escape T₁ there. (If it fitted in int T₁ it could be
+  slid down inside T₁, whose horizontal sections grow downwards, until it lies in int S ∩ int T₁ = int K.) The
+  escape criterion of T₁ at that rotation, multiplied by b − l and using cot a₁ = x₁, cot b₁ = x_r = b − x₁ − l,
+  κ = 1/(b − l) and H₁ = b/(b − l), gives hull vertices L, R with (x_R − x_L) + x₁y_L + x_r y_R ≥ b.
+- With FT on the top line (rotation by 180°) the same argument gives hull vertices L′, R′ with
+  (b − l)h + (x_R′ − x_L′) − x₁y_R′ − x_r y_L′ ≥ b.
+- γ visits F, M, T, L, R, L′, R′ (hull vertices, each once) in some order with F ≺ M ≺ T, so len γ is at least the
+  length of the chain through these points in that order, and at least (1+√2)h.
+
+*Certificate.* For each of the 840 orders, max(chain, (1+√2)h) > ζ over all configurations satisfying the linear
+constraints above (y_F = y_T = 0, y_M = h, 0 ≤ y ≤ h, x_T ≥ 0, h ≤ ζ/(1+√2), and the two inequalities). The proof
+of each case is an LP/SOCP duality certificate: λ ∈ [0, 1], rational w_i with |w_i| ≤ λ (so λ·chain ≥ Σ w_i·ΔP_i),
+and rational multipliers y ≥ 0. It is checked in exact rational arithmetic, with outward rational bounds for ζ,
+ζ/(1+√2) and 1+√2. Rounding residuals ρ are absorbed by |ρ·v| ≤ |ρ|₁ζ, which is valid because if the chain is
+shorter than ζ every point lies within ζ of F. **All 19 trapezoids pass, all 840 orders each** (40 s). The worst
+bound is 2.3394 (b = 3, l = 0.3); the others are 2.3676 to 3.3204.
+*Checks:*
+- The relaxation is tight for the shortest non-convex path found for b = 2.5, l = 0.8. That S-shape (length 2.4029)
+  fails to escape by 0.1%; scaled up just enough to escape, it has length 2.4054, against the bound 2.4053.
+- A negative control (b = 3.5, l = 0.05) fails on 24 orders (worst 2.187 < ζ).
+
+**Theorem T (19 trapezoids).** For each of the 19 trapezoids listed in results/logs/nonconvex_cert.log, the shortest
+escape path has length exactly ζw, and the scaled Zalgaller curve is a shortest escape path. *Proof.*
+- *Upper bound:* K lies in its width strip.
+- *Lower bound:* a shorter path gives a standard polygonal escape path of length < ζ (reduction, T–D Prop. A.1). If
+  it is convex:
+  - when it is low over its chord, Lemma L gives length ≥ 2.3 > ζ;
+  - otherwise the certified disjunctive ledger (step (1b), Lemmas D and P) gives length ≥ ζ.
+  If it is non-convex, Lemma NC gives length > ζ. □
+*Rests on:*
+- the disjunctive calibration set-up of §13 and the ledger framework of §4 (convex paths, Abel summation);
+- the imported general lemmas (T–D Prop. A.1 and Lemmas A.5, A.7, and Lemma A.6′), applied to the escape class of K;
+- the two computer certificates.
+
+None of §13 has had an independent review yet. Corollary G does not cover these trapezoids (they were
+"undecided" in the trapezoid map), so these are new exact values.
