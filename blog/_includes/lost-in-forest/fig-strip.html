@@ -1,0 +1,20 @@
+<!-- Interactive figure. Use in a post as: include lost-in-forest/fig-strip.html (optional caption="..." to replace the default caption) -->
+<figure class="wide">
+  <div class="panel">
+    <div class="controls">
+      <label>total length <input type="range" id="s-len" min="1.6" max="3.2" step="0.01" value="2.0"><output id="s-len-o"></output></label>
+      <label>V angle <input type="range" id="s-apex" min="20" max="160" step="1" value="60"><output id="s-apex-o"></output></label>
+      <label>orientation <input type="range" id="s-rot" min="0" max="180" step="1" value="0"><output id="s-rot-o"></output></label>
+      <span class="verdict" id="s-verdict"></span>
+    </div>
+    <div class="row">
+      <svg id="s-strip" viewBox="0 0 360 230" role="img" aria-label="V-shaped path inside a strip of width 1"></svg>
+      <div class="rel">
+        <svg id="s-chart" viewBox="0 0 360 230" role="img" aria-label="Span of the path across the strip versus orientation"></svg>
+        <div class="tip" id="s-tip"></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>{% if include.caption %}{{ include.caption }}{% else %}<b>Figure 2.</b> Left: the V placed against the lower edge at the chosen orientation. Right: how far the V spans across the strip at every orientation.
+    The path is a guaranteed escape only if the curve never dips below the dashed line. Hover or drag on the chart to rotate the V.{% endif %}</figcaption>
+</figure>
