@@ -977,3 +977,37 @@ top is admissible there), **every isosceles trapezoid with b ≥ 3, 0.3 ≤ l �
 Floating-point maps suggest the method also works for some b in [2.6, 3), with tops near 0.5 to 1.1; this is not
 certified. The asymmetric (three-parameter) family and Lean versions of the box certificates are not done. Theorem T′
 has not had an independent review.
+
+## 14. Past the corner boundary: the truncated caliper and its candidate calibration [N]
+
+Isosceles triangles T(g, g) of height 1 with g slightly above ψ = 27.555° (scripts/exploration/truncated_*.py,
+results/logs/truncated_closed_form.log).
+
+**Step 1 (the optimum).** The 2-parameter truncated caliper of §12 is a local optimum. The 5-parameter family does
+not improve it, and an unconstrained polyline optimisation started from it stays about 3·10⁻⁴ above it, consistent
+with discretising the arcs. Its parameters have closed forms, which match to 7 digits for g = 28.5°–30.5°:
+- the arc about B has normals [t₁, 90° − 2g], with **2 sin t₁ = cos 2g**;
+- A = (sec t₁, 0), so A–T₁ is tangent;
+- the corner C is cut by a horizontal segment C₁C₂;
+- **L(g) = π − 4g − 2 arcsin(½ cos 2g) + 2 sin 2g.**
+
+At g = ψ this equals ζ exactly, by (I1) and (I2). This is Zalgaller's curve with ψ replaced by g at the corner, and
+φ replaced by t₁(g) at the ends.
+
+**Step 2 (the dual measure).** At a converged polyline the escape SOCP has strong duality, with the trust region
+slack (multipliers about 10⁻⁸). Its multipliers, normalised by the base weight of the circuit, are the measure
+  ν_g = unit density on [t₁, 90° − 2g] ∪ [90° + 2g, 180° − t₁] + an atom 2 sin 2g at the gap normal,
+i.e. Zalgaller's measure with ψ → g and φ → t₁. Two checks:
+- The atom is 1.7321 = 2 sin 60° at g = 30° and 1.6775 against 2 sin 57° = 1.6773 at g = 28.5°.
+- The total mass 2(π/2 − 2g − t₁) + 2 sin 2g is exactly L(g).
+
+**Why the corner works.** Before the corner the ledger state is the arc's end tangent d₁ = (−cos 2g, sin 2g). The leg
+atom q·μ·u(90° − g), with q = 1/(2 cos g) and μ = 2 sin 2g, has size 2 sin g. Removing it gives
+X = (−cos 2g − 2 sin²g, sin 2g − 2 sin g cos g) = (−1, 0) exactly. So X is the unit tangent of the cut C₁ → C₂, and
+the other leg atom at C₂ brings the state to (−cos 2g, −sin 2g). This is the mechanism of Proposition C at its optimum:
+past 2ψ the corner atoms can no longer share one vertex, and the cut makes the intermediate state a unit vector.
+
+**Conjecture (phase 2).** E(T(g, g)) = L(g)·w for ψ ≤ g ≤ g*, with the truncated caliper as minimiser. The analogue
+of Theorem A's arc condition (block separation), g ≤ 2 t₁(g), holds up to g* ≈ 29.6°. Gibbs reports this phase up to
+about 30.8°, so beyond 29.6° the window analysis would have to change. Step 3 (ledger lemma for ν_g, then rigidity)
+is next.
