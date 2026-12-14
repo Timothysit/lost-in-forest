@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% comment %}
+  Long-form "explainer" post layout: sits inside the site's normal masthead/footer,
+  but uses its own typography, wide figures, sidenotes and callouts.
+  Front matter it understands:
+    kicker:  small label above the title
+    dek:     one-line subtitle under the title
+    math:    true to load KaTeX ($$...$$ in markdown)
+    scripts: list of JS files (site-relative) to load at the end of the page
+{% endcomment %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/explainer.css">
+{% if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.querySelector('.explainer'))"></script>
+{% endif %}
+
+<article class="explainer">
+  <header class="ex-head">
+    {% if page.kicker %}<div class="kicker">{{ page.kicker }}</div>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.dek %}<p class="dek">{{ page.dek }}</p>{% endif %}
+    <div class="byline">{{ site.name }} · {{ page.date | date: "%B %e, %Y" }}</div>
+  </header>
+
+  <div class="entry">
+    {{ content }}
+  </div>
+
+  {% include disqus.html %}
+</article>
+
+{% for s in page.scripts %}
+<script src="{{ site.baseurl }}{{ s }}"></script>
+{% endfor %}
