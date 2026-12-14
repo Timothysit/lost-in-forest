@@ -1,4 +1,4 @@
-certified 128 boxes, 64 to split (39 s)
-certified 189 boxes, 12 to split (57 s)
-certified 201 boxes, 0 to split (61 s)
-all boxes certified: region 3.0 <= b <= 3.9, 0.3 <= l <= b - 1.6; 201 boxes (h = 0.01, K = 60; 61 s)
+certified 128 boxes, 64 to split (40 s)
+certified 189 boxes, 12 to split (59 s)
+certified 201 boxes, 0 to split (63 s)
+all boxes certified: region 3.0 <= b <= 3.9, 0.3 <= l <= b - 1.6; 201 boxes (h = 0.01, K = 60; 63 s)

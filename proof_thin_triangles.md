@@ -975,8 +975,19 @@ top is admissible there), **every isosceles trapezoid with b ≥ 3, 0.3 ≤ l �
   box at b = 2.4, l = 0.3 (bound 2.263 < ζ).
 
 Floating-point maps suggest the method also works for some b in [2.6, 3), with tops near 0.5 to 1.1; this is not
-certified. The asymmetric (three-parameter) family and Lean versions of the box certificates are not done. Theorem T′
-has not had an independent review.
+certified. The asymmetric (three-parameter) family and Lean versions of the box certificates are not done; both would
+use the same box method (a 3-D grid in (b, l, x₁); exporting the exact non-convex certificates to Lean as for
+Theorem T), but neither has been attempted.
+
+**Round-5 review (REVIEW_NOTES_5.md, Gemini 4 Neon):** R1–R5 all ✔, no errors; both box certificates, the 19-point
+certificate and the three negative controls were re-run and match the logs. Findings recorded here:
+- The worst non-convex bound, 2.2788 (margin 5.2·10⁻⁴), is on the unsplit box [3.6, 3.7] × [0.3, 0.4] (order
+  F, L′, L, M, R, R′, T). Splitting it once gives at least 2.326, so the small margin is relaxation slack of a coarse
+  box, not tightness.
+- The float endpoints in lemma_d_cert.py (`lo`, `up` and one float product) are now rounded outward with
+  `math.nextafter`; the 19-point and the 201-box certificates give identical results.
+- For b ≥ 3.833, Corollary G covers every top length 0 ≤ l ≤ b (the base with the top midpoint is admissible), not
+  only 0.3 ≤ l ≤ b − 1.6.
 
 ## 14. Past the corner boundary: the truncated caliper and its candidate calibration [N]
 

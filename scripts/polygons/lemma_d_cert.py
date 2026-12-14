@@ -41,10 +41,10 @@ TIE = 1e-25
 def U(x): return (x.cos(), x.sin())
 def dot(a, b): return a[0] * b[0] + a[1] * b[1]
 def ball(lo, hi): return arb(lo).union(arb(hi))
-def up(x):
-    v = float(x.upper()); assert v == v, "NaN bound"; return v
-def lo(x):
-    v = float(x.lower()); assert v == v, "NaN bound"; return v
+def up(x):   # float upper bound, rounded outward (float() of an arb endpoint rounds to nearest)
+    v = float(x.upper()); assert v == v, "NaN bound"; return math.nextafter(v, math.inf)
+def lo(x):   # float lower bound, rounded outward
+    v = float(x.lower()); assert v == v, "NaN bound"; return math.nextafter(v, -math.inf)
 
 
 assert abs(2 * PHI.sin() - (2 * PSI).cos()) < arb("1e-25")          # the identity behind |R| = 1 on CIRC
@@ -174,10 +174,10 @@ def events(T, th, R, cells):
                     C[0] += sg * (wT - wS) * o.cos(); C[1] += sg * (wT - wS) * o.sin()
             n = (C[0] * C[0] + C[1] * C[1]).sqrt()
             if n.upper() < 1e-12:
-                ev.append((-1.0, mass * up(n) + 1e-300)); continue
+                ev.append((-1.0, math.nextafter(mass * up(n), math.inf) + 1e-300)); continue
             g = arb.atan2(C[1], C[0])
             c = -dot(R, U(cell + g)) / rho
-            ev.append((lo(c), mass * up(n)))
+            ev.append((lo(c), math.nextafter(mass * up(n), math.inf)))   # outward after the float product
     return ev
 
 
