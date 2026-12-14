@@ -20,7 +20,8 @@ The write-up is [paper/main.pdf](paper/main.pdf); the full working notes are in
 | | Work | Where |
 |---|---|---|
 | ✅ | **Main theorem**: a thin triangular forest is exactly as hard to escape as an endless corridor of the same width | [Paper](paper/main.pdf) |
+| ✅ | **Thin trapezoids**: the same is true for 19 trapezoid-shaped forests that contain no such triangle (reviewed; the non-convex step is also checked in Lean) | [Paper](paper/main.pdf) §8 |
 | ✅ | **Computer-checked steps** (Lean 4, interval arithmetic) | [lean/](lean/), [Paper](paper/main.pdf) App. A |
 | ✅ | **Novelty check** | [NOVELTY.md](NOVELTY.md) |
 | 🚧 | **Blog post**: layman intro to the problem and my experience | Planned |
-| 🚧 | **Next technical step**: the trapezoid conjecture | [Paper](paper/main.pdf) §7 |
+| 🚧 | **Next technical step**: extend the trapezoid result from 19 specific shapes to whole families | [Paper](paper/main.pdf) §8–9 |
