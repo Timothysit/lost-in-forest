@@ -10,3 +10,6 @@ import LeanCert.Constants
 import LeanCert.Angles
 import LeanCert.Sharpness
 import LeanCert.NCMain
+import LeanCert.MainP
+import LeanCert.IdentitiesP
+import LeanCert.AnglesP

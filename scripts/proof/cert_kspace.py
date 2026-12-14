@@ -38,6 +38,10 @@ def rationalise(q):
     return out
 
 C1, C2, Z, H = Fr(152, 100), Fr(69, 100), Fr(229, 100), Fr(95, 100)
+# Theorem P (proof notes §15): the region {a, b <= 2 phi, a + b <= 4 t1(a + b)} lies in cot(a + b) >= 55/100 (a + b <=
+# 61.2 deg; proved in LeanCert/AnglesP.lean with slack); run with LIF_C2=55/100 LIF_OUT=results/kspace_certificate_P.json
+C2 = Fr(os.environ.get("LIF_C2", str(C2)))
+OUT = os.environ.get("LIF_OUT", "results/kspace_certificate.json")
 ORDERS = exceptional_orders()
 LABELS = "FBMDT"
 
@@ -108,7 +112,7 @@ if __name__ == "__main__":
     K = breakpoints()
     assert (K[-1] + C1) * (1 - H) > Z, "KMAX too small for the trivial bound"
     n = len(K) - 1
-    with Pool(16) as p:
+    with Pool(4) as p:
         boxes = p.map(box_job, [(i, j, K) for i in range(n) for j in range(n)])
     kinds = {k: sum(b["kind"] == k for b in boxes) for k in ("empty", "trivial", "cert", "FAIL")}
     print(f"{len(K)} breakpoints, {len(boxes)} boxes: {kinds}")
@@ -120,4 +124,4 @@ if __name__ == "__main__":
         print(f"worst certified bound {w['bound']:.5f} > Z = {float(Z)} on box "
               f"kL in [{float(K[w['i']]):.4f},{float(K[w['i']+1]):.4f}], kR in [{float(K[w['j']]):.4f},{float(K[w['j']+1]):.4f}]")
     json.dump(dict(C1=str(C1), C2=str(C2), Z=str(Z), H=str(H), K=[str(k) for k in K], boxes=boxes),
-              open("results/kspace_certificate.json", "w"))
+              open(OUT, "w"))

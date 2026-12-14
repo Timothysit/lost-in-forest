@@ -1144,6 +1144,15 @@ where the A-window is [−90° + α, −t₁ − β] ∪ [−90° + s + α, α �
 ### 15.5 Status
 - Every step above is analytic, or a finite certificate in exact or ball arithmetic. The new hand steps are the cut
   equation, the length identity, the c ≥ 0 lemma, the corner identity and the window bound with φ → t₁.
-- Not yet independently reviewed; not in Lean.
+- **Lean (lean/LeanCert/MainP.lean, AnglesP.lean, IdentitiesP.lean).**
+  - `five_point_exclusion_P_angles`: the five-point exclusion of 15.4 for every triangle of the region, stated in
+    angles with conclusion "chain > L(s)", from the defining properties of φ, ψ only. The region is mapped into the
+    k-region cot α, cot β ≥ 1.52, cot(α + β) ≥ 0.55 (wider than needed; the k-space certificate was regenerated for
+    0.55: 518 boxes, worst bound 2.351 > 2.29), with `cot_s_lower` and `L_le` (L(s) ≤ 2.29, via
+    2 sin s − cos s ≤ 1 + 2(s − arctan 4/3)) proved in Lean. Finite check by `native_decide`.
+  - The identities of 15.1 and 15.3: the cut equation, C₁, C₂ on the cut, the chain length 2 sin s − a cos s, the
+    total length L(s), the corner states, the apex offset and the c ≥ 0 criterion. Standard axioms only.
+  - Not in Lean: the escape certificate of 15.2 (ball arithmetic), the ledger argument and the imported lemmas.
+- Not yet independently reviewed.
 - The region ends at the isosceles point g* = 29.62°. Gibbs's phase 2 runs to about 30.8°; beyond g* block separation
   fails, and the ledger of ν_s exceeds 1 (by 1.0002 at g = 30°, §14), so a different measure would be needed there.
