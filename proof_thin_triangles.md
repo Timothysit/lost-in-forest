@@ -1007,7 +1007,31 @@ X = (−cos 2g − 2 sin²g, sin 2g − 2 sin g cos g) = (−1, 0) exactly. So X
 the other leg atom at C₂ brings the state to (−cos 2g, −sin 2g). This is the mechanism of Proposition C at its optimum:
 past 2ψ the corner atoms can no longer share one vertex, and the cut makes the intermediate state a unit vector.
 
-**Conjecture (phase 2).** E(T(g, g)) = L(g)·w for ψ ≤ g ≤ g*, with the truncated caliper as minimiser. The analogue
-of Theorem A's arc condition (block separation), g ≤ 2 t₁(g), holds up to g* ≈ 29.6°. Gibbs reports this phase up to
-about 30.8°, so beyond 29.6° the window analysis would have to change. Step 3 (ledger lemma for ν_g, then rigidity)
-is next.
+**Step 3 (convex paths, numerical; scripts/exploration/truncated_ledger.py, truncated_scalene.py,
+results/logs/truncated_scalene.log).** Write s = α + β ≥ 2ψ and let t₁(s) be given by 2 sin t₁ = cos s. The measure
+depends on s alone: ν_s = unit density on [t₁, 90° − s] ∪ [90° + s, 180° − t₁] plus an atom 2 sin s at the gap
+normal, total base mass
+  L(s) = π − 2s − 2 arcsin(½ cos s) + 2 sin s   (L(2ψ) = ζ; L decreasing in s).
+- **Scalene corner identity (exact).** With leg weights p = sin β / sin s, q = sin α / sin s, the state after the first
+  corner atom is X = (−cos s, sin s) − 2 sin α (sin β, cos β) = (−cos(α − β), sin(β − α)) = u(180° + α − β), a unit
+  vector, for every split of s. So the corner always lands on the circle, and the cut is tilted by α − β.
+- **Ledger.** For convex CCW paths with the atom on the gap normal, min over the atom split of max |R| is 1 (to 10⁻⁹)
+  whenever **max(α, β) ≤ 2 t₁(α + β)** and exceeds 1 just outside (e.g. 1.000012–1.000018 at 0.3° outside, for
+  s = 56°–59.2°). This is the block-separation condition: it is Theorem A's max(α, β) ≤ 2φ with φ → t₁(s), and for
+  isosceles triangles it is g ≤ g* = 29.6246°.
+- **Upper bound.** The tilted truncated caliper (the same arcs and tangent segments as the isosceles caliper for s,
+  cut in direction u(α − β), offset found by a 1-D search) escapes with length L(s)(1 + 2·10⁻⁸) at every grid point,
+  isosceles and scalene, inside the region (the residual is the polyline discretisation).
+
+**Conjecture P (phase 2).** If 2ψ ≤ α + β and max(α, β) ≤ 2 t₁(α + β), then E(T(α, β)) = L(α + β)·w, attained by the
+tilted truncated caliper. At α + β = 2ψ this is exactly Theorem A's boundary, so Theorem A and Conjecture P together
+describe one region: max(α, β) ≤ 2 t₁(max(α + β, 2ψ)), with E = L(max(α + β, 2ψ))·w. The region ends at the
+isosceles point g* = 29.62°. Gibbs reports the isosceles phase continuing to about 30.8°, so between 29.6° and 30.8°
+the optimum is presumably still a truncated caliper but certified by a different measure (an analogue of the arc
+boundary of Theorem A, where the endpoint arcs change).
+
+**What a proof needs.** (i) Make the ledger rigorous: the block-by-block argument of Lemma 5.1 with φ → t₁(s) and the
+corner identity above (the end blocks are the same computation with different constants; the corner is now exact).
+(ii) Non-convex paths: the rigidity argument of §6 with ζ replaced by L(s) < ζ. The two-gap bound
+L(s)/(1 + √2) ≈ 0.943 is still below 1, and a five-point exclusion over the two-parameter region is the same kind of
+certificate as before. Neither step looks new in kind; both are work.
