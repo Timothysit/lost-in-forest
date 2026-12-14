@@ -15,6 +15,6 @@ cp "$HERE"/_includes/lost-in-forest/*.html     "$SITE/_includes/lost-in-forest/"
 cp "$HERE"/_posts/*.md                         "$SITE/_posts/"
 cp "$HERE/assets/css/explainer.css"            "$SITE/assets/css/"
 cp "$HERE/assets/lost-in-forest/forest.js"     "$SITE/assets/lost-in-forest/"
-# Figures produced by the Python scripts at the repo root
-cp "$REPO"/*.png                               "$SITE/assets/lost-in-forest/"
+# Figures produced by the Python scripts
+cp "$REPO"/results/figures/{intuition,v_scan}.png "$SITE/assets/lost-in-forest/"
 echo "Synced into $SITE"
