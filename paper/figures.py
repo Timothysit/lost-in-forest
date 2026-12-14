@@ -100,6 +100,11 @@ def fig_trapezoids():
     import re
     lines = open("results/logs/trapezoid_map.log").read().splitlines()
     und = {tuple(map(float, l.split()[:3])) for l in lines if l.startswith("   ")}
+    thm = set()
+    for l in open("results/logs/nonconvex_cert.log"):
+        if l.startswith("b="):
+            kv = dict(x.rstrip(":").split("=") for x in l.split()[:3])
+            thm.add((float(kv["b"]), float(kv["l"]), float(kv["x1"])))
     from lif.freeness import classify, width_side
     pts = []
     for b in (2.5, 3.0, 3.5, 3.9, 4.5, 5.5, 7.0):
@@ -109,7 +114,9 @@ def fig_trapezoids():
                 if abs(width_side(V)[1] - 1) > 1e-9:
                     continue
                 key = (b, l, x1)
-                if key in und:
+                if key in thm:
+                    cat = 3                           # Theorem T
+                elif key in und:
                     cat = 1 if l == 0 else 2          # triangles left undecided by the map are Prop. C cases
                 else:
                     g, nz = classify(b, x1, x1 + l)
@@ -117,15 +124,27 @@ def fig_trapezoids():
                 pts.append((b, l, (x1 + l / 2) / b, cat))
     pts = np.array(pts)
     fig, axs = plt.subplots(1, 5, figsize=(7.0, 1.9), sharey=True)
-    cols = {0: ACC, 1: ACC2, 2: MUTED}; labs = {0: "E = ζw (Cor. G, G′)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
+    cols = {0: ACC, 1: ACC2, 2: MUTED, 3: INK}
+    labs = {0: "E = ζw (Cor. G, G′)", 3: "E = ζw (Theorem T)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
+    done = set()
     for ax, l in zip(axs, (0.0, 0.3, 0.8, 1.5, 2.2)):
         sel = pts[np.isclose(pts[:, 1], l)]
-        for c in (0, 1, 2):
+        for c in (0, 1, 2, 3):
             s = sel[sel[:, 3] == c]
-            ax.scatter(s[:, 2], s[:, 0], s=9, color=cols[c], label=labs[c] if l == 0 else None, lw=0)
+            if not len(s):
+                continue
+            ax.scatter(s[:, 2], s[:, 0], s=14 if c == 3 else 9, color=cols[c], marker="D" if c == 3 else "o",
+                       label=None if c in done else labs[c], lw=0)
+            done.add(c)
         ax.set_xticks([0, 0.5, 1]); ax.set_xticklabels(["0", "0.5", "1"]); ax.set_xlim(-0.05, 1.05); ax.set_title(f"top length {l}", fontsize=8); ax.set_xlabel("top centre / b", fontsize=8)
     axs[0].set_ylabel("base length b"); fig.subplots_adjust(wspace=0.3)
-    fig.legend(loc="upper center", ncol=3, fontsize=7, frameon=False, bbox_to_anchor=(0.5, 1.12))
+    h, lab = [], []
+    for a in axs:
+        for hh, ll in zip(*a.get_legend_handles_labels()):
+            h.append(hh); lab.append(ll)
+    order = [lab.index(labs[c]) for c in (0, 3, 1, 2) if labs[c] in lab]
+    fig.legend([h[i] for i in order], [lab[i] for i in order], loc="upper center", ncol=4, fontsize=7,
+               frameon=False, bbox_to_anchor=(0.5, 1.12))
     fig.savefig(os.path.join(OUT, "trapezoids.pdf"))
 
 

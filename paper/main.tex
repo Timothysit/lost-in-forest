@@ -41,7 +41,8 @@ triangles with base angle below $36^\circ$, and proves a numerical conjecture of
 $27.555^\circ$. The proof adapts the balanced-support calibration that Temerev and Doria used for the golden gnomon,
 with a new source measure, a new ledger analysis, and computer-certified finite steps, which are checked in Lean~4 and
 in interval arithmetic. For general convex regions we obtain a sufficient condition for $E(K)=\zeta w$, a criterion
-showing $E(K)<\zeta w$, explicit shorter paths beyond the corner threshold, and a conjecture about thin trapezoids.
+showing $E(K)<\zeta w$, explicit shorter paths beyond the corner threshold, and exact values $E(K)=\zeta w$ for 19
+trapezoids that contain no admissible triangle, by a disjunctive calibration and a witness-point argument.
 \end{abstract}
 
 \maketitle
@@ -121,15 +122,19 @@ of minimum width $w$ that contains such a triangle with its base and apex on the
 Jones--Schaer criterion (Corollary~\ref{cor:Gp}). In the
 other direction, Proposition~\ref{prop:N} gives a simple test that proves $E(K)<\zeta w$ for a polygon. We map
 trapezoids with both tests (Figure~\ref{fig:trap}), give explicit certified shorter paths past the corner threshold
-(Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided.
+(Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided. For 19 of them we prove it
+(Theorem~\ref{thm:T}, Section~\ref{sec:trap}): there the trivial bound $\zeta w$ is exact although the trapezoid
+contains no triangle of Theorem~\ref{thm:A} with the right width.
 
 \subsection*{Computer assistance}
-Three finite steps are computer-checked.
+Five finite steps are computer-checked.
 \begin{itemize}
 \item The five-point exclusion of Section~\ref{sec:nonconvex} is checked in exact rational arithmetic, and again in
   Lean~4. The Lean proof checks it entirely in the kernel and uses only the standard axioms.
 \item The uniform slack bound in the proof of Proposition~\ref{prop:C} is certified in ball arithmetic.
 \item The competitors of Section~\ref{sec:trunc} are checked in floating point with explicit Lipschitz bounds.
+\item For Theorem~\ref{thm:T}, the ledger bound for convex paths is certified in ball arithmetic, and the
+  witness-point bound for non-convex paths in exact rational arithmetic and again in Lean~4.
 \end{itemize}
 Lean also proves the constants, the identities, the order-theoretic lemmas of the rigidity argument, and a
 self-contained $\Lambda$-configuration lemma. Appendix~\ref{app:computer} lists what is and is not formalised.
@@ -479,13 +484,13 @@ $T(30^\circ,30^\circ)$, where the loss comes from the corner mechanism instead.
 \includegraphics[width=\textwidth]{fig/trapezoids.pdf}
 \caption{Trapezoids of minimum width $1$ with base $[0,b]$ and a top of the given length, slid along the base. Blue:
 $E=\zeta$ by Corollary~\ref{cor:G} or~\ref{cor:Gp}. Red: $E<\zeta$ by Proposition~\ref{prop:N}, or Proposition~\ref{prop:C} for the
-triangles (top length $0$). Grey: undecided.}
+triangles (top length $0$). Black diamonds: $E=\zeta$ by Theorem~\ref{thm:T}. Grey: undecided.}
 \label{fig:trap}
 \end{figure}
 
 For trapezoids (Figure~\ref{fig:trap}), $439$ shapes split into $203$ with $E=\zeta$ (Corollaries~\ref{cor:G}
 and~\ref{cor:Gp}), $94$ (plus three triangles covered by Proposition~\ref{prop:C}) with $E<\zeta$, and $139$ genuine
-trapezoids that remain undecided. No shape meets both tests.
+trapezoids that the two tests leave undecided. No shape meets both tests.
 In every undecided trapezoid, at the atom rotation only the width strip is tight: the triangle formed by the base and
 the legs has $F\le-0.07$. For the strip the corner state has norm $\cos2\psi<1$. Together with the arc test, this
 suggests that $Z$ is a first-order local minimiser for all of them. This is a heuristic judgement from the tight
@@ -542,17 +547,110 @@ centred over a base of length at least $3.5$, have $E=\zeta w$. In particular, C
 sharp for trapezoids.
 \end{conjecture}
 
-A natural line of attack is a \emph{disjunctive} calibration. At each source direction, an escaping path either has
-width at least $1$ across it, or escapes the leg triangle at both matching rotations. Either inequality integrates to
-the same total $\zeta$. For convex paths whose width across the gap normal is at least $1$, the ledger stays in the
-unit disc for every switching pattern, in each trapezoid we tested. When the atom itself switches, the best choice we
-found reaches $|R|=1.04$. A different argument is needed for paths that are low over their chord.
+Theorem~\ref{thm:T} below proves the conjecture for 19 of the undecided trapezoids.
+
+
+%======================================================================
+\section{Exact values for thin trapezoids}\label{sec:trap}
+%======================================================================
+
+Let $K$ be a trapezoid of minimum width $1$ with base $[0,b]$ on $y=0$ and top $[x_1,x_1+l]$ on $y=1$. Then
+$K=S\cap T_1$, where $S$ is the width strip and $T_1$ the \emph{leg triangle}, with base $[0,b]$, base angles
+$a_1,b_1$ ($\cot a_1=x_1$, $\cot b_1=x_r:=b-x_1-l$) and height $H_1=b/(b-l)>1$.
+
+\begin{theorem}\label{thm:T}
+For each of the 19 trapezoids of Table~\ref{tab:trap}, $E(K)=\zeta$, and Zalgaller's curve is a shortest escape path.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$b$ & $l$ & $x_1$ & mirror $x_1$ \\ \midrule
+$2.5$ & $0.8$ & $0.85$ & -- \\
+$3.0$ & $0.3$ & $1.35$ & -- \\
+$3.0$ & $0.8$ & $1.1$ & -- \\
+$3.0$ & $0.8$ & $0.9167$ & $1.2833$ \\
+$3.0$ & $1.5$ & $0.75$ & -- \\
+$3.5$ & $0.3$ & $1.6$ & -- \\
+$3.5$ & $0.3$ & $1.3333$ & $1.8667$ \\
+$3.5$ & $0.8$ & $1.35$ & -- \\
+$3.5$ & $0.8$ & $0.9$ & $1.8$ \\
+$3.5$ & $0.8$ & $1.125$ & $1.575$ \\
+$3.5$ & $1.5$ & $1.0$ & -- \\
+$3.5$ & $1.5$ & $0.8333$ & $1.1667$ \\
+$3.9$ & $0.8$ & $0.775$ & $2.325$ \\ \bottomrule
+\end{tabular}
+\caption{The trapezoids of Theorem~\ref{thm:T} (width $1$; 13 shapes, 6 of them with their mirror images).
+None contains a triangle of Theorem~\ref{thm:A} with base and apex on the width lines.}
+\label{tab:trap}
+\end{table}
+
+The upper bound holds because $K\subseteq S$. For the lower bound, a shorter escape path gives a standard polygonal
+one (\TD, Prop.~A.1), and we treat three cases.
+
+\emph{The disjunctive escape condition.} If a path has width less than $1$ across a direction $t$, it fits in $S$ at
+both rotations that put $t$ on a width line, so it escapes $T_1$ there. A copy inside $\operatorname{int}T_1$ could be
+slid down, inside $T_1$, into $\operatorname{int}K$, because the horizontal sections of $T_1$ grow downwards ($a_1,b_1$
+are acute). So at every source $t$ of the strip measure $\nu$, either the strip inequality $h(t)+h(t+\pi)\ge1$ holds,
+or the escape criterion of $T_1$ divided by $H_1$ does. Both have right-hand side $1$, so integrating against $\nu$
+gives total $\zeta$ for every choice.
+
+\emph{Convex paths, low over their chord.} If the height over the chord is below $1$, then at the rotation that puts
+the chord on the base line the path escapes $T_1$. Writing $L,R$ for its supports in the two leg directions, the
+criterion becomes $(x_R-x_L)+x_1y_L+x_ry_R\ge b$, and the path, which starts and ends on the chord, has length at
+least
+\[
+  y_L+|LR|+y_R\ \ge\ b+\min(0,1-x_1)+\min(0,1-x_r)\ \ge\ 2.3>\zeta.
+\]
+
+\emph{Convex paths, not low.} The gap atom of $\nu$ then stays on the strip, and only arc sources may switch. The
+ledger bound $|R(\theta)+\sum_{s\in W}\delta_s(\theta)|\le1$ must hold for every switching set $W$; here $R$ is the
+strip-only state and $\delta_s$ the change caused by switching $s$. It reduces to a one-dimensional condition.
+
+\begin{lemma}\label{lem:D}
+Let $|R|=\rho\le1$, let $\delta_s$ have sizes $n_s$ and inward cosines $c_s=-R\cdot\delta_s/(\rho n_s)$, and put
+$N(\mu)=\sum_{c_s\le\mu}n_s$. If $N(\mu)\le\rho\mu$ for all $\mu$, or more generally
+$N(\lambda)^2-2\rho\sum_{c_s\le\lambda}c_sn_s\le1-\rho^2$ for all $\lambda$, then $|R+\sum_W\delta_s|\le1$ for every
+$W$.
+\end{lemma}
+
+On the part of the walk where $R$ lies on the unit circle, $R=u(\omega(\theta))$ exactly, by $\cos2\psi=2\sin\varphi$.
+Sources near the tangency point have $c=\sin|t-t^*|$ and $n=l/b$, so they contribute at most
+$(l/b)\min(\arcsin\mu,\eta)$ to $N(\mu)$. In the two zones where $|R|$ returns to $1$, both sides of the inequality
+tend to $0$; there a perturbation argument from the circle point, with margin $2k(1-\gamma)$ where $\gamma=\sup
+N/\mu$ on the circle, replaces Lemma~\ref{lem:D}. The remaining cells are certified in ball arithmetic for all 19
+trapezoids.
+
+\emph{Non-convex paths.} By \TD{} Lemmas A.5 and A.7 and Lemma~\ref{lem:lambda}, a non-convex standard escape path of
+length below $\zeta$ has a $\Lambda$-gap $FT$ of height $h<\zeta/(1+\sqrt2)<1$, with an opposite hull vertex $M$
+visited between $F$ and $T$. With $FT$ on the base line the path fits in $S$, so it escapes $T_1$; the same holds with
+$FT$ on the top line. With $F=(0,0)$ and $T$ on the positive axis, this gives hull vertices $L,R,L',R'$ with
+\[
+  (x_R-x_L)+x_1y_L+x_ry_R\ge b,\qquad (b-l)h+(x_{R'}-x_{L'})-x_1y_{R'}-x_ry_{L'}\ge b.
+\]
+The path visits $F,M,T,L,R,L',R'$ in one of 840 orders with $F\prec M\prec T$, so its length is at least the chain
+through these points in that order, and at least $(1+\sqrt2)h$.
+
+\begin{proposition}[Computer-certified]\label{prop:NC}
+For each trapezoid of Table~\ref{tab:trap} and each of the 840 orders, every configuration satisfying these
+constraints has $\max(\text{chain},(1+\sqrt2)h)>\zeta$.
+\end{proposition}
+
+Each case has an LP/SOCP duality certificate, checked in exact rational arithmetic and in Lean~4
+(\texttt{nonconvex\_exclusion\_zeta}). The weakest bound is $2.339$, for $b=3$, $l=0.3$. The bound is nearly tight: for
+$b=2.5$, $l=0.8$ an S-shaped escape path of length $2.4054$ exists, against the bound $2.4053$.
+
+Two remarks on the limits of the method. Zalgaller's measure alone cannot certify non-convex paths: for the shortest
+non-convex escape paths found numerically, the best ledger maximum over all mixtures of options is $1.01$--$1.07$.
+And 8 further undecided trapezoids pass the exact worst-case ledger computation but not Lemma~\ref{lem:D}.
 
 %======================================================================
 \section{Open problems}
 %======================================================================
 \begin{enumerate}
-\item Prove Conjecture~\ref{conj:T}, or find the true criterion for $E(K)=\zeta w$ among trapezoids.
+\item Extend Theorem~\ref{thm:T} from finitely many trapezoids to open families, and prove Conjecture~\ref{conj:T}, or
+  find the true criterion for $E(K)=\zeta w$ among trapezoids.
 \item Determine $E(T)$ just past each boundary. Past the corner boundary, prove that the truncated caliper is optimal
   (Gibbs's phase 2). Past the arc boundary, find the structure of the optimum; this regime is invisible in the
   isosceles family.
@@ -563,8 +661,8 @@ found reaches $|R|=1.04$. A different argument is needed for paths that are low 
 
 \subsection*{Acknowledgements}
 The mathematics, code and Lean formalisation in this paper were developed largely by the AI system Claude
-(Claude Opus 5.5, Anthropic), working under the author's direction. The proof received two independent reviews, both by
-Gemini 4 Neon, and the corrections from both were incorporated.
+(Claude Opus 5.5, Anthropic), working under the author's direction. The proof of Theorem~\ref{thm:A} received two independent reviews and that of
+Theorem~\ref{thm:T} one, all by Gemini 4 Neon, and their corrections were incorporated.
 
 %======================================================================
 \appendix
@@ -589,6 +687,11 @@ All code is in the accompanying repository.
   arithmetic.
 \item \textbf{Competitors} (Section~\ref{sec:trunc}): \texttt{truncated.py} and \texttt{trapezoid\_competitors.py},
   floating point with Lipschitz bounds.
+\item \textbf{Theorem~\ref{thm:T}}: \texttt{lemma\_d\_cert.py} (ball arithmetic, 100 bits; Lemma~\ref{lem:D} and the
+  perturbation argument for convex paths, 35\,s) and \texttt{nonconvex\_cert.py} (Proposition~\ref{prop:NC}, exact
+  rationals, 40\,s). In Lean, \texttt{LIF.NC.nonconvex\_exclusion\_zeta} proves Proposition~\ref{prop:NC} from
+  15\,960 exact certificates checked by \texttt{native\_decide}; the soundness argument is proved in Lean. The geometric
+  derivation of the constraints, and the convex case, are written proofs.
 \item \textbf{Not formalised:} the calibration (Sections~\ref{sec:prelim}--\ref{sec:convex} and
   Lemma~\ref{lem:migr}), the polygonal reduction, and \TD{} Lemmas A.4--A.5. These are written proofs, checked by
   two independent readers.
