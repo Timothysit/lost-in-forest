@@ -1190,5 +1190,48 @@ So past g* the tilted truncated caliper can be strictly shortened, exactly by th
 replaced by t₁: once g > 2t₁, the escape constraints that touch the arc's first normals have slack. **Theorem P's
 boundary is therefore sharp on the isosceles line (numerically), and Gibbs's "phase 2 up to 30.8°" is not the
 truncated caliper beyond 29.62°:** the true optimum there is a slightly different curve, shorter by about 10⁻⁶–10⁻⁵,
-which coarse numerics cannot distinguish. A rigorous sharpness statement (Proposition S′) should follow from the
-Proposition S argument; the optimum past g* is open.
+which coarse numerics cannot distinguish. The rigorous version is Proposition S′ below; the optimum past g* is open.
+
+### 15.7 Sharpness of Theorem P's boundary: Proposition S′ [A + C]
+
+**Proposition S′.** Let 2ψ ≤ s ≤ 2g*, and let the larger angle exceed 2t₁(s) by at most 1°: say
+2t₁ < β ≤ 2t₁ + 1°, α = s − β. Then E(T(α, β)) < L(s)·w. (The case α > β is the mirror image.) So for every point
+of the boundary max(α, β) = 2t₁(s) of Theorem P, points just beyond it have E < L(s)w: the region cannot be enlarged
+there, and Theorem P's formula fails just outside it.
+
+*Set-up.* w = 1, Γ = Γ_{α,β} the tilted truncated caliper (15.1; defined for these parameters too), with
+F(t) = h(t) + p h(t+π+α) + q h(t+π−β). Since s ≤ 2g* we have s ≤ 4t₁, so α = s − β < 2t₁ < β.
+- **(E) Γ escapes T** for every such (α, β): certified (below). So F ≥ 1.
+- **Construction.** Fix 0 < ε < min(α, β − 2t₁). Γ_ε replaces the B-arc piece of normals (t₁, t₁ + ε) by its chord
+  (the B-arc spans 90° − s − t₁ ≥ 15.9° > ε). Length drops by ε − 2 sin(ε/2) > 0. As in Proposition S, h_ε = h outside
+  I = (t₁, t₁ + ε) and 0 ≤ h − h_ε ≤ 1 − cos(ε/2) on I, so F_ε(t) ≥ F(t) − (1 + p + q)(1 − cos(ε/2)) when one of
+  t, t+π+α, t+π−β lies in I, and F_ε = F otherwise. It suffices to bound F − 1 below, independently of ε, in three
+  cases. (W): F(t) ≥ width(t+π) = h(t) + h(t+π), since p u_{t+π+α} + q u_{t+π−β} = u_{t+π}.
+
+**Case 1: t ∈ I.** h(t) = 1 (B-arc), and t + π ∈ (180° + t₁, 180° + t₁ + ε) lies in B's cone [180° − t₁, 270°], so
+h(t+π) = 0 = B·u. By balance F(t) − 1 = p h(t+π+α) + q h(t+π−β) ≥ q h(t+π−β), with h ≥ 0 since B = 0 ∈ Γ. Write
+t + π − β = 180° − t₁ − δ, δ = β − t₁ − t ∈ (β − 2t₁ − ε, β − 2t₁) ⊂ (0°, 90°). The gain lemma with φ → t₁
+(T₁′ = A + u(180° − t₁), segment T₁′B of length tan t₁ with outward normal 180° − t₁; Lean `gain_lemma` is stated for
+any angle) gives h(t+π−β) ≥ T₁′·u = tan t₁ sin δ. So F(t) − 1 ≥ q tan t₁ sin(β − 2t₁ − ε) > 0. **This is the only
+case that uses β > 2t₁.**
+
+**Case 2: t + π + α ∈ I.** The width direction θ ≡ t + π lies in (t₁ − α, t₁ − α + ε) ⊂ (−t₁, t₁) (using ε < α and
+α < 2t₁). By (W) with A, B: F(t) ≥ (A − B)·u_θ = sec t₁ cos θ > 1, with a bound independent of ε ≤ ε₀.
+
+**Case 3: t + π − β ∈ I.** θ ≡ t + π ∈ (t₁ + β, t₁ + β + ε). Here θ lies in C₁'s normal cone [90° − s, 90° + d] and
+θ + π in B's cone, so width(θ) = C₁·u_θ. Certified: C₁·u_θ ≥ 1.0407 for all θ ∈ [t₁ + β, t₁ + β + 1°] on the band.
+
+*Conclusion.* Each case's lower bound on F − 1 is positive and does not grow worse as ε shrinks, while the loss is
+O(ε²). So for small ε, Γ_ε escapes and len Γ_ε < L(s). □
+
+*[C] Certificate (scripts/proof/phase2_sharp_cert.py, results/logs/phase2_sharp_cert.log).* Ball arithmetic on 214
+boxes of size 0.25° × 0.5° in (s, d) covering the band (both orientations). For every box: (E) by `check_box` of
+phase2_escape_cert.py (unchanged); for the boxes with β the larger angle, the cone conditions of Case 3 and
+C₁·u_θ − 1 ≥ 0.0407 on the θ-ball. All 214 pass.
+
+*Numerical illustration (15.6).* On the isosceles line at g = 30.5°, the cut ε = 2° keeps escape exactly and shortens
+the curve by 3.5·10⁻⁶.
+
+*What this does and does not show.* Theorem P's boundary max(α, β) = 2t₁ is sharp along its whole length
+(2ψ ≤ s ≤ 2g*). The other edges of Theorem P's region are s = 2ψ, where it meets Theorem A, and the isosceles endpoint
+g*. The optimum past the boundary is not determined.
