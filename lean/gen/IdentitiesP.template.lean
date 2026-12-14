@@ -19,7 +19,8 @@ Notation: `s = α + β`, `d = α − β`; `A = (a, 0)` with `a = sec t₁`; `B =
 * `cut_dir_q`, `cut_dir_p`: `2 cos α u(90° − β) = u(90° − s) + u(90° + d)`, `2 cos β u(90° + α) = u(90° + d) + u(90° + s)`.
 * `corner_X`, `corner_d2`: the exact corner states of the ledger.
 * `cut_offset`: `u(90° + d)·P − k = ((cos d + cos s)/cos s)(1 − cos s − ½ a sin s)`, `P = ℓ₁ ∩ ℓ₂`.
-* `c_nonneg_criterion`: `s ≥ 2ψ` gives `1 − cos s − ½ a sin s ≥ 0`, hence `c ≥ 0`.
+* `cut_len_eq`: `c = −(C₂ − C₁)·u(d)` equals `(sin 2s / (sin 2α sin 2β))·Δ` with `Δ = u(90° + d)·P − k`.
+* `c_nonneg_criterion`: `s ≥ 2ψ` gives `1 − cos s − ½ a sin s ≥ 0`, hence `Δ ≥ 0` and `c ≥ 0`.
 -/
 
 namespace LIF.P
@@ -137,6 +138,28 @@ theorem cut_offset (α β a : ℝ) (hc : cos (α + β) ≠ 0) :
   field_simp
   rw [hca, hsa, hcd, hsd]
   ring
+
+/-- **The cut length and the apex offset.** With `Δ = u(90° + d)·P − k` (`cut_offset`):
+`cos s · c · sin 2α · sin 2β = sin 2s · (cos s · Δ)`, where `c = −(C₂ − C₁)·u(d)`. So for `sin 2s, sin 2α, sin 2β,
+cos s > 0`, `c` has the sign of `Δ`, which `c_nonneg_criterion` and `cut_offset` show is `≥ 0` for `s ≥ 2ψ`; and since
+`C₂ − C₁ ⟂ u(90° + d)` (`C1_on_cut`, `C2_on_cut`), `C₂ − C₁ = −c·u(d)` and `|C₁C₂| = c`. -/
+theorem cut_len_eq (α β a : ℝ) (hsa : sin α ≠ 0) (hca : cos α ≠ 0) (hsb : sin β ≠ 0) (hcb : cos β ≠ 0) :
+    cos (α + β) * ((-(((C2 α β a).1 - (C1 α β a).1) * cos (α - β) + ((C2 α β a).2 - (C1 α β a).2) * sin (α - β)))
+      * ((2 * sin α * cos α) * (2 * sin β * cos β)))
+    = (2 * sin (α + β) * cos (α + β)) * (-sin (α - β) * a * cos (α + β) * (1 / 2)
+      + cos (α - β) * (2 - a * sin (α + β)) * (1 / 2) - kcut α β a * cos (α + β)) := by
+  have h2a : sin (2 * α) ≠ 0 := by rw [sin_two_mul]; exact mul_ne_zero (mul_ne_zero two_ne_zero hsa) hca
+  have h2b : sin (2 * β) ≠ 0 := by rw [sin_two_mul]; exact mul_ne_zero (mul_ne_zero two_ne_zero hsb) hcb
+  have hr1 : r1 α β a * (2 * sin α * cos α) = kcut α β a - (2 * cos α ^ 2 - 1) := by
+    rw [r1, ← sin_two_mul, ← cos_two_mul, div_mul_cancel₀ _ h2a]
+  have hr2 : r2 α β a * (2 * sin β * cos β) = kcut α β a + a * sin (α - β) - (2 * cos β ^ 2 - 1) := by
+    rw [r2, ← sin_two_mul, ← cos_two_mul, div_mul_cancel₀ _ h2b]
+  have pa := sin_sq_add_cos_sq α
+  have pb := sin_sq_add_cos_sq β
+  simp only [C1, C2]
+  rw [sin_add, cos_add, sin_sub, cos_sub] at *
+  simp only [kcut] at hr1 hr2 ⊢
+  linear_combination (@CUT_A@) * hr1 + (@CUT_B@) * hr2 + (@CUT_E1@) * pa + (@CUT_E2@) * pb
 
 /-- **c ≥ 0.** For `s ≥ 2ψ` (with Zalgaller's `φ, ψ`: `tan ψ = 1/(2 cos φ)`, `cos 2ψ = 2 sin φ`) and
 `2 sin t₁ = cos s`, `a cos t₁ = 1`: `1 − cos s − ½ a sin s ≥ 0`, i.e. `tan(s/2) ≥ 1/(2 cos t₁)`. -/

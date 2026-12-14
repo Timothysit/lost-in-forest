@@ -48,7 +48,8 @@
     small exact polynomial reducer `gen/polyred.py`): the cut equation (`atom_equation`, `cut_dir_q/p`), the corner
     points on the cut (`C1_on_cut`, `C2_on_cut`), the length of the polygonal part (`chain_length`) and of the whole
     curve (`length_identity`, `tangent_length`), the exact corner states (`corner_X`, `corner_d2`), the apex offset
-    (`cut_offset`) and `c_nonneg_criterion` (the cut has length ≥ 0 for `s ≥ 2ψ`).
+    (`cut_offset`), the cut length in terms of it (`cut_len_eq`) and `c_nonneg_criterion` (the cut has length ≥ 0
+    for `s ≥ 2ψ`).
   * Not in Lean: the interval certificate that the curve escapes (`scripts/proof/phase2_escape_cert.py`, arb ball
     arithmetic), the window/ledger argument of §15.3 and the imported geometric lemmas (as for Theorem A).
 

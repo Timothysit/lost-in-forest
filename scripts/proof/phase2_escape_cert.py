@@ -171,7 +171,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 3:
         ETA = arb(sys.argv[3])
     S0 = 2 * float(PSI.mid()) * 180 / math.pi - 1e-6
-    S1 = 59.2493                                     # 2 g* = 59.2492...: 4 t1(s) = s
+    S1 = 59.2493                                     # 2 g* = 59.24913...: 4 t1(s) = s
     ds = float(sys.argv[1]) if len(sys.argv) > 1 else 0.25
     dd = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
     boxes = []

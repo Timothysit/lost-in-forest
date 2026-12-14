@@ -16,5 +16,16 @@ LEN_A, LEN_B = ren(((2 * sb * cb) * A).lean()), ren(((2 * sa * ca) * B).lean())
 
 src = open("IdentitiesP.template.lean").read()
 src = src.replace("@LEN_E1@", LEN_E1).replace("@LEN_E2@", LEN_E2).replace("@LEN_A@", LEN_A).replace("@LEN_B@", LEN_B)
+
+# cut_len_eq: cos s * (-(C2 - C1).u(d)) * S2a S2b = sin 2s * (cos s * Delta)
+A1 = cs * cd - ss * sd
+B1 = cs * cd + ss * sd
+N1 = k0 - C2a
+N2 = k0 + a * sd - C2b
+PolyC = cs * (-(a - 2 * ss) * cd * S2a * S2b - S2b * A1 * N1 - S2a * B1 * N2) \
+    - (2 * ss * cs) * (-sd * a * cs * P.const(__import__("fractions").Fraction(1, 2)) + cd * (2 - a * ss) * P.const(__import__("fractions").Fraction(1, 2)) - k0 * cs)
+f1, f2, R2 = reduce_pyth(PolyC); assert not R2.d, R2.lean()
+src = src.replace("@CUT_E1@", ren(f1.lean())).replace("@CUT_E2@", ren(f2.lean()))
+src = src.replace("@CUT_A@", ren((-(cs * S2b * A1)).lean())).replace("@CUT_B@", ren((-(cs * S2a * B1)).lean()))
 open("../LeanCert/IdentitiesP.lean", "w").write(src)
 print("wrote ../LeanCert/IdentitiesP.lean")

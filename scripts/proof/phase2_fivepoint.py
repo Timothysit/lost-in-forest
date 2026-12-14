@@ -1,6 +1,6 @@
 """Five-point (outer-order) exclusion for Conjecture P: rerun certify_fivepoint.py's exact certificate on the region
     S_P = {a, b <= 2 phi,  2 psi <= a + b <= 59.25 deg}  (contains R_P = {s >= 2 psi, max(a, b) <= 2 t1(s)}, since
-    t1(s) <= phi for s >= 2 psi and 4 t1(s) >= s forces s <= 2 g* = 59.2492 deg).
+    t1(s) <= phi for s >= 2 psi and 4 t1(s) >= s forces s <= 2 g* = 59.2491 deg).
 The claim certified is the same as for Theorem A (every exceptional 4-chord chain is longer than zeta, with
 h <= zeta/(1 + sqrt 2)); since L(s) <= zeta, it excludes outer orders for any path shorter than L(s).
 """

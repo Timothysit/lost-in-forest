@@ -1036,14 +1036,14 @@ corner identity above (the end blocks are the same computation with different co
 L(s)/(1 + √2) ≈ 0.943 is still below 1, and a five-point exclusion over the two-parameter region is the same kind of
 certificate as before. Neither step looks new in kind; both are work.
 
-## 15. Proof of Conjecture P (phase 2): Theorem P [A + C; not yet independently reviewed]
+## 15. Proof of Conjecture P (phase 2): Theorem P [A + C; reviewed in round 4]
 
 **Theorem P.** Let T = T(α, β) have minimum width w (the height to its longest side), and put s = α + β. If
 2ψ ≤ s and max(α, β) ≤ 2 t₁(s), where 2 sin t₁(s) = cos s, then
 
   E(T) = L(s)·w,  L(s) = π − 2s − 2 t₁(s) + 2 sin s,
 
-and the tilted truncated caliper Γ_{α,β} below is a shortest escape path. (The region forces s ≤ 2g* = 59.2492°.)
+and the tilted truncated caliper Γ_{α,β} below is a shortest escape path. (The region forces s ≤ 2g* = 59.2491°.)
 Together with Theorem A: on R = {max(α, β) ≤ 2 t₁(max(s, 2ψ))}, E(T) = L(max(s, 2ψ))·w. At s = 2ψ, t₁ = φ and
 L = ζ, so the two statements agree on their common edge.
 
@@ -1056,7 +1056,7 @@ corner are
 - ℓ₁: u(90° − s)·x = 1 (tangent at T₂), ℓ₂: u(90° + s)·(x − A) = 1 (tangent at T₂′),
 - the cut ℓ_c: u(90° + d)·x = k, with d = α − β and **1 + k = cos α (2 cos β + a sin β)**,
 and C₁ = ℓ₁ ∩ ℓ_c, C₂ = ℓ₂ ∩ ℓ_c. For α = β this is the isosceles caliper of §14; in general the cut has direction
-u(180° + α − β), the corner state of §14 step 3.
+u(180° + α − β), the corner state of 15.3.
 
 - **The cut equation.** u(90° − β) = (u(90° − s) + u(90° + d))/(2 cos α) and
   u(90° + α) = (u(90° + d) + u(90° + s))/(2 cos β). Hence C₁·u(90° − β) = (1 + k)/(2 cos α) and
@@ -1070,9 +1070,12 @@ u(180° + α − β), the corner state of §14 step 3.
   **len Γ = π − 2s − 2t₁ + 2 sin s = L(s)**, for every split of s.
 - **Lemma (c ≥ 0).** Let P = ℓ₁ ∩ ℓ₂ = (a/2, (2 − a sin s)/(2 cos s)). Then
   u(90° + d)·P − k = ((cos d + cos s)/cos s)·(1 − cos s − ½ a sin s),
-  so c ≥ 0 ⟺ tan(s/2) ≥ 1/(2 cos t₁). This holds with equality at s = 2ψ (it is tan ψ = 1/(2 cos φ)), and strictly for
-  s > 2ψ because the left side increases and the right side decreases (t₁ decreases). So the cut is a genuine segment
-  of the corner of the triangle T₂ P T₂′, independent of d.
+  and, with Δ := u(90° + d)·P − k, C₁ = P − (Δ/sin 2α) d₁ and C₂ = P + (Δ/sin 2β) d₂ give
+  c = −(C₂ − C₁)·u(d) = (sin 2s/(sin 2α sin 2β))·Δ,
+  with a positive factor (2s ∈ (110°, 118.5°), 2α, 2β ∈ (0°, 66.5°]). Since C₁, C₂ both lie on the cut line,
+  C₂ − C₁ = −c·u(d) and |C₁C₂| = c. So c ≥ 0 ⟺ Δ ≥ 0 ⟺ tan(s/2) ≥ 1/(2 cos t₁). This holds with equality at s = 2ψ
+  (it is tan ψ = 1/(2 cos φ)), and strictly for s > 2ψ because the left side increases and the right side decreases
+  (t₁ decreases). So the cut is a genuine segment of the corner of the triangle T₂ P T₂′, independent of d.
 - r₁, r₂ > 0 on the region: certified (below).
 So Γ is a convex path (it follows its hull boundary, CCW, with single gap BA) of length L(s), and its hull has, by
 outward normal: A [−90°, t₁], arc about B [t₁, 90° − s], C₁ [90° − s, 90° + d], C₂ [90° + d, 90° + s], arc about A
@@ -1119,8 +1122,9 @@ where the A-window is [−90° + α, −t₁ − β] ∪ [−90° + s + α, α �
   gives d₂ = (−cos s, −sin s). So |R| = 1 at every corner state, for every split of s.
 - **Windows.** As in §4: the B-window spans 90° − t₁ < 90°; on it g(θ) = R(θ)·u_θ = −sin s·sin θ + (positive
   integrals of cos(σ − θ), σ − θ ∈ [0°, 90°)), so g ≥ 0 for θ ≥ 180°; on [180° + t₁ − β, 180°] only the q-image of
-  the B-arc is present, g is a single sinusoid with g = sin(2t₁ − β) ≥ 0 at the left end and g > 0 at 180°, so g ≥ 0
-  (the stretch is shorter than 180°). Hence d|R|²/dθ ≤ 0 across the block, from the unit tangent down to (0, −sin s).
+  the B-arc is present (that piece ends at 270° − s − β ≥ 270° − 3g* = 181.13° > 180°, because s + 2t₁(s) is
+  increasing in s, so s + β ≤ s + 2t₁ ≤ 3g*; and the p-piece starts at 180° + t₁ + α > 180°), g is a single sinusoid
+  with g = sin(2t₁ − β) ≥ 0 at the left end and g > 0 at 180°, so g ≥ 0 (the stretch is shorter than 180°). Hence d|R|²/dθ ≤ 0 across the block, from the unit tangent down to (0, −sin s).
   The A-window follows by σ ∘ reverse (T(α, β) ↔ T(β, α); the region is symmetric).
 - **Consequence.** Every convex escape path has length ≥ L(s) (fan order, CW case by reflection, ties as in §4).
   One segment: cot α + cot β ≥ 2 cot(s/2) ≥ 3.517 > L(s).
@@ -1151,8 +1155,14 @@ where the A-window is [−90° + α, −t₁ − β] ∪ [−90° + s + α, α �
     0.55: 518 boxes, worst bound 2.351 > 2.29), with `cot_s_lower` and `L_le` (L(s) ≤ 2.29, via
     2 sin s − cos s ≤ 1 + 2(s − arctan 4/3)) proved in Lean. Finite check by `native_decide`.
   - The identities of 15.1 and 15.3: the cut equation, C₁, C₂ on the cut, the chain length 2 sin s − a cos s, the
-    total length L(s), the corner states, the apex offset and the c ≥ 0 criterion. Standard axioms only.
+    total length L(s), the corner states, the apex offset, the cut-length identity c = (sin 2s/(sin 2α sin 2β))·Δ
+    (`cut_len_eq`) and the c ≥ 0 criterion. Standard axioms only.
   - Not in Lean: the escape certificate of 15.2 (ball arithmetic), the ledger argument and the imported lemmas.
-- Not yet independently reviewed.
+- **Round-4 review (REVIEW_NOTES_4.md, Gemini 4 Neon):** all of R1–R8 ✔, no errors; both certificates re-run and the
+  Lean axioms confirmed. Edits made in response: the explicit c ↔ Δ identity above (and `cut_len_eq` in Lean), the
+  end of the q-piece in the window bullet, 2g* = 59.2491°, the 15.3 cross-reference, and the two remarks below.
+- **Sharpness is not claimed.** Theorem P gives a sufficient condition. Just outside max(α, β) = 2t₁(s) the ledger of
+  ν_s exceeds 1 but the curve still escapes, so whether E < L(s) there is not settled here.
 - The region ends at the isosceles point g* = 29.62°. Gibbs's phase 2 runs to about 30.8°; beyond g* block separation
   fails, and the ledger of ν_s exceeds 1 (by 1.0002 at g = 30°, §14), so a different measure would be needed there.
+  **The range g* < g ≤ 30.8° remains open.**
