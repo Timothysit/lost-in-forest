@@ -17,4 +17,4 @@ b=3.5 l=1.5 x1=1.0000 mirror=False: PASS  cells 1416 (failed 0); worst margin OF
 b=3.5 l=1.5 x1=1.1667 mirror=False: PASS  cells 1416 (failed 0); worst margin OFF -9.798e-02 CIRC -2.533e-02; TR1 gamma 0.506 margin +0.2220, TR2 gamma 0.490 margin +0.2403; Lemma P covers 0.3189 / 0.3189 rad of the zones (width 0.3189), rest by cells (worst -1.000e+00)
 b=3.9 l=0.8 x1=0.7750 mirror=True: PASS  cells 1416 (failed 0); worst margin OFF -2.887e-02 CIRC -1.041e-02; TR1 gamma 0.484 margin +0.2462, TR2 gamma 0.469 margin +0.2628; Lemma P covers 0.3189 / 0.3189 rad of the zones (width 0.3189), rest by cells (worst -1.000e+00)
 b=3.9 l=0.8 x1=2.3250 mirror=False: PASS  cells 1416 (failed 0); worst margin OFF -2.887e-02 CIRC -1.041e-02; TR1 gamma 0.484 margin +0.2462, TR2 gamma 0.469 margin +0.2628; Lemma P covers 0.3189 / 0.3189 rad of the zones (width 0.3189), rest by cells (worst -1.000e+00)
-19 of 19 trapezoids certified (h = 0.004, K = 150 source cells per arc, 34 s)
+19 of 19 trapezoids certified (h = 0.004, K = 150 source cells per arc, 36 s)

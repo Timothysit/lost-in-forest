@@ -79,7 +79,7 @@ def rel(xa, xb):
     ya, yb = ya - 2 * PI * k, yb - 2 * PI * k
     if lo(ya) < -TIE:
         return [(ya + 2 * PI, 2 * PI), (arb(0), yb)]
-    if up(yb) > 2 * f(PI) + TIE:
+    if up(yb - 2 * PI) > TIE:
         return [(ya, 2 * PI), (arb(0), yb - 2 * PI)]
     return [(ya, yb)]
 
@@ -136,11 +136,11 @@ def clip(cells, wl, wr):
         if b.upper() < wl.lower() or a.lower() > wr.upper():
             out.append((a, b))
             continue
-        if lo(a - wl) > -TIE and up(b - wr) < TIE:
+        if lo(a - wl) >= 0 and up(b - wr) <= 0:              # certainly inside the window
             continue
-        if lo(wl - a) > TIE:
+        if up(wl - a) > 0:                                   # keep any possible piece outside (conservative)
             out.append((a, wl))
-        if lo(b - wr) > TIE:
+        if up(b - wr) > 0:
             out.append((wr, b))
     return out
 
@@ -187,8 +187,13 @@ def window(T, zone, th):
     A, B = ARCS[arc]
     wl = A if wl.lower() < f(A) else wl
     wr = B if wr.upper() > f(B) else wr
+    # widen by TIE on both sides so that tie slivers next to the window are covered by the window bound (its sources
+    # are then within ETA + 2 TIE of the tangency point; outside the arcs there are no sources)
+    wl, wr = wl - arb(TIE), wr + arb(TIE)
+    cl = A if lo(wl - A) < 0 else wl                         # pattern check on the part inside the arc
+    cr = B if up(wr - B) > 0 else wr
     for i, s in need.items():
-        if status(wl + T.offs[i][0], wr + T.offs[i][0], th[:2]) != s:
+        if status(cl + T.offs[i][0], cr + T.offs[i][0], th[:2]) != s:
             return "bad"
     return wl, wr, T.kappa
 
@@ -215,24 +220,26 @@ def circ_cell(T, zone, th, cells, mid):
     rl = arb(1)
     if ev and ev[0][0] <= 0:
         return False, math.inf, None, f"switch with c <= 0 (c >= {ev[0][0]:.3g})"
-    if w is not None and not (rl * ETA.cos() > kap):
+    ETAW = ETA + 2 * arb(TIE)                                  # window length bound after widening
+    if w is not None and not (rl * ETAW.cos() > kap):
         return False, math.inf, None, "monotonicity"
     Ck, worst, gam = arb(0), -1.0, 0.0
     for c, nu in ev:
         Ck += arb(nu)
         cb = arb(c)
-        lhs = Ck + (kap * (cb.asin() if c < f(ETA.sin()) else ETA) if w is not None else 0)
+        lhs = Ck + (kap * (cb.asin() if c < f(ETAW.sin()) else ETAW) if w is not None else 0)
         rhs = rl * cb
         worst = max(worst, up(lhs - rhs))
         gam = max(gam, up(lhs / cb))
     if w is not None:
-        gam = max(gam, up(kap * ETA / ETA.sin()))
+        gam = max(gam, up(kap * ETAW / ETAW.sin()))
     return worst < 0, worst, gam, ""
 
 
 def phi_cell(T, th, cells, mid):
     R = state(th[2], mid)
     rho = (R[0] * R[0] + R[1] * R[1]).sqrt()
+    assert lo(rho) > 0
     ev = sorted(events(T, th, R, cells))
     X, L, worst = arb(0), arb(0), -1.0
     for r in (arb(rho.lower()), arb(rho.upper())):
@@ -287,7 +294,7 @@ def tr_check(args, gam_e, zone):
         for j in range(256):
             piece = (P[0] + (P[1] - P[0]) * j / 256).union(P[0] + (P[1] - P[0]) * (j + 1) / 256)
             v = sgn * dot(Re, U(piece + PI))
-            k = v.lower() if k is None else min(k, v.lower())
+            k = lo(v) if k is None else min(k, lo(v))
         return arb(k)
     width = zhi - zlo
     D = width

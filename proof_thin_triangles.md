@@ -845,7 +845,15 @@ zones by the strip events (rel coordinates):
   trapezoids and 0.309 of its 0.319 rad for b = 2.5, l = 0.8; the rest of that zone, where |R| ≤ 0.82 + 0.01, passes
   the prefix form on cells. The margin of Lemma P is 0.004 for b = 2.5 and 0.10–0.26 for the others.
 
+*One frame per trapezoid suffices.* The certificate uses one T₁ frame per trapezoid (the mirror flag in the log).
+This covers every convex escape path: time reversal makes any convex path traverse its hull counterclockwise, which
+is the case the ledger of §4 treats, for K itself (mirror = False). Alternatively, the reflection σ followed, if
+needed, by time reversal gives a counterclockwise path for σK (mirror = True). Both preserve length and the height
+over the chord.
+
 Status patterns of a source cell that are ambiguous on a position cell are all counted (over-counting is safe).
+Source cells are clipped to the tangency windows conservatively, and each window is widened by 10⁻²⁵ on both sides,
+so slivers created by ties lie inside the window's closed-form bound (length η + 2·10⁻²⁵).
 Differences below 10⁻²⁵ between a direction's rel value and a cell end are treated as ties: they come from equal
 closed-form numbers (zone ends are rel values of arc ends, and cell ends are commensurate). In any case a misjudged
 tie would affect only positions within 10⁻²⁵ of a cell end, and the worst-case state depends continuously on θ.
@@ -886,7 +894,8 @@ A.6′ and A.7 (which use only that the escape class is monotone under hull incl
 opposite hull vertex M (on the support line parallel to FT), F ≺ M ≺ T, and height h ≤ len/(1+√2) < ζ/(1+√2) < 1.
 Put F = (0, 0), T on the positive x-axis (time reversal) and the hull in 0 ≤ y ≤ h.
 - With FT on the base line, γ lies in the open strip, so it must escape T₁ there. (If it fitted in int T₁ it could be
-  slid down inside T₁, whose horizontal sections grow downwards, until it lies in int S ∩ int T₁ = int K.) The
+  slid down inside T₁, whose horizontal sections [x₁y, b − x_r y] grow by inclusion downwards because x₁, x_r > 0,
+  i.e. both base angles are acute, until it lies in int S ∩ int T₁ = int K.) The
   escape criterion of T₁ at that rotation, multiplied by b − l and using cot a₁ = x₁, cot b₁ = x_r = b − x₁ − l,
   κ = 1/(b − l) and H₁ = b/(b − l), gives hull vertices L, R with (x_R − x_L) + x₁y_L + x_r y_R ≥ b.
 - With FT on the top line (rotation by 180°) the same argument gives hull vertices L′, R′ with
@@ -909,8 +918,8 @@ bound is 2.3394 (b = 3, l = 0.3); the others are 2.3676 to 3.3204.
 **Theorem T (19 trapezoids).** For each of the 19 trapezoids listed in results/logs/nonconvex_cert.log, the shortest
 escape path has length exactly ζw, and the scaled Zalgaller curve is a shortest escape path. *Proof.*
 - *Upper bound:* K lies in its width strip.
-- *Lower bound:* a shorter path gives a standard polygonal escape path of length < ζ (reduction, T–D Prop. A.1). If
-  it is convex:
+- *Lower bound:* a shorter path gives a standard polygonal escape path of length < ζ (reduction, T–D Prop. A.1). A
+  one-segment path is a low convex path of height 0 (and in any case diam K ≥ b ≥ 2.5 > ζ). If it is convex:
   - when it is low over its chord, Lemma L gives length ≥ 2.3 > ζ;
   - otherwise the certified disjunctive ledger (step (1b), Lemmas D and P) gives length ≥ ζ.
   If it is non-convex, Lemma NC gives length > ζ. □
@@ -919,5 +928,14 @@ escape path has length exactly ζw, and the scaled Zalgaller curve is a shortest
 - the imported general lemmas (T–D Prop. A.1 and Lemmas A.5, A.7, and Lemma A.6′), applied to the escape class of K;
 - the two computer certificates.
 
-None of §13 has had an independent review yet. Corollary G does not cover these trapezoids (they were
-"undecided" in the trapezoid map), so these are new exact values.
+**Round-3 review (REVIEW_NOTES_3.md).** An independent review of §12 (last part) and §13 found no errors that
+affect Theorem T. It re-derived G1 and G2, Lemmas L, D, P and NC and the assembly, and re-ran both certificates,
+reproducing the logs. Changes made in response:
+- the mirror-frame and acute-angle sentences above;
+- the one-segment case;
+- in lemma_d_cert.py: a 100-bit wrap test in rel(), conservative clipping with windows widened by 10⁻²⁵, float lower
+  bounds in kmin, and a guard that ρ > 0 in the prefix form. The log was refreshed with identical margins, and the
+  negative control is still rejected.
+
+Corollary G does not cover these trapezoids (they were "undecided" in the trapezoid map), so these are new exact
+values. The 19 parameter sets are 13 congruence classes: 7 symmetric trapezoids and 6 mirror pairs.
