@@ -937,5 +937,13 @@ reproducing the logs. Changes made in response:
   bounds in kmin, and a guard that ρ > 0 in the prefix form. The log was refreshed with identical margins, and the
   negative control is still rejected.
 
+**Lean.** The finite part of Lemma NC is formalised: `lean/LeanCert/NCMain.lean`, theorem `nonconvex_exclusion_zeta`.
+For each of the 19 trapezoids, each of the 840 admissible orders and every configuration satisfying the constraints
+with h ≤ ζ/(1+√2), it proves max(chain, (1+√2)h) > ζ, with ζ from the defining properties of φ and ψ. The soundness
+argument is proved in Lean. The 15 960 certificates (exact, residual-free; target 2.29 > ζ, height cap 0.95,
+r = 2.414 ≤ 1+√2; worst bound 2.3327) are checked by `native_decide`. A negative control (target 2.34) is rejected.
+Not formalised: the derivation of the configuration from a path (Lemma NC's geometric part), and the convex case
+(Lemmas L, D, P and the interval certificate).
+
 Corollary G does not cover these trapezoids (they were "undecided" in the trapezoid map), so these are new exact
 values. The 19 parameter sets are 13 congruence classes: 7 symmetric trapezoids and 6 mirror pairs.
