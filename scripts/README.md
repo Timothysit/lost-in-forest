@@ -25,7 +25,10 @@ Run everything from the repository root with the project's environment, e.g.
 ## `scripts/polygons/`: general convex forests (paper §6–7)
 `trapezoid_map.py` (the trapezoid map), `trap_skew_cut.py` (explicit E < ζ example), `atom_check.py` (local
 analysis at the corner), `trapezoid_competitors.py` (truncated calipers for trapezoids), `disjunctive_ledger.py`
-(partial lower bound).
+(partial lower bound). Conjecture T progress (proof notes §13): `low_chord_bound.py` (Lemma L check),
+`disjunctive_map.py` (which undecided trapezoids the disjunctive ledger handles), `lemma_d_check.py` (Lemma D,
+floating point) and `lemma_d_cert.py` (its interval-arithmetic certificate on 19 trapezoids; run with
+`python scripts/polygons/lemma_d_cert.py 0.004 150`).
 
 ## `scripts/exploration/`: early numerics
 Scans and experiments that led to the conjecture, plus two superseded checks (`corner_slack_cert.py`,

@@ -814,7 +814,46 @@ for every trapezoid, because 1/H₁ > 0.
 for the base-3.5 ones), and Φ ≤ 1 − ρ² elsewhere. The other 8 pass the exact worst-case computation but not Lemma D,
 whose triangle inequality loses too much there.
 
-*What remains for a certificate on the 19.* An interval-arithmetic version of this check: on cells of walk positions,
-upper bounds for N(μ) from source cells (the changes δ_s are piecewise trigonometric in s and θ, in closed form), a
-μ-grid using the factor-1.4 margin, and the closed-form tangency bound below μ = 0.002. Then the non-convex case
-(step (2)) remains.
+**Step (1b): the certificate (scripts/polygons/lemma_d_cert.py, results/logs/lemma_d_cert.log).** For the 19
+trapezoids the non-low ledger bound |R(θ) + Σ_{s∈W} δ_s(θ)| ≤ 1 (all walk positions θ, all switching sets W of arc
+sources) is now proved by interval arithmetic (python-flint arb, 100 bits; 34 s for all 19). The walk is split into
+zones by the strip events (rel coordinates):
+
+- *Circle zone* [π/2 − φ, 3π/2 + φ]. Here R(θ) = u(ω(θ)) exactly: ω = φ + π/2 on [π/2 − φ, π/2 + φ], ω = θ on
+  [π/2 + φ, π − 2ψ] and [π + 2ψ, 3π/2 − φ], ω = π − 2ψ on [π − 2ψ, π), ω = π + 2ψ on (π, π + 2ψ], ω = 3π/2 − φ on
+  [3π/2 − φ, 3π/2 + φ]. *Proof.* On (π − 2ψ, π) the remaining strip mass is arc 1's antipodes, arc 2 and the atom's
+  antipode, which sum to (2 sin φ − 2 cos 2ψ, sin 2ψ); this is u(π − 2ψ) because **2 sin φ = cos 2ψ**, which with
+  tan ψ = 1/(2 cos φ) is equivalent to Zalgaller's cubic 8s³ − 4s² − 10s + 3 = 0 for s = sin φ. The other pieces
+  follow by adding or removing ∫u over the arc passed (for example R = u(π − 2ψ) + ∫_{t*}^{π/2−2ψ} u(t) dt = u(t* + π/2)
+  on the arc-1 zone) and the atom MU·u(π/2). □ So ρ = 1, and Lemma D's pointwise form N(μ) ≤ μ is checked with cell
+  bounds. Sources within η = 0.05 of the tangency point t* (t* = θ − π/2, or the fixed arc end) are bounded in closed
+  form: their pattern is "only the shared direction t has passed" (or "only t remains"), δ = ±κ u(t) with
+  κ = 1 − 1/H₁ = l/b, and c = sin|t − t*| exactly, so N_win(μ) ≤ κ·min(arcsin μ, η). All other switches have
+  c ≥ c̲ > 0 on their cell, and N_win(c̲_k) + Σ_{i≤k} ν̄_i ≤ c̲_k at every cell bound c̲_k, which suffices because
+  μ − κ arcsin μ is increasing (cos η > κ).
+- *Off zones* [0, 2ψ] and [2π − 2ψ, 2π] (|R| = MU/2 = 0.820): the prefix form of Lemma D,
+  ρ² + X_j² − 2ρL_j ≤ 1 at every prefix j of the cells sorted by c̲ (X_j = Σν̄, L_j = Σ c̲ν̄; exact for the
+  fractional relaxation, whose maximum is at a prefix), at both ends of the ρ-ball.
+- *Transition zones* [2ψ, π/2 − φ] and [3π/2 + φ, 2π − 2ψ], where |R| rises to 1 and both sides of Lemma D's
+  inequality tend to 0. **Lemma P.** Let θ_e = π/2 − φ and θ = θ_e − Δ. If at θ_e every switch points inward with
+  N_e(μ) ≤ γμ (γ < 1), and in (θ, θ_e] only the strip antipodes of arc 2 change status (checked by intervals for the
+  other seven direction families), then for every W, R(θ) + Σ_W δ_s(θ) = V_W + e with V_W = R_e + Σ_W δ_s(θ_e) and
+  e = ∫_{D∖W} u(t + π) dt, D = (t_θ, t_e]. Lemma D's computation at θ_e gives |V_W|² ≤ 1 − (1/γ − 1)S² with
+  S = Σ_W |δ_s(θ_e)|; also R_e·e ≤ −k|D∖W| with k = min_D(−R_e·u(t + π)), |e| ≤ |D∖W| and |V_W − R_e| ≤ S. Hence
+  |V_W + e|² ≤ 1 + Δ'²/(1 − γ) − 2kΔ' ≤ 1 whenever Δ' = |D∖W| ≤ 2k(1 − γ). □ (The other zone is the mirror case, with
+  arc 1's antipodes.) With γ from the certified circle cell at θ_e (0.47–0.71), Lemma P covers the whole zone for 18
+  trapezoids and 0.309 of its 0.319 rad for b = 2.5, l = 0.8; the rest of that zone, where |R| ≤ 0.82 + 0.01, passes
+  the prefix form on cells. The margin of Lemma P is 0.004 for b = 2.5 and 0.10–0.26 for the others.
+
+Status patterns of a source cell that are ambiguous on a position cell are all counted (over-counting is safe).
+Differences below 10⁻²⁵ between a direction's rel value and a cell end are treated as ties: they come from equal
+closed-form numbers (zone ends are rel values of arc ends, and cell ends are commensurate). In any case a misjudged
+tie would affect only positions within 10⁻²⁵ of a cell end, and the worst-case state depends continuously on θ.
+*Checks:* the identity R = u(ω(θ)) is confirmed numerically (to 10⁻²⁰) at every circle cell's ends and midpoint;
+negative controls (b = 3, l = 0.8, x₁ = 0.7333 and b = 2.5, l = 0.8, x₁ = 0.7083, where Lemma D's condition fails
+numerically) are rejected.
+
+**Consequence.** For these 19 trapezoids (listed in the log; b from 2.5 to 3.9, tops 0.3 to 1.5) every convex escape
+path has length ≥ ζ: low paths by Lemma L, the others by the certified disjunctive calibration. What remains for
+Conjecture T on them is step (2), the non-convex case: a rigidity argument for K in place of T (Λ-gap, placements
+and a five-point exclusion with the disjunctive escape condition).
