@@ -1023,8 +1023,8 @@ normal, total base mass
   cut in direction u(α − β), offset found by a 1-D search) escapes with length L(s)(1 + 2·10⁻⁸) at every grid point,
   isosceles and scalene, inside the region (the residual is the polyline discretisation).
 
-**Conjecture P (phase 2).** If 2ψ ≤ α + β and max(α, β) ≤ 2 t₁(α + β), then E(T(α, β)) = L(α + β)·w, attained by the
-tilted truncated caliper. At α + β = 2ψ this is exactly Theorem A's boundary, so Theorem A and Conjecture P together
+**Conjecture P (phase 2; proved as Theorem P in §15).** If 2ψ ≤ α + β and max(α, β) ≤ 2 t₁(α + β), then
+E(T(α, β)) = L(α + β)·w, attained by the tilted truncated caliper. At α + β = 2ψ this is exactly Theorem A's boundary, so Theorem A and Conjecture P together
 describe one region: max(α, β) ≤ 2 t₁(max(α + β, 2ψ)), with E = L(max(α + β, 2ψ))·w. The region ends at the
 isosceles point g* = 29.62°. Gibbs reports the isosceles phase continuing to about 30.8°, so between 29.6° and 30.8°
 the optimum is presumably still a truncated caliper but certified by a different measure (an analogue of the arc
@@ -1035,3 +1035,115 @@ corner identity above (the end blocks are the same computation with different co
 (ii) Non-convex paths: the rigidity argument of §6 with ζ replaced by L(s) < ζ. The two-gap bound
 L(s)/(1 + √2) ≈ 0.943 is still below 1, and a five-point exclusion over the two-parameter region is the same kind of
 certificate as before. Neither step looks new in kind; both are work.
+
+## 15. Proof of Conjecture P (phase 2): Theorem P [A + C; not yet independently reviewed]
+
+**Theorem P.** Let T = T(α, β) have minimum width w (the height to its longest side), and put s = α + β. If
+2ψ ≤ s and max(α, β) ≤ 2 t₁(s), where 2 sin t₁(s) = cos s, then
+
+  E(T) = L(s)·w,  L(s) = π − 2s − 2 t₁(s) + 2 sin s,
+
+and the tilted truncated caliper Γ_{α,β} below is a shortest escape path. (The region forces s ≤ 2g* = 59.2492°.)
+Together with Theorem A: on R = {max(α, β) ≤ 2 t₁(max(s, 2ψ))}, E(T) = L(max(s, 2ψ))·w. At s = 2ψ, t₁ = φ and
+L = ζ, so the two statements agree on their common edge.
+
+Throughout, w = 1 and coordinates are B = 0, A = (a, 0), a = sec t₁.
+
+### 15.1 The curve and its length [A]
+Γ = Γ_{α,β}: A → T₁ = u(t₁) (tangent) → unit arc about B over normals [t₁, 90° − s] → T₂ = u(90° − s) → C₁ → C₂ →
+T₂′ = A + u(90° + s) → unit arc about A over normals [90° + s, 180° − t₁] → T₁′ → B. The three lines through the
+corner are
+- ℓ₁: u(90° − s)·x = 1 (tangent at T₂), ℓ₂: u(90° + s)·(x − A) = 1 (tangent at T₂′),
+- the cut ℓ_c: u(90° + d)·x = k, with d = α − β and **1 + k = cos α (2 cos β + a sin β)**,
+and C₁ = ℓ₁ ∩ ℓ_c, C₂ = ℓ₂ ∩ ℓ_c. For α = β this is the isosceles caliper of §14; in general the cut has direction
+u(180° + α − β), the corner state of §14 step 3.
+
+- **The cut equation.** u(90° − β) = (u(90° − s) + u(90° + d))/(2 cos α) and
+  u(90° + α) = (u(90° + d) + u(90° + s))/(2 cos β). Hence C₁·u(90° − β) = (1 + k)/(2 cos α) and
+  C₂·u(90° + α) = (1 + k − a sin s)/(2 cos β), and the atom equation p C₂·u(90° + α) + q C₁·u(90° − β) = 1
+  (p = sin β/sin s, q = sin α/sin s) is equivalent to the displayed formula for k.
+- **Segment lengths.** |T₂C₁| = r₁ = (k − cos 2α)/sin 2α, |C₂T₂′| = r₂ = (k + a sin d − cos 2β)/sin 2β, and
+  |C₁C₂| = c = (1 − k cos 2α)/sin 2α + (1 − a sin s − k cos 2β)/sin 2β.
+- **Length.** r₁ + c + r₂ = (1 + k)(tan α + tan β) + a(sin d − sin s)/sin 2β. With tan α + tan β = sin s/(cos α cos β),
+  sin d − sin s = −2 cos α sin β and the formula for k this is 2 sin s − a cos s. Adding 2 tan t₁ (the two end
+  tangents) and π − 2s − 2t₁ (the two arcs), and using a cos s = 2 tan t₁ (from cos s = 2 sin t₁):
+  **len Γ = π − 2s − 2t₁ + 2 sin s = L(s)**, for every split of s.
+- **Lemma (c ≥ 0).** Let P = ℓ₁ ∩ ℓ₂ = (a/2, (2 − a sin s)/(2 cos s)). Then
+  u(90° + d)·P − k = ((cos d + cos s)/cos s)·(1 − cos s − ½ a sin s),
+  so c ≥ 0 ⟺ tan(s/2) ≥ 1/(2 cos t₁). This holds with equality at s = 2ψ (it is tan ψ = 1/(2 cos φ)), and strictly for
+  s > 2ψ because the left side increases and the right side decreases (t₁ decreases). So the cut is a genuine segment
+  of the corner of the triangle T₂ P T₂′, independent of d.
+- r₁, r₂ > 0 on the region: certified (below).
+So Γ is a convex path (it follows its hull boundary, CCW, with single gap BA) of length L(s), and its hull has, by
+outward normal: A [−90°, t₁], arc about B [t₁, 90° − s], C₁ [90° − s, 90° + d], C₂ [90° + d, 90° + s], arc about A
+[90° + s, 180° − t₁], B [180° − t₁, 270°].
+
+### 15.2 Upper bound: Γ escapes T(α, β) [A + C]
+Escape ⟺ F(θ) = h(θ) + p h(θ + π + α) + q h(θ + π − β) ≥ 1 for all θ (§2). Any point X of Γ gives h(t) ≥ X·u_t,
+and an arc gives its exact support on its own normal range.
+- θ ∈ [t₁, 90° − s]: the triple (arc about B, B, B) gives exactly 1 + 0 + 0. θ ∈ [90° + s, 180° − t₁]: (arc about A,
+  A, A) gives A·(u_θ + p u_{θ+π+α} + q u_{θ+π−β}) + 1 = 1 by balance. So F ≥ 1 there, identically.
+- The other three intervals [x_L, x_R] are [−90°, t₁], [90° − s, 90° + s], [180° − t₁, 270°]. At their ends the
+  vertex triples
+    [−90°, t₁]: (A, C₂, C₁) at −90°, (A, B, B) at t₁;
+    [90° − s, 90° + s]: (C₁, B, B) at 90° − s, (C₂, A, A) at 90° + s;
+    [180° − t₁, 270°]: (B, A, A) at 180° − t₁, (B, C₂, C₁) at 270°
+  give exactly 1: the atom equation (at ∓90°), a cos t₁ = 1 (at t₁ and 180° − t₁), C₁ ∈ ℓ₁ and C₂ ∈ ℓ₂ together
+  with balance (at 90° ∓ s). For a vertex triple F_struct(θ) = Q·u_θ, so
+  F_struct(θ) − 1 = Q·(u_θ − u_x) = 2 sin((θ − x)/2)·Q·u_{(θ+x)/2 + 90°},
+  and near an end only the sign of Q·u_{(θ+x)/2+90°} matters.
+- **[C] Certificate (scripts/proof/phase2_escape_cert.py, results/logs/phase2_escape_cert.log).** Ball arithmetic
+  (python-flint arb, 100 bits). The region is covered by 218 boxes in (s, d) of size 0.25° × 1°, s from 2ψ to
+  59.2493°. On each box, r₁, r₂ > 0 is checked, and each interval θ = x_L + λ(x_R − x_L), λ ∈ [0, 1], is split
+  adaptively until every piece passes one of: Q_L·u(·) > 0 near x_L; Q_R·u(·) < 0 near x_R; or the generic lower
+  bound (per slot, the max over the curve points A, C₁, C₂, T₁, T₂, T₁′, T₂′, the nearest arc points, and the arcs
+  where the whole angle ball lies in their normal range; h ≥ 0 since B = 0 ∈ Γ) gives F ≥ 1.
+  **All 218 boxes pass.** Negative control: demanding F ≥ 1 + 10⁻⁴ fails on every box tested (the zeros are real).
+  The six end identities above are used by the certificate as exact facts (their one-line proofs are above); the
+  script also checks that each is a ball containing 1.
+
+### 15.3 Lower bound for convex paths: the ledger [A]
+Use ν_s: unit density on [t₁, 90° − s] ∪ [90° + s, 180° − t₁] and an atom μ_s = 2 sin s, of total base mass L(s).
+Integrating the escape inequality gives Σ_j h(v_j) ≥ L(s) (§2). The walk of §4, with φ → t₁ and 2ψ → s, is
+
+  ½Z₀ | A-window | B-arc [t₁, 90° − s] | Z_q at 90° − β | Z_p at 90° + α | A-arc [90° + s, 180° − t₁] | B-window | ½Z₀,
+
+where the A-window is [−90° + α, −t₁ − β] ∪ [−90° + s + α, α − t₁] and the B-window is
+[180° + t₁ − β, 270° − α − 2β] ∪ [180° + t₁ + α, 270° − β].
+- **Block separation ⟺ max(α, β) ≤ 2t₁(s).** The A-window ends at α − t₁ ≤ t₁ ⟺ α ≤ 2t₁; the A-arc ends at
+  180° − t₁ ≤ 180° + t₁ − β ⟺ β ≤ 2t₁. The corner atoms lie strictly between the arcs since 0 < α, β < s.
+- **Arc blocks.** Unit density, so R moves on the unit circle. At the start of the B-arc the state is unit because
+  2 sin t₁ = cos s (the role of (I2)).
+- **Corner (exact).** Before the corner R = d₁ = (−cos s, sin s). Removing qμ_s u(90° − β) = 2 sin α·u(90° − β) gives
+  X = (−cos(α − β), −sin(α − β)) = u(180° + α − β), a unit vector, and removing pμ_s u(90° + α) = 2 sin β·u(90° + α)
+  gives d₂ = (−cos s, −sin s). So |R| = 1 at every corner state, for every split of s.
+- **Windows.** As in §4: the B-window spans 90° − t₁ < 90°; on it g(θ) = R(θ)·u_θ = −sin s·sin θ + (positive
+  integrals of cos(σ − θ), σ − θ ∈ [0°, 90°)), so g ≥ 0 for θ ≥ 180°; on [180° + t₁ − β, 180°] only the q-image of
+  the B-arc is present, g is a single sinusoid with g = sin(2t₁ − β) ≥ 0 at the left end and g > 0 at 180°, so g ≥ 0
+  (the stretch is shorter than 180°). Hence d|R|²/dθ ≤ 0 across the block, from the unit tangent down to (0, −sin s).
+  The A-window follows by σ ∘ reverse (T(α, β) ↔ T(β, α); the region is symmetric).
+- **Consequence.** Every convex escape path has length ≥ L(s) (fan order, CW case by reflection, ties as in §4).
+  One segment: cot α + cot β ≥ 2 cot(s/2) ≥ 3.517 > L(s).
+- [N] cross-check: scripts/exploration/truncated_ledger.py and truncated_scalene.py (results/logs/truncated_scalene.log):
+  max |R| = 1 to 10⁻⁹ inside the region, > 1 just outside.
+
+### 15.4 Migrations and non-convex paths [A + C]
+- **Lemma 5.1 carries over.** The early and late states are bounded by the scalar mass of a sector,
+  (1 + p + q)(π/2 − t₁ − s) ≤ (1 + sec(s/2))(π/2 − t₁ − s) ≤ 0.6786 < 1 on the region (maximum at s = 2ψ; the crude
+  bound (1 + sec g*)·(π/2 − φ − 2ψ) = 0.686 also suffices). The middle states are states of the walk of 15.3.
+- **Λ-gap and placements (§6).** A non-convex standard path shorter than L(s) ≤ ζ has a gap of height
+  h < L(s)/(1 + √2) ≤ ζ/(1 + √2) = 0.9437 < 1, so the placements of §6 are available unchanged.
+- **[C] Five-point exclusion (scripts/proof/phase2_fivepoint.py, results/logs/phase2_fivepoint.log).** The exact
+  certificate of §6, rerun on S_P = {α, β ≤ 2φ, 2ψ ≤ α + β ≤ 59.25°} ⊇ region (t₁(s) ≤ φ for s ≥ 2ψ): 57 cells,
+  **worst certified bound 2.4182 > ζ ≥ L(s)**, 6 s. It certifies "longer than ζ", which is stronger than needed.
+- **Anchored sweep.** Pure order theory, unchanged (Order.lean). So a non-convex counterexample would have a ledger of
+  the form of Lemma 5.1, hence len ≥ L(s): a contradiction.
+- **Imported lemmas (§7).** Lemmas A.4, A.5, A.6′, A.7 and the polygonal reduction use only "length < C" for the
+  relevant constant C and h < w; both hold with C = L(s).
+
+### 15.5 Status
+- Every step above is analytic, or a finite certificate in exact or ball arithmetic. The new hand steps are the cut
+  equation, the length identity, the c ≥ 0 lemma, the corner identity and the window bound with φ → t₁.
+- Not yet independently reviewed; not in Lean.
+- The region ends at the isosceles point g* = 29.62°. Gibbs's phase 2 runs to about 30.8°; beyond g* block separation
+  fails, and the ledger of ν_s exceeds 1 (by 1.0002 at g = 30°, §14), so a different measure would be needed there.
