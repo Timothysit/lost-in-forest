@@ -20,8 +20,9 @@ The write-up is [paper/main.pdf](paper/main.pdf); the full working notes are in
 | | Work | Where |
 |---|---|---|
 | ✅ | **Main theorem**: a thin triangular forest is exactly as hard to escape as an endless corridor of the same width | [Paper](paper/main.pdf) |
-| ✅ | **Thin trapezoids**: the same is true for 19 trapezoid-shaped forests that contain no such triangle (reviewed; the non-convex step is also checked in Lean) | [Paper](paper/main.pdf) §8 |
+| ✅ | **Slightly fatter triangles**: once the triangle is a bit too fat for the corridor answer, the shortest escape path is a new curve that cuts the corridor path's corner; its exact length is found for a whole range of such triangles (reviewed; key steps also checked in Lean) | [Paper](paper/main.pdf) §8 |
+| ✅ | **Thin trapezoids**: the corridor answer also holds for a whole family of symmetric trapezoid-shaped forests and for 19 further shapes, most of which contain no suitable triangle (reviewed) | [Paper](paper/main.pdf) §9 |
 | ✅ | **Computer-checked steps** (Lean 4, interval arithmetic) | [lean/](lean/), [Paper](paper/main.pdf) App. A |
 | ✅ | **Novelty check** | [NOVELTY.md](NOVELTY.md) |
 | 🚧 | **Blog post**: layman intro to the problem and my experience | Planned |
-| 🚧 | **Next technical step**: extend the trapezoid result from 19 specific shapes to whole families | [Paper](paper/main.pdf) §8–9 |
+| 🚧 | **Next technical step**: push the corner-cutting result further (earlier numerics by Gibbs suggest the same kind of curve stays optimal a little beyond the proved range), and extend the trapezoid result to non-symmetric shapes | [Paper](paper/main.pdf) §10 |

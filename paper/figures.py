@@ -66,9 +66,17 @@ def fig_region():
     ax.annotate(r"isosceles limit $\psi=27.56^\circ$", (D(psi), D(psi)), (30.5, 36.5), fontsize=8,
                 arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
     ax.text(9, 10, r"$E(T)=\zeta w$", color=INK)
+    # Theorem P: s = a + b >= 2 psi, max(a, b) <= 2 t1(s), 2 sin t1 = cos s
+    ss = np.linspace(2 * psi, np.radians(59.24913), 200)
+    t1 = np.arcsin(np.cos(ss) / 2)
+    edge = np.c_[D(2 * t1), D(ss - 2 * t1)]                      # beta = s - 2 t1 side (alpha = 2 t1)
+    P2 = np.vstack([edge, edge[::-1, ::-1]])
+    ax.fill(*P2.T, color="#e1e2f3", lw=0)
+    ax.plot(*P2.T, color="#6c71c4", lw=1.0, label=r"Theorem 3: $E(T)=L(\alpha+\beta)\,w$")
+    ax.plot(D(np.radians(29.6246)), D(np.radians(29.6246)), "o", color="#6c71c4", ms=2.5)
     ax.set_xlim(0, 45); ax.set_ylim(0, 45)
     ax.set_xlabel(r"$\alpha$ (degrees)"); ax.set_ylabel(r"$\beta$ (degrees)")
-    ax.legend(loc="upper left", fontsize=7, frameon=False, bbox_to_anchor=(0.0, 1.12))
+    ax.legend(loc="upper left", fontsize=7, frameon=False, bbox_to_anchor=(0.0, 1.17))
     fig.savefig(os.path.join(OUT, "region.pdf"))
 
 
@@ -114,8 +122,9 @@ def fig_trapezoids():
                 if abs(width_side(V)[1] - 1) > 1e-9:
                     continue
                 key = (b, l, x1)
-                if key in thm:
-                    cat = 3                           # Theorem T
+                centred = abs(x1 - (b - l) / 2) < 1e-9
+                if key in thm or (centred and 3 <= b <= 3.9 and 0.3 <= l <= b - 1.6):
+                    cat = 3                           # Theorem T or T' (isosceles family)
                 elif key in und:
                     cat = 1 if l == 0 else 2          # triangles left undecided by the map are Prop. C cases
                 else:
@@ -125,7 +134,7 @@ def fig_trapezoids():
     pts = np.array(pts)
     fig, axs = plt.subplots(1, 5, figsize=(7.0, 1.9), sharey=True)
     cols = {0: ACC, 1: ACC2, 2: MUTED, 3: INK}
-    labs = {0: "E = ζw (Cor. G, G′)", 3: "E = ζw (Theorem T)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
+    labs = {0: "E = ζw (Cor. G, G′)", 3: "E = ζw (Theorems 20, 23)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
     done = set()
     for ax, l in zip(axs, (0.0, 0.3, 0.8, 1.5, 2.2)):
         sel = pts[np.isclose(pts[:, 1], l)]

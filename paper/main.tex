@@ -40,9 +40,12 @@ scaled Zalgaller curve can be shortened. This gives the first exact solutions fo
 triangles with base angle below $36^\circ$, and proves a numerical conjecture of Gibbs (2016) with the exact threshold
 $27.555^\circ$. The proof adapts the balanced-support calibration that Temerev and Doria used for the golden gnomon,
 with a new source measure, a new ledger analysis, and computer-certified finite steps, which are checked in Lean~4 and
-in interval arithmetic. For general convex regions we obtain a sufficient condition for $E(K)=\zeta w$, a criterion
-showing $E(K)<\zeta w$, explicit shorter paths beyond the corner threshold, and exact values $E(K)=\zeta w$ for 19
-trapezoids that contain no admissible triangle, by a disjunctive calibration and a witness-point argument.
+in interval arithmetic. Past the corner threshold we prove a second exact formula: with $s=\alpha+\beta$ and
+$2\sin t_1=\cos s$, if $s\ge2\psi$ and $\max(\alpha,\beta)\le2t_1$, then $E(T)=(\pi-2s-2t_1+2\sin s)\,w$, attained by
+a tilted truncated caliper. For isosceles triangles this proves Gibbs's truncated-caliper phase for base angles from
+$27.555^\circ$ to $29.62^\circ$. For general convex regions we obtain a sufficient condition for $E(K)=\zeta w$, a
+criterion showing $E(K)<\zeta w$, and exact values $E(K)=\zeta w$ for a two-parameter family of isosceles trapezoids
+and for 19 further trapezoids, by a disjunctive calibration and a witness-point argument.
 \end{abstract}
 
 \maketitle
@@ -99,9 +102,29 @@ Neither condition can be weakened.
 congruent copy of it fits inside the triangle. Right: the region of Theorem~\ref{thm:A} in the $(\alpha,\beta)$ plane.
 The red edges are the arc boundary $\max(\alpha,\beta)=2\varphi$ and the blue edge is the corner boundary
 $\alpha+\beta=2\psi$; both are sharp (Theorem~\ref{thm:B}). On the diagonal the threshold is $\psi=27.555^\circ$, the
-isosceles transition observed numerically by Gibbs and by Temerev--Doria.}
+isosceles transition observed numerically by Gibbs and by Temerev--Doria. The violet region beyond the corner boundary
+is that of Theorem~\ref{thm:P}, where $E(T)=L(\alpha+\beta)\,w<\zeta w$; it ends at $g^*=29.62^\circ$ on the diagonal.}
 \label{fig:region}
 \end{figure}
+
+Past the corner boundary the optimum is no longer Zalgaller's curve: it cuts the corner. We determine it exactly in a
+second region, which meets the first along the corner boundary.
+
+\begin{theorem}[Past the corner boundary]\label{thm:P}
+Let $s=\alpha+\beta$ and define $t_1\in(0^\circ,90^\circ)$ by $2\sin t_1=\cos s$. If
+\[
+  s\ge2\psi \qquad\text{and}\qquad \max(\alpha,\beta)\le 2t_1,
+\]
+then $E(T)=L(s)\,w$ with $L(s)=\pi-2s-2t_1+2\sin s$, and the tilted truncated caliper of
+Section~\ref{sec:phase2}, scaled by $w$, is a shortest escape path.
+\end{theorem}
+
+The region of Theorem~\ref{thm:P} forces $s\le 2g^*=59.2491^\circ$. At $s=2\psi$ we have $t_1=\varphi$ and
+$L=\zeta$, so Theorems~\ref{thm:A} and~\ref{thm:P} combine into one statement: if
+$\max(\alpha,\beta)\le2t_1(\max(s,2\psi))$ then $E(T)=L(\max(s,2\psi))\,w$ (Figure~\ref{fig:region}). For isosceles
+triangles $T(g,g)$ this proves the ``truncated caliper'' phase that Gibbs~\cite{gibbs} observed numerically, for
+$\psi\le g\le g^*=29.62^\circ$; Gibbs reports the phase up to about $30.8^\circ$, and the range beyond $g^*$ remains
+open.
 
 Three features may be of independent interest.
 \begin{itemize}
@@ -110,7 +133,9 @@ Three features may be of independent interest.
   $8s^3-4s^2-10s+3=0$ for $s=\sin\varphi$, drive the whole analysis.
 \item \emph{The mechanism.} The calibration's intermediate state at the corner of the curve, a vector $X$ with
   $|X|\le1$ exactly when $\alpha+\beta\le2\psi$, is also the first-order descent direction once $|X|>1$. So the same
-  quantity proves optimality on one side of the corner boundary and its failure on the other.
+  quantity proves optimality on one side of the corner boundary and its failure on the other. Past the boundary the
+  optimal curve cuts the corner so that the state lands exactly on the unit circle: $X=u(180^\circ+\alpha-\beta)$ for
+  every split of $s$, which fixes the direction of the cut.
 \item \emph{The arc threshold} $2\varphi$ does not occur for isosceles triangles at all, since there
   $\max(\alpha,\beta)=\alpha\le\psi<2\varphi$. No isosceles numerics could have detected it.
 \end{itemize}
@@ -122,19 +147,24 @@ of minimum width $w$ that contains such a triangle with its base and apex on the
 Jones--Schaer criterion (Corollary~\ref{cor:Gp}). In the
 other direction, Proposition~\ref{prop:N} gives a simple test that proves $E(K)<\zeta w$ for a polygon. We map
 trapezoids with both tests (Figure~\ref{fig:trap}), give explicit certified shorter paths past the corner threshold
-(Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided. For 19 of them we prove it
-(Theorem~\ref{thm:T}, Section~\ref{sec:trap}): there the trivial bound $\zeta w$ is exact although the trapezoid
-contains no triangle of Theorem~\ref{thm:A} with the right width.
+(Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided. We prove it for 19 of them
+(Theorem~\ref{thm:T}) and for every isosceles trapezoid of width $1$ with base $3\le b\le3.9$ and top
+$0.3\le l\le b-1.6$ (Theorem~\ref{thm:Tp}, Section~\ref{sec:trap}): there the trivial bound $\zeta w$ is exact although
+most of these trapezoids contain no triangle of Theorem~\ref{thm:A} with the right width.
 
 \subsection*{Computer assistance}
-Five finite steps are computer-checked.
+Several finite steps are computer-checked.
 \begin{itemize}
 \item The five-point exclusion of Section~\ref{sec:nonconvex} is checked in exact rational arithmetic, and again in
   Lean~4. The Lean proof checks it entirely in the kernel and uses only the standard axioms.
 \item The uniform slack bound in the proof of Proposition~\ref{prop:C} is certified in ball arithmetic.
 \item The competitors of Section~\ref{sec:trunc} are checked in floating point with explicit Lipschitz bounds.
 \item For Theorem~\ref{thm:T}, the ledger bound for convex paths is certified in ball arithmetic, and the
-  witness-point bound for non-convex paths in exact rational arithmetic and again in Lean~4.
+  witness-point bound for non-convex paths in exact rational arithmetic and again in Lean~4. For
+  Theorem~\ref{thm:Tp} both certificates are run over boxes of parameters.
+\item For Theorem~\ref{thm:P}, the escape of the tilted caliper is certified in ball arithmetic, and the five-point
+  exclusion is recertified on the new region, in exact arithmetic and in Lean~4, where it is stated in the angles with
+  no numerical facts outside Lean.
 \end{itemize}
 Lean also proves the constants, the identities, the order-theoretic lemmas of the rigidity argument, and a
 self-contained $\Lambda$-configuration lemma. Appendix~\ref{app:computer} lists what is and is not formalised.
@@ -502,8 +532,9 @@ shorter path there is a finite deformation, not an infinitesimal one.
 \section{Beyond the corner: truncated calipers}\label{sec:trunc}
 %======================================================================
 
-Past the corner boundary the optimum truncates the corner $C$, as Gibbs observed numerically. We use the
-two-parameter family
+Past the corner boundary the optimum truncates the corner $C$, as Gibbs observed numerically. This section records
+explicit certified competitors; Section~\ref{sec:phase2} then determines the optimum exactly up to $g^*=29.62^\circ$.
+We use the two-parameter family
 \[
   A=(a,0)\to\text{unit arc about }B\to C_1=(\tfrac a2+e,\,c_y)\to C_2=(\tfrac a2-e,\,c_y)\to\text{mirror image}\to B,
 \]
@@ -516,16 +547,17 @@ The curve is scaled by $1+4\times10^{-6}$ to provide the margin. This is a float
 \centering
 \begin{tabular}{@{}cccc@{}}
 \toprule
-$g$ & certified length & $1-L/\zeta$ \\ \midrule
-$28.0^\circ$ & $2.2781606$ & $5.8\times10^{-5}$\\
-$28.5^\circ$ & $2.2776619$ & $2.8\times10^{-4}$\\
-$29.0^\circ$ & $2.2767919$ & $6.6\times10^{-4}$\\
-$30.0^\circ$ & $2.2738969$ & $1.9\times10^{-3}$\\
-$31.0^\circ$ & $2.2693952$ & $3.9\times10^{-3}$\\
-$33.0^\circ$ & $2.2552642$ & $1.0\times10^{-2}$\\ \bottomrule
+$g$ & certified length & $1-L/\zeta$ & exact $E$ (Theorem~\ref{thm:P}) \\ \midrule
+$28.0^\circ$ & $2.2781606$ & $5.8\times10^{-5}$ & $2.2781515$\\
+$28.5^\circ$ & $2.2776619$ & $2.8\times10^{-4}$ & $2.2776528$\\
+$29.0^\circ$ & $2.2767919$ & $6.6\times10^{-4}$ & $2.2767828$\\
+$30.0^\circ$ & $2.2738969$ & $1.9\times10^{-3}$ & --\\
+$31.0^\circ$ & $2.2693952$ & $3.9\times10^{-3}$ & --\\
+$33.0^\circ$ & $2.2552642$ & $1.0\times10^{-2}$ & --\\ \bottomrule
 \end{tabular}
 \caption{Certified escape paths shorter than $\zeta$ for isosceles triangles $T(g,g)$ of height $1$. The corner
-boundary is at $g=\psi=27.555^\circ$.}
+boundary is at $g=\psi=27.555^\circ$. For $g\le g^*=29.62^\circ$ the last column gives the exact value
+$L(2g)$; the competitors exceed it by about $10^{-5}$ because their shape is optimised numerically.}
 \label{tab:trunc}
 \end{table}
 
@@ -547,7 +579,83 @@ centred over a base of length at least $3.5$, have $E=\zeta w$. In particular, C
 sharp for trapezoids.
 \end{conjecture}
 
-Theorem~\ref{thm:T} below proves the conjecture for 19 of the undecided trapezoids.
+Theorem~\ref{thm:T} below proves the conjecture for 19 of the undecided trapezoids, and Theorem~\ref{thm:Tp} for
+every isosceles trapezoid with $3\le b\le3.9$ and $0.3\le l\le b-1.6$.
+
+
+%======================================================================
+\section{Exact values past the corner boundary}\label{sec:phase2}
+%======================================================================
+
+We prove Theorem~\ref{thm:P}. Take $w=1$, $s=\alpha+\beta$, $d=\alpha-\beta$, $2\sin t_1=\cos s$ and
+$a=\sec t_1$, with $B=0$ and $A=(a,0)$.
+
+\subsection{The curve and its length}
+The \emph{tilted truncated caliper} $\Gamma$ runs from $A$ along a tangent to $T_1=u_{t_1}$, around the unit circle
+about $B$ over the normals $[t_1,90^\circ-s]$ to $T_2=u_{90^\circ-s}$, along the tangent line
+$\ell_1:\ui{90^\circ-s}\cdot x=1$ to $C_1$, along the cut to $C_2$, along $\ell_2:\ui{90^\circ+s}\cdot(x-A)=1$ to
+$T_2'=A+\ui{90^\circ+s}$, around the unit circle about $A$ over the normals $[90^\circ+s,180^\circ-t_1]$, and along a
+tangent to $B$. The cut lies on the line $\ui{90^\circ+d}\cdot x=k$ with
+\[
+  1+k=\cos\alpha\,(2\cos\beta+a\sin\beta),
+\]
+which is equivalent to the escape condition being tight at the gap direction (the ``atom''). For $\alpha=\beta$ the cut
+is horizontal and $\Gamma$ is the curve of Section~\ref{sec:trunc} with its optimal parameters.
+
+\begin{lemma}\label{lem:Plength}
+$\len\Gamma=L(s)$ for every split of $s$. The cut has length
+$c=\frac{\sin2s}{\sin2\alpha\,\sin2\beta}\,\Delta$, where $\Delta=\big(\tfrac{\cos d+\cos s}{\cos s}\big)
+\big(1-\cos s-\tfrac a2\sin s\big)$ is the depth of the cut below the apex $\ell_1\cap\ell_2$; and $c\ge0$ exactly
+when $\tan(s/2)\ge1/(2\cos t_1)$, which holds for all $s\ge2\psi$, with equality at $s=2\psi$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+The three segments between $T_2$ and $T_2'$ have total length $2\sin s-a\cos s$, by the formula for $k$; the two end
+tangents have length $\tan t_1$ each and the arcs $\pi-2s-2t_1$ together; and $a\cos s=2\tan t_1$ because
+$\cos s=2\sin t_1$. For $c\ge0$: at $s=2\psi$ the criterion is $\tan\psi=1/(2\cos\varphi)$; for larger $s$ the left
+side increases and $t_1$ decreases. All identities are proved in Lean (\texttt{IdentitiesP.lean}).
+\end{proof}
+
+\subsection{The upper bound}
+By the escape criterion it suffices that $F(\theta)=h(\theta)+p\,h(\theta+\pi+\alpha)+q\,h(\theta+\pi-\beta)\ge1$ for
+all $\theta$. Any point $X$ of $\Gamma$ gives $h(t)\ge X\cdot u_t$, and an arc gives its exact support on its own
+normal range. On $[t_1,90^\circ-s]$ the triple (arc about $B$, $B$, $B$) gives exactly $1$, and on
+$[90^\circ+s,180^\circ-t_1]$ the triple (arc about $A$, $A$, $A$) gives exactly $1$ by balance. The three remaining
+intervals have exact zeros of $F-1$ at their ends; there a vertex triple gives $F_{\rm struct}(\theta)-1=
+2\sin\tfrac{\theta-x}2\,Q\cdot u_{(\theta+x)/2+90^\circ}$, so only the sign of $Q\cdot u$ is needed near each end.
+
+\begin{proposition}[Computer-certified]\label{prop:Pescape}
+For every $(\alpha,\beta)$ in the region of Theorem~\ref{thm:P}, $\Gamma$ escapes $T(\alpha,\beta)$.
+\end{proposition}
+
+The certificate covers the region by 218 boxes in $(s,d)$ and splits each $\theta$-interval adaptively until every
+piece passes the sign test near an end or a generic lower bound for $F$, in ball arithmetic. A negative control,
+demanding $F\ge1+10^{-4}$, fails on every box tested.
+
+\subsection{Convex paths}
+The calibration measure is $\nu_s$: unit density on $[t_1,90^\circ-s]\cup[90^\circ+s,180^\circ-t_1]$ and an atom
+$2\sin s$ at the gap normal, of total mass $L(s)$. The ledger walk of Section~\ref{sec:convex} goes through with
+$\varphi$ replaced by $t_1$. Its blocks stay separated exactly when $\max(\alpha,\beta)\le2t_1$. At the corner, the
+state after the first corner atom is
+\[
+  (-\cos s,\sin s)-2\sin\alpha\,\ui{90^\circ-\beta}=\ui{180^\circ+\alpha-\beta},
+\]
+a unit vector for every split of $s$, and the next atom brings it to $(-\cos s,-\sin s)$. The window estimate is as
+before, since the window spans $90^\circ-t_1<90^\circ$ and its value at the left end is $\sin(2t_1-\beta)\ge0$. Hence
+every convex escape path has length at least $L(s)$.
+
+\subsection{Non-convex paths}
+The migration lemma carries over, with the sector-mass bound $(1+\sec\tfrac s2)(\tfrac\pi2-t_1-s)\le0.686<1$. A
+non-convex counterexample has a $\Lambda$-gap of height $h<L(s)/(1+\sqrt2)<1$, so the placements of
+Section~\ref{sec:nonconvex} apply. The five-point exclusion (Proposition~\ref{prop:five}) is recertified on
+$\{\alpha,\beta\le2\varphi,\ 2\psi\le\alpha+\beta\le59.25^\circ\}$, which contains the region (worst bound
+$2.418>\zeta\ge L(s)$), and in Lean~4 on a wider $k$-region (\texttt{five\_point\_exclusion\_P\_angles}, with the
+link from the angles proved in Lean). The anchored sweep is unchanged. This completes the proof of
+Theorem~\ref{thm:P}. \qed
+
+\emph{Remarks.} Sharpness of the region is not claimed: just outside $\max(\alpha,\beta)=2t_1$ the ledger of $\nu_s$
+exceeds $1$, but $\Gamma$ still escapes. Beyond $g^*$ on the isosceles line, block separation fails and a different
+measure would be needed.
 
 
 %======================================================================
@@ -645,15 +753,35 @@ Two remarks on the limits of the method. Zalgaller's measure alone cannot certif
 non-convex escape paths found numerically, the best ledger maximum over all mixtures of options is $1.01$--$1.07$.
 And 8 further undecided trapezoids pass the exact worst-case ledger computation but not Lemma~\ref{lem:D}.
 
+\subsection{A two-parameter family}
+The same argument works on whole boxes of parameters.
+
+\begin{theorem}\label{thm:Tp}
+Every isosceles trapezoid of minimum width $1$ with base $3\le b\le3.9$ and top $0.3\le l\le b-1.6$ (so
+$x_1=x_r=(b-l)/2\ge0.8$) has $E(K)=\zeta$. Together with Corollary~\ref{cor:G}, which applies for $b\ge3.833$, every
+isosceles trapezoid with $b\ge3$ and $0.3\le l\le b-1.6$ has $E=\zeta$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+The elementary steps hold on the whole region: the minimum width is $1$, the bound for low convex paths gives
+length at least $\min(2+l,\,b)\ge2.3$, and the base angles are acute. For non-convex paths, on a box
+$[b_0,b_1]\times[l_0,l_1]$ the two constraints imply the same constraints with box-extreme rational coefficients
+(because every $y$ and $h$ is non-negative), so one exact certificate per order covers the box: 162 boxes, all 840
+orders, worst bound $2.2788>\zeta$. For convex paths the ball-arithmetic certificate is run with $b$, $l$ and $x_1$ as
+balls, with the leg-triangle weights written in closed form ($1/H_1=(b-l)/b$, $\kappa=l/b$) to keep the balls narrow:
+201 boxes. Negative controls outside the region fail as they should.
+\end{proof}
+
 %======================================================================
 \section{Open problems}
 %======================================================================
 \begin{enumerate}
-\item Extend Theorem~\ref{thm:T} from finitely many trapezoids to open families, and prove Conjecture~\ref{conj:T}, or
-  find the true criterion for $E(K)=\zeta w$ among trapezoids.
-\item Determine $E(T)$ just past each boundary. Past the corner boundary, prove that the truncated caliper is optimal
-  (Gibbs's phase 2). Past the arc boundary, find the structure of the optimum; this regime is invisible in the
-  isosceles family.
+\item Extend Theorem~\ref{thm:Tp} to non-isosceles trapezoids (a three-parameter family) and to bases below $3$, and
+  prove Conjecture~\ref{conj:T}, or find the true criterion for $E(K)=\zeta w$ among trapezoids.
+\item Extend Theorem~\ref{thm:P} past $\max(\alpha,\beta)=2t_1$, in particular along the isosceles line from
+  $g^*=29.62^\circ$ to the end of Gibbs's phase 2 near $30.8^\circ$, where block separation fails and a different
+  measure is needed; and decide whether the region of Theorem~\ref{thm:P} is sharp. Past the arc boundary of
+  Theorem~\ref{thm:A}, find the structure of the optimum; this regime is invisible in the isosceles family.
 \item Prove uniqueness of the minimiser in the open region. The equality analysis of the calibration points to it, but
   a rigorous proof needs the calibration for rectifiable curves, since the minimiser has arcs.
 \item Formalise the calibration itself (the angular ledger and Lemma~\ref{lem:migr}) in Lean.
@@ -661,8 +789,9 @@ And 8 further undecided trapezoids pass the exact worst-case ledger computation 
 
 \subsection*{Acknowledgements}
 The mathematics, code and Lean formalisation in this paper were developed largely by the AI system Claude
-(Claude Opus 5.5, Anthropic), working under the author's direction. The proof of Theorem~\ref{thm:A} received two independent reviews and that of
-Theorem~\ref{thm:T} one, all by Gemini 4 Neon, and their corrections were incorporated.
+(Claude Opus 5.5, Anthropic), working under the author's direction. The proof of Theorem~\ref{thm:A} received two
+independent reviews, and those of Theorems~\ref{thm:T}, \ref{thm:P} and~\ref{thm:Tp} one each, all by Gemini 4 Neon;
+their corrections were incorporated.
 
 %======================================================================
 \appendix
@@ -692,6 +821,14 @@ All code is in the accompanying repository.
   rationals, 40\,s). In Lean, \texttt{LIF.NC.nonconvex\_exclusion\_zeta} proves Proposition~\ref{prop:NC} from
   15\,960 exact certificates checked by \texttt{native\_decide}; the soundness argument is proved in Lean. The geometric
   derivation of the constraints, and the convex case, are written proofs.
+\item \textbf{Theorem~\ref{thm:Tp}}: \texttt{region\_nc\_cert.py} (exact rationals, 162 boxes, 6\,min) and
+  \texttt{region\_d\_cert.py} (ball arithmetic, 201 boxes, 1\,min). Not in Lean.
+\item \textbf{Theorem~\ref{thm:P}}: \texttt{phase2\_escape\_cert.py} (Proposition~\ref{prop:Pescape}, ball arithmetic,
+  218 boxes, under 1\,s) and \texttt{phase2\_fivepoint.py} (exact rationals, 57 cells). In Lean,
+  \texttt{LIF.P.five\_point\_exclusion\_P\_angles} proves the five-point exclusion on the region from the defining
+  properties of $\varphi,\psi$, with the finite check by \texttt{native\_decide}; \texttt{IdentitiesP.lean} proves the
+  identities of Lemma~\ref{lem:Plength} and the corner states with the standard axioms only. The escape certificate
+  and the ledger argument are not in Lean.
 \item \textbf{Not formalised:} the calibration (Sections~\ref{sec:prelim}--\ref{sec:convex} and
   Lemma~\ref{lem:migr}), the polygonal reduction, and \TD{} Lemmas A.4--A.5. These are written proofs, checked by
   two independent readers.
