@@ -28,7 +28,8 @@ analysis at the corner), `trapezoid_competitors.py` (truncated calipers for trap
 (partial lower bound). Conjecture T progress (proof notes §13): `low_chord_bound.py` (Lemma L check),
 `disjunctive_map.py` (which undecided trapezoids the disjunctive ledger handles), `lemma_d_check.py` (Lemma D,
 floating point) and `lemma_d_cert.py` (its interval-arithmetic certificate on 19 trapezoids; run with
-`python scripts/polygons/lemma_d_cert.py 0.004 150`).
+`python scripts/polygons/lemma_d_cert.py 0.004 150`). Non-convex paths: `nonconvex_scan.py` (search), `nonconvex_calibration.py` (why the strip
+measure is not enough) and `nonconvex_cert.py` (the exact witness-point certificate that completes Theorem T).
 
 ## `scripts/exploration/`: early numerics
 Scans and experiments that led to the conjecture, plus two superseded checks (`corner_slack_cert.py`,
