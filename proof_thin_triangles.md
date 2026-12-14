@@ -1177,3 +1177,18 @@ where the A-window is [−90° + α, −t₁ − β] ∪ [−90° + s + α, α �
 - The region ends at the isosceles point g* = 29.62°. Gibbs's phase 2 runs to about 30.8°; beyond g* block separation
   fails, and the ledger of ν_s exceeds 1 (by 1.0002 at g = 30°, §14), so a different measure would be needed there.
   **The range g* < g ≤ 30.8° remains open.**
+
+### 15.6 Past g*: the truncated caliper is not optimal [N] (scripts/exploration/phase2_chord_test.py,
+results/logs/phase2_chord_test.log)
+On the isosceles line, replace the start of each end arc (normals [t₁, t₁ + ε] and the mirror) by its chord, rescale
+to escape, and compare with L(2g):
+- for g = 29.0° and 29.5° (inside the region, 2t₁ > g) every cut loses escape (ratio 0.99996 for ε = 1°): no gain;
+- for g = 30.0° (2t₁ − g = −1.04°) the cut ε = 1° keeps escape exactly and saves 4.4·10⁻⁷; for g = 30.5°
+  (2t₁ − g = −2.44°) the cuts ε = 1°, 2° keep escape and save 4.4·10⁻⁷ and 3.5·10⁻⁶ (= ε − 2 sin(ε/2)), while ε = 3° >
+  g − 2t₁ loses escape.
+So past g* the tilted truncated caliper can be strictly shortened, exactly by the mechanism of Proposition S with φ
+replaced by t₁: once g > 2t₁, the escape constraints that touch the arc's first normals have slack. **Theorem P's
+boundary is therefore sharp on the isosceles line (numerically), and Gibbs's "phase 2 up to 30.8°" is not the
+truncated caliper beyond 29.62°:** the true optimum there is a slightly different curve, shorter by about 10⁻⁶–10⁻⁵,
+which coarse numerics cannot distinguish. A rigorous sharpness statement (Proposition S′) should follow from the
+Proposition S argument; the optimum past g* is open.
