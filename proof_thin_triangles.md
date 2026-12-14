@@ -857,3 +857,23 @@ numerically) are rejected.
 path has length ≥ ζ: low paths by Lemma L, the others by the certified disjunctive calibration. What remains for
 Conjecture T on them is step (2), the non-convex case: a rigidity argument for K in place of T (Λ-gap, placements
 and a five-point exclusion with the disjunctive escape condition).
+
+**Step (2), first findings: the non-convex case needs a new calibration (scripts/polygons/nonconvex_scan.py,
+scripts/polygons/nonconvex_calibration.py; logs in results/logs/).**
+- *Why Theorem A's route does not transfer directly.* A non-convex shortest path has a Λ-gap of height h < 0.944 < 1
+  (two-gap estimate), so across the gap normal it fits in the strip and must escape the leg triangle there. The gap
+  atom therefore has to use the T₁ option. That is the "atom switched" case in which the strip-measure calibration
+  already fails for convex paths (§12, |R| up to 1.04 for b = 3.5); for convex paths it was bypassed by the elementary
+  Lemma L, which has no non-convex analogue with enough strength (a crude version gives about 1.86 < ζ for b = 3.5).
+- *Numerics.* Random multistart (90 runs on each of four certified trapezoids) finds no non-convex escape path
+  shorter than ζ. The shortest non-convex local optima are 1.055ζ (b = 2.5, l = 0.8; an S-shape), 1.130ζ
+  (b = 3.0, l = 0.3), 1.188ζ (b = 3.5, l = 0.3; a Z-shape) and 1.351ζ (b = 3.9, l = 0.8). So Conjecture T is not
+  contradicted. (The "1.0124" entries in the log are convex V-shapes misclassified by the convexity test.)
+- *The strip measure cannot certify them.* For each path the per-source option (strip, or T₁ at either base
+  orientation, or any mixture of the feasible ones) was optimised by SOCP to minimise the ledger maximum, with the
+  measure's atom on each hull-gap normal. The best values are 1.062 (b = 2.5), 1.071 (b = 3.0) and 1.015 (b = 3.5),
+  all above 1 although these paths are 5–19% longer than ζ; only the b = 3.9 paths are certified (0.89). Letting
+  the measure rotate freely does not help (best 1.18 for the S-shape).
+- *Consequence.* Step (2) needs a different dual measure for paths with a low gap, or a direct computer-assisted
+  lower bound for non-convex paths (a larger analogue of the five-point exclusion, exploiting the 5–35% margins).
+  Both are open.

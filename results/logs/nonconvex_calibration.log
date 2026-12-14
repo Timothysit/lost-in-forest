@@ -1,0 +1,8 @@
+b2.5 non-convex len/zeta 1.0547 optimal mixed choice: min max|R| = 1.0619 (gap 0, mirror True)
+b2.5 non-convex len/zeta 1.0953 optimal mixed choice: min max|R| = inf (gap -1, mirror None)
+b3.0 non-convex len/zeta 1.1296 optimal mixed choice: min max|R| = 1.0706 (gap 0, mirror True)
+b3.0 non-convex len/zeta 1.1339 optimal mixed choice: min max|R| = 1.0751 (gap 3, mirror True)
+b3.5 non-convex len/zeta 1.1884 optimal mixed choice: min max|R| = 1.0145 (gap 4, mirror False)
+b3.5 non-convex len/zeta 1.2281 optimal mixed choice: min max|R| = 1.0282 (gap 2, mirror False)
+b3.9 non-convex len/zeta 1.3512 optimal mixed choice: min max|R| = 0.8901 (gap 0, mirror True)
+b3.9 non-convex len/zeta 1.3586 optimal mixed choice: min max|R| = 0.9389 (gap 3, mirror True)

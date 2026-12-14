@@ -1,0 +1,4 @@
+b2.5 convex best 0.9995 | non-convex best ['1.0124', '1.0547', '1.0547', '1.0547', '1.0547'] count 38 of 90
+b3.0 convex best 0.9995 | non-convex best ['1.0124', '1.1296', '1.1296', '1.1296', '1.1296'] count 21 of 90
+b3.5 convex best 0.9997 | non-convex best ['1.0124', '1.1884', '1.1885', '1.1886', '1.1886'] count 18 of 90
+b3.9 convex best 0.9999 | non-convex best ['1.0124', '1.3512', '1.3516', '1.3586', '1.3586'] count 8 of 90
