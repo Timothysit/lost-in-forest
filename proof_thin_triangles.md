@@ -1366,6 +1366,18 @@ measure. **Conclusion:** the true optimum past the arc boundary is not a kinked 
 circle near the kink (as the "shoulder" arcs of the golden-gnomon solution do) and its measure must change accordingly.
 The kinked caliper remains a certified-quality competitor (E < ζw by about d³/6), not the optimum.
 
+*Step 3: shoulder ansatz — also fails (scripts/exploration/arcphase_shoulder.py).* In the overlap window
+θ ∈ (φ, β − φ) the third slot lands on the A-arc. Requiring F ≡ 1 there with the first slot on a new arc forces that arc
+to have radius r = 1 − q and centre q·a·u(β) (a = sec φ_A), and a common tangent with the unit B-arc exists exactly at
+normal n = β − φ_A — the tight direction β − φ seen numerically. With the A-arc end φ_A and the shoulder start s₁ solved
+from tangency and the ledger's x-component (2 equations, 2 unknowns; solutions exist, residual < 10⁻¹²), the resulting
+curve escapes (min F = 1) but is **longer than ζ by 0.08–0.19** (α = 5°–15°, d = 1°–2°), and it moves A by about 0.5°
+where the numerical optimum moves it by 10⁻⁶. The reason: along the shoulder the ledger needs vector density 1 for the
+state to stay the unit tangent, so the measure's mass grows by 1 per radian while the shoulder's length grows by
+r = 1 − q < 1 per radian; length and mass cannot both balance. **Conclusion of §16:** neither a single kink nor a
+constant-radius shoulder can be calibrated. A calibrated optimum past the arc boundary needs measure density ≠ 1 near
+the arc start, or extra atoms, so that length and mass balance; its structure remains open.
+
 ## 17. Parallelograms: the disjunctive calibration does not extend [N, negative]
 
 (scripts/polygons/parallelogram_map.py, results/logs/parallelogram_map.log.) A parallelogram of minimum width 1 is
