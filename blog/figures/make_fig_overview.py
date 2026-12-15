@@ -137,3 +137,64 @@ parts.append('  <figcaption>{% if include.caption %}{{ include.caption }}{% else
 parts.append("</figure>\n")
 OUT.write_text("\n".join(parts))
 print("wrote", OUT)
+
+
+# ---------- Static SVG version for the repository README (GitHub shows SVG images but runs no scripts) ----------
+import html as _html
+import re as _re
+import textwrap as _tw
+
+README_SVG = Path(__file__).resolve().parents[2] / "assets/solved_shapes.svg"
+COL = {"var(--forest)": "#DCEBD9", "var(--edge)": "#4E7D4A", "var(--escape)": "#1F6FB2"}
+HEAD = {"known": "#4E7D4A", "new": "#1F6FB2", "open": "#8A8C82"}
+
+
+def _plain(s):
+    return _html.unescape(_re.sub(r"<[^>]+>", "", s))
+
+
+def _resolve(svg):
+    for k, v in COL.items():
+        svg = svg.replace(k, v)
+    return svg
+
+
+def readme_svg():
+    CW, GAP, PADX = 168, 12, 16
+    ncol = max(len(c) for _, _, c in GROUPS)
+    W = PADX * 2 + ncol * CW + (ncol - 1) * GAP
+    out, y = [], 10
+    for status, title, cards in GROUPS:
+        out.append(f'<text x="{PADX}" y="{y + 20}" class="gt" fill="{HEAD[status]}">{_html.escape(title.upper())}</text>')
+        y += 32
+        texts = [(_tw.wrap(_plain(n), 22)[:3], _tw.wrap(_plain(a), 28)[:3], _tw.wrap(_plain(w), 30)[:3] if w else [])
+                 for _, n, a, w in cards]
+        CHg = max(8 + 84 + 18 + 15 * len(a) + 2 + 13 * len(b) + (2 + 12 * len(c) if c else 0) for a, b, c in texts) + 4
+        for i, ((key, *_), (nl, al, wl)) in enumerate(zip(cards, texts)):
+            x = PADX + i * (CW + GAP)
+            out.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CHg}" rx="6" fill="#fff" stroke="#E3E1D8"/>')
+            th = thumb(key, status).replace('<svg viewBox="0 0 140 84" aria-hidden="true">', "").replace("</svg>", "")
+            th = th.replace('class="ov-path" pathLength="1"', 'stroke="#1F6FB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"')
+            out.append(f'<g transform="translate({x + (CW - 140) / 2},{y + 8})">{_resolve(th)}</g>')
+            ty = y + 8 + 84 + 18
+            for line in nl:
+                out.append(f'<text x="{x + 10}" y="{ty}" class="nm">{_html.escape(line)}</text>'); ty += 15
+            ty += 2
+            for line in al:
+                out.append(f'<text x="{x + 10}" y="{ty}" class="an">{_html.escape(line)}</text>'); ty += 13
+            if wl:
+                ty += 2
+                for line in wl:
+                    out.append(f'<text x="{x + 10}" y="{ty}" class="wh">{_html.escape(line)}</text>'); ty += 12
+        y += CHg + 18
+    H = y
+    style = ('<style>text{font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif}'
+             '.gt{font-size:12px;font-weight:700;letter-spacing:.08em}.nm{font-size:12.5px;font-weight:600;fill:#23241F}'
+             '.an{font-size:11px;fill:#23241F}.wh{font-size:10px;fill:#5E6058}</style>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{style}'
+           f'<rect width="{W}" height="{H}" fill="#FBFAF6"/>' + "".join(out) + "</svg>\n")
+    README_SVG.write_text(svg)
+    print("wrote", README_SVG)
+
+
+readme_svg()

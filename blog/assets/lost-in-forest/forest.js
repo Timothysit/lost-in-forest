@@ -32,107 +32,7 @@ function seg(id, onChange) {
   });
 }
 
-/* ============ Radius vs diameter: a straight walk sliding around a round forest ============
-   Markup: _includes/lost-in-forest/fig-circle-anim.html. The walk's start slides through a few points, ends up at the
-   very edge of the forest, and turns there. Both panels show the same start and heading. */
-(function () {
-  const fig = document.getElementById("circanim");
-  if (!fig) return;
-  const R = 0.5, TURN = 45;
-  // Key frames: [seconds to get here, x, y, heading in degrees (0 = east, positive = clockwise on screen), note]
-  const KEYS = [
-    [0,   0,     0,    0,     "Starting in the centre"],
-    [1.4, 0,     0,    0,     "Starting in the centre"],
-    [1.6, 0.22, -0.1,  0,     "Sliding the start around…"],
-    [1.8, -0.2,  0.14, 0,     "Sliding the start around…"],
-    [1.6, -R,    0,    0,     "Sliding the start to the edge…"],
-    [1.4, -R,    0,    0,     "Starting right at the edge: the closest call"],
-    [1.8, -R,    0,    TURN,  "Turning at the edge…"],
-    [3.0, -R,    0,   -TURN,  "Turning at the edge…"],
-    [1.8, -R,    0,    0,     "Turning at the edge…"],
-    [0.8, -R,    0,    0,     "Starting right at the edge: the closest call"],
-    [1.8, 0,     0,    0,     "…and back to the centre"],
-  ];
-  const times = []; KEYS.reduce((t, k, i) => (times[i] = t + k[0]), 0);
-  const TOTAL = times[times.length - 1];
-  const ease = x => x * x * (3 - 2 * x);
-  function pose(c) {
-    let i = 1; while (i < KEYS.length - 1 && c > times[i]) i++;
-    const A = KEYS[i - 1], B = KEYS[i], f = ease(Math.min(1, Math.max(0, (c - times[i - 1]) / (B[0] || 1))));
-    const lerp = j => A[j] + (B[j] - A[j]) * f, deg = lerp(3) * Math.PI / 180;
-    return { s: [lerp(1), lerp(2)], u: [Math.cos(deg), Math.sin(deg)], note: B[4] };
-  }
-  const exitT = (s, [a, b]) => { const p = s[0] * a + s[1] * b, c = s[0] ** 2 + s[1] ** 2 - R * R; return -p + Math.sqrt(Math.max(0, p * p - c)); };
-  const step = fig.querySelector('[data-role="step"]'), btn = fig.querySelector('[data-role="play"]');
-
-  const panels = [...fig.querySelectorAll(".ca-col")].map(col => {
-    const svg = col.querySelector("svg");
-    svg.setAttribute("viewBox", "-0.62 -0.76 1.94 1.52");
-    el("circle", { r: R, fill: C.forest, stroke: C.edge, "stroke-width": 0.008 }, svg);
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const deco = el("g", { opacity: 0.5 }, svg);
-    for (let i = 0; i < 70; i++) {
-      const r = R * Math.sqrt(0.95 * rnd()), a = 2 * Math.PI * rnd(), x = r * Math.cos(a), y = r * Math.sin(a);
-      el("path", { d: `M${x},${y - 0.012} l0.01,0.018 h-0.02 Z`, fill: "#A9C6A2" }, deco);
-    }
-    return { L: +col.dataset.len, live: el("g", {}, svg), verdict: col.querySelector('[data-role="verdict"]') };
-  });
-  // q: unit offset from the anchor point; the text grows away from the anchor in that direction
-  const label = (g, x, y, text, color, q = [0, -1]) =>
-    el("text", { transform: `translate(${x},${y}) scale(0.0045)`, "text-anchor": q[0] > 0.3 ? "start" : q[0] < -0.3 ? "end" : "middle",
-                 style: `fill:${color};font-weight:700;font-size:12px` }, g).textContent = text;
-
-  function draw(P, { s, u }) {
-    const g = P.live; g.innerHTML = "";
-    const te = exitT(s, u), out = te <= P.L + 1e-9, spare = P.L - te;
-    const at = t => [s[0] + t * u[0], s[1] + t * u[1]], e = at(P.L), x = at(Math.min(te, P.L));
-    const col = out ? C.escape : C.fail, [ux, uy] = u;
-    el("line", { x1: s[0], y1: s[1], x2: x[0], y2: x[1], stroke: col, "stroke-width": 0.016, "stroke-linecap": "round" }, g);
-    if (out && spare > 0.004)   // the part of the walk that is already outside the forest
-      el("line", { x1: x[0], y1: x[1], x2: e[0], y2: e[1], stroke: col, "stroke-opacity": 0.55, "stroke-width": 0.012, "stroke-dasharray": "0.022 0.016" }, g);
-    const tip = [e[0] + 0.03 * ux, e[1] + 0.03 * uy], back = [e[0] - 0.015 * ux, e[1] - 0.015 * uy];
-    el("path", { d: `M${tip} L${back[0] - 0.024 * uy},${back[1] + 0.024 * ux} L${back[0] + 0.024 * uy},${back[1] - 0.024 * ux} Z`,
-                 fill: col, "fill-opacity": out && spare > 0.004 ? 0.6 : 1 }, g);
-    el("circle", { cx: s[0], cy: s[1], r: 0.022, fill: "#fff", stroke: C.ink, "stroke-width": 0.008 }, g);
-    if (out) {
-      el("circle", { cx: x[0], cy: x[1], r: 0.04, fill: "none", stroke: C.escape, "stroke-width": 0.008 }, g);
-      // label just outside the forest, beside the exit point, on the side away from the walk
-      // label beside the exit, off the line of the walk: perpendicular to it, on the side facing up the screen
-      const k = ux >= 0 ? 1 : -1, q = [k * uy, -k * ux], n = [x[0] / R, x[1] / R];
-      label(g, x[0] + 0.085 * q[0] + 0.03 * n[0], x[1] + 0.085 * q[1] + 0.03 * n[1] + 0.016, "out!", C.escape, q);
-    } else {
-      const k = ux >= 0 ? 1 : -1, q = [k * uy, -k * ux];
-      label(g, e[0] + 0.07 * q[0], e[1] + 0.07 * q[1] + 0.016, "still lost", C.fail, q);
-    }
-    P.verdict.className = "verdict " + (out ? "ok" : "no");
-    P.verdict.textContent = out ? (spare > 0.004 ? `Gets out, with ${spare.toFixed(2)} km to spare` : "Gets out, only just: it ends on the edge")
-                                : `Still lost, ${(R - Math.hypot(...e)).toFixed(2)} km from the edge`;
-  }
-
-  let clock = 0, last = null, playing = false, raf = null;
-  function frame(now) {
-    clock += last == null ? 0 : Math.min(0.25, (now - last) / 1000); last = now;
-    const q = pose(clock % TOTAL);
-    panels.forEach(P => draw(P, q));
-    step.textContent = q.note;
-    if (playing) raf = requestAnimationFrame(frame);
-  }
-  function play() { if (playing) return; playing = true; last = null; btn.textContent = "Pause"; raf = requestAnimationFrame(frame); }
-  function pause() { playing = false; cancelAnimationFrame(raf); btn.textContent = "Play"; }
-  btn.addEventListener("click", () => (playing ? pause() : play()));
-
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {   // no motion: the closest call
-    panels.forEach(P => draw(P, pose(times[5])));
-    step.textContent = "Starting right at the edge: the closest call"; btn.hidden = true;
-    return;
-  }
-  panels.forEach(P => draw(P, pose(0)));
-  step.textContent = KEYS[0][4];
-  new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? play() : pause())), { threshold: 0.35 }).observe(fig);
-})();
-
-/* ============ Straight-walk figures (round forest, small rectangle) ============
-   Markup: _includes/lost-in-forest/fig-walk.html. One walker follows a straight walk of a chosen length. */
+/* ============ Forest shapes for the sliding-walk figures ============ */
 
 /** Forest shapes, centred on the origin, lengths in km. Each knows how to draw itself, where a walk leaves it,
     and where to put a walk so that it stays inside. */
@@ -185,147 +85,144 @@ const SHAPES = {
   },
 };
 
-document.querySelectorAll(".walkfig").forEach(fig => {
-  const [kind, ...dims] = (fig.dataset.shape || "circle").trim().split(/\s+/);
-  const F = SHAPES[kind](...dims.map(Number));
-  const $ = r => fig.querySelector(`[data-role="${r}"]`);
-  const svg = $("svg"), lenI = $("len"), verdict = $("verdict"), msg = $("msg"), tourBtn = $("tour"), presets = $("presets");
-  const SPEED = 0.45, EPS = 1e-6;                     // km per second of animation
-  let s = [0, 0], th = -Math.PI / 5, L = F.presets[0][1], tries = 0, escapes = 0, touring = false, raf = null, timer = null, drag = null;
+/* ============ Sliding straight walks (round forest, small rectangle) ============
+   Markup: _includes/lost-in-forest/fig-slide.html. Two panels show the same straight walk start and heading with two
+   walk lengths. It plays by itself; press on a walk in either panel to drag its start, let go and it glides back. */
+const SLIDES = {
+  circle: {
+    F: () => SHAPES.circle(),
+    walks: [[0.5, "Walk <b>0.5 km</b> <span>(the radius)</span>"], [1, "Walk <b>1 km</b> <span>(the diameter)</span>"]],
+    // [seconds to get here, x, y, heading in degrees (0 = east, positive = clockwise on screen)]
+    keys: [[0, 0, 0, 0], [1.4, 0, 0, 0], [1.6, 0.22, -0.1, 0], [1.8, -0.2, 0.14, 0], [1.6, -0.5, 0, 0], [1.4, -0.5, 0, 0],
+           [1.8, -0.5, 0, 45], [3.0, -0.5, 0, -45], [1.8, -0.5, 0, 0], [0.8, -0.5, 0, 0], [1.8, 0, 0, 0]],
+    closest: 5,
+  },
+  rect: {
+    F: () => SHAPES.rect(1.5, 1),
+    walks: [[1.5, "Walk <b>1.5 km</b> <span>(the long side)</span>"], [Math.hypot(1.5, 1), "Walk <b>1.8 km</b> <span>(the diagonal)</span>"]],
+    keys: (() => { const d = -Math.atan2(1, 1.5) * 180 / Math.PI;
+      return [[0, 0, 0, 0], [1.4, 0, 0, 0], [1.6, 0.3, -0.2, 0], [2.0, -0.2, 0.15, d], [1.6, -0.75, 0.5, d], [1.6, -0.75, 0.5, d],
+              [1.8, -0.75, 0.5, d + 20], [3.0, -0.75, 0.5, d - 20], [1.8, -0.75, 0.5, d], [0.8, -0.75, 0.5, d], [2.0, 0, 0, 0]]; })(),
+    closest: 5,
+  },
+};
 
-  // ---- static layers: forest, a sprinkle of map trees, then trails and the live walker on top
-  svg.setAttribute("viewBox", F.viewBox);
-  F.draw(svg);
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const deco = el("g", { opacity: 0.5 }, svg);
-  for (let i = 0, n = Math.round(80 * F.longest); i < n; i++) {
-    const [x, y] = F.sample(rnd);
-    el("path", { d: `M${x},${y - 0.012} l0.01,0.018 h-0.02 Z`, fill: "#A9C6A2" }, deco);
+document.querySelectorAll(".slidefig").forEach(fig => {
+  const cfg = SLIDES[fig.dataset.shape], F = cfg.F(), KEYS = cfg.keys;
+  const times = []; KEYS.reduce((t, k, i) => (times[i] = t + k[0]), 0);
+  const TOTAL = times[times.length - 1];
+  const ease = x => x * x * (3 - 2 * x);
+  function pose(c) {
+    let i = 1; while (i < KEYS.length - 1 && c > times[i]) i++;
+    const A = KEYS[i - 1], B = KEYS[i], f = ease(Math.min(1, Math.max(0, (c - times[i - 1]) / (B[0] || 1))));
+    const lerp = j => A[j] + (B[j] - A[j]) * f, deg = lerp(3) * Math.PI / 180;
+    return { s: [lerp(1), lerp(2)], u: [Math.cos(deg), Math.sin(deg)] };
   }
-  const trails = el("g", {}, svg), live = el("g", {}, svg);
-  const label = (x, y, text, color) =>
-    el("text", { transform: `translate(${x},${y}) scale(0.0042)`, "text-anchor": "middle",
-                 style: `fill:${color};font-weight:700;font-size:12px` }, live).textContent = text;
+  // the view: the forest plus everywhere the longer walk reaches during the loop
+  const Lmax = Math.max(...cfg.walks.map(w => w[0]));
+  let box = [Infinity, Infinity, -Infinity, -Infinity];
+  const grow = ([x, y]) => { box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; };
+  for (let c = 0; c <= TOTAL; c += 0.05) { const q = pose(c); grow(q.s); grow([q.s[0] + Lmax * q.u[0], q.s[1] + Lmax * q.u[1]]); }
+  [[9, 0], [-9, 0], [0, 9], [0, -9]].forEach(q => grow(F.clamp(q)));   // the forest's own extent
+  const M = 0.12, Z = (box[2] - box[0] + 2 * M) / 2.14;   // drawing scale: 1 for the round forest
+  const viewBox = `${box[0] - M} ${box[1] - M} ${box[2] - box[0] + 2 * M} ${box[3] - box[1] + 2 * M}`;
 
-  // ---- geometry of the straight walk from s in direction th
-  const u = () => [Math.cos(th), Math.sin(th)];
-  const at = t => [s[0] + t * Math.cos(th), s[1] + t * Math.sin(th)];
-  const outcome = () => { const te = F.exitT(s, u()); return te <= L + EPS ? { out: true, te } : { out: false, gap: F.gap(at(L)) }; };
-
-  /** Draw the current attempt after walking distance t (t >= finish means the attempt is over). */
-  function drawLive(t) {
-    live.innerHTML = "";
-    const o = outcome(), finish = o.out ? o.te : L, done = t >= finish - EPS, w = Math.min(t, finish);
-    const col = !done ? C.ink : o.out ? C.escape : C.fail, p = at(w), end = at(L), [ux, uy] = u();
-    if (!done) // the rest of the plan, still to walk
-      el("line", { x1: p[0], y1: p[1], x2: end[0], y2: end[1], stroke: C.ink, "stroke-opacity": 0.3, "stroke-width": 0.006, "stroke-dasharray": "0.012 0.012" }, live);
-    el("line", { x1: s[0], y1: s[1], x2: p[0], y2: p[1], stroke: col, "stroke-width": 0.016, "stroke-linecap": "round" }, live);
-    if (done && o.out) {
-      if (L - o.te > 0.005) // the part of the plan you no longer need
-        el("line", { x1: p[0], y1: p[1], x2: end[0], y2: end[1], stroke: C.escape, "stroke-opacity": 0.6, "stroke-width": 0.008, "stroke-dasharray": "0.02 0.015" }, live);
-      el("circle", { cx: p[0], cy: p[1], r: 0.04, fill: "none", stroke: C.escape, "stroke-width": 0.008 }, live);
-      label(p[0] + 0.1 * ux - 0.06 * uy, p[1] + 0.1 * uy + 0.06 * ux + 0.015, "out!", C.escape);
+  const panels = [...fig.querySelectorAll(".ca-col")].map((col, k) => {
+    const svg = col.querySelector("svg"), [L, head] = cfg.walks[k];
+    col.querySelector(".ca-head").innerHTML = head;
+    svg.setAttribute("viewBox", viewBox);
+    F.draw(svg).setAttribute("stroke-width", 0.008 * Z);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const deco = el("g", { opacity: 0.5 }, svg);
+    for (let i = 0, n = Math.round(70 * F.longest); i < n; i++) {
+      const [x, y] = F.sample(rnd);
+      el("path", { d: `M${x},${y - 0.012} l0.01,0.018 h-0.02 Z`, fill: "#A9C6A2" }, deco);
     }
-    if (done && !o.out) {
-      el("circle", { cx: p[0], cy: p[1], r: 0.026, fill: C.fail, stroke: "#fff", "stroke-width": 0.007 }, live);
-      label(p[0], p[1] - 0.045, "still lost", C.fail);
-    } else if (!done) {
-      el("circle", { cx: p[0], cy: p[1], r: 0.022, fill: C.ink, stroke: "#fff", "stroke-width": 0.006 }, live);
-    }
-    // handles: start dot (drag to move) and arrowhead (drag to turn)
-    const h = [s[0] + 0.11 * ux, s[1] + 0.11 * uy];
-    el("path", { d: `M${h[0] + 0.035 * ux},${h[1] + 0.035 * uy} L${h[0] - 0.02 * uy},${h[1] + 0.02 * ux} L${h[0] + 0.02 * uy},${h[1] - 0.02 * ux} Z`, fill: C.ink }, live);
-    el("circle", { cx: h[0], cy: h[1], r: 0.05, fill: "transparent", "data-drag": "turn", style: "cursor:grab;touch-action:none" }, live);
-    el("circle", { cx: s[0], cy: s[1], r: 0.028, fill: "#fff", stroke: C.ink, "stroke-width": 0.009 }, live);
-    el("circle", { cx: s[0], cy: s[1], r: 0.055, fill: "transparent", "data-drag": "start", style: "cursor:grab;touch-action:none" }, live);
-  }
+    return { L, svg, live: el("g", {}, svg), verdict: col.querySelector('[data-role="verdict"]') };
+  });
+  // q: unit offset from the anchor point; the text grows away from the anchor in that direction
+  const label = (g, x, y, text, color, q = [0, -1]) =>
+    el("text", { transform: `translate(${x},${y}) scale(${0.0045 * Z})`, "text-anchor": q[0] > 0.3 ? "start" : q[0] < -0.3 ? "end" : "middle",
+                 style: `fill:${color};font-weight:700;font-size:12px` }, g).textContent = text;
 
-  function setVerdict(o, walking) {
-    if (walking) { verdict.className = "verdict wait"; verdict.textContent = "Walking…"; return; }
-    verdict.className = "verdict " + (o.out ? "ok" : "no");
-    verdict.textContent = o.out ? `Out after ${o.te.toFixed(2)} km` : `Still lost, ${o.gap.toFixed(2)} km from the edge`;
-  }
-  const showTally = () => {
-    $("tally").textContent = tries ? `${escapes} of ${tries}` : "";
-    $("tally-l").textContent = tries ? (tries === 1 ? "start got out" : "starts got out") : "";
-  };
-
-  function walk(onDone) {
-    cancelAnimationFrame(raf);
-    const o = outcome(), finish = o.out ? o.te : L, t0 = performance.now();
-    setVerdict(o, true);
-    (function frame(now) {
-      const t = Math.min(finish, (now - t0) / 1000 * SPEED);
-      drawLive(t);
-      if (t < finish) { raf = requestAnimationFrame(frame); return; }
-      tries++; if (o.out) escapes++;
-      setVerdict(o); showTally();
-      onDone && onDone();
-    })(t0);
-  }
-  function addTrail() {
-    const o = outcome(), p = at(o.out ? o.te : L), col = o.out ? C.escape : C.fail;
-    const g = el("g", { opacity: 0.35 }, trails);
-    el("line", { x1: s[0], y1: s[1], x2: p[0], y2: p[1], stroke: col, "stroke-width": 0.008, "stroke-linecap": "round" }, g);
-    el("circle", { cx: s[0], cy: s[1], r: 0.012, fill: col }, g);
-    while (trails.childNodes.length > 60) trails.firstChild.remove();
-  }
-  function randomStart() { s = F.sample(Math.random); th = 2 * Math.PI * Math.random(); }
-  function stop() { touring = false; clearTimeout(timer); cancelAnimationFrame(raf); tourBtn.textContent = "Try other starts"; }
-  function tourStep() {
-    walk(() => { timer = setTimeout(() => { if (!touring) return; addTrail(); randomStart(); tourStep(); }, 650); });
-  }
-  tourBtn.onclick = () => {
-    if (touring) { stop(); drawLive(L); setVerdict(outcome()); return; }
-    stop(); touring = true; tourBtn.textContent = "Pause"; msg.textContent = "";
-    if (tries) { addTrail(); randomStart(); }
-    tourStep();
-  };
-  $("worst").onclick = () => {
-    stop(); if (tries) addTrail();
-    if (L < F.longest - EPS) {
-      ({ s, th } = F.trap(L, th));
-      msg.textContent = `Start here, facing this way, and the whole walk fits inside the forest. ` +
-        `Any straight walk shorter than the ${F.longestName} can be trapped like this.`;
+  function draw(P, { s, u }) {
+    const g = P.live; g.innerHTML = "";
+    const te = F.exitT(s, u), out = te <= P.L + 1e-9, spare = P.L - te;
+    const at = t => [s[0] + t * u[0], s[1] + t * u[1]], e = at(P.L), x = at(Math.min(te, P.L));
+    const col = out ? C.escape : C.fail, [ux, uy] = u, k = ux >= 0 ? 1 : -1, q = [k * uy, -k * ux];
+    el("line", { x1: s[0], y1: s[1], x2: x[0], y2: x[1], stroke: col, "stroke-width": 0.016 * Z, "stroke-linecap": "round" }, g);
+    if (out && spare > 0.004)   // the part of the walk that is already outside the forest
+      el("line", { x1: x[0], y1: x[1], x2: e[0], y2: e[1], stroke: col, "stroke-opacity": 0.55, "stroke-width": 0.012 * Z, "stroke-dasharray": `${0.022 * Z} ${0.016 * Z}` }, g);
+    const h = 0.03 * Z, w = 0.024 * Z, tip = [e[0] + h * ux, e[1] + h * uy], bk = [e[0] - h / 2 * ux, e[1] - h / 2 * uy];
+    el("path", { d: `M${tip} L${bk[0] - w * uy},${bk[1] + w * ux} L${bk[0] + w * uy},${bk[1] - w * ux} Z`,
+                 fill: col, "fill-opacity": out && spare > 0.004 ? 0.6 : 1 }, g);
+    el("circle", { cx: s[0], cy: s[1], r: 0.022 * Z, fill: "#fff", stroke: C.ink, "stroke-width": 0.008 * Z }, g);
+    if (out) {
+      el("circle", { cx: x[0], cy: x[1], r: 0.04 * Z, fill: "none", stroke: C.escape, "stroke-width": 0.008 * Z }, g);
+      label(g, x[0] + 0.085 * Z * q[0], x[1] + (0.085 * q[1] + 0.016) * Z, "out!", C.escape, q);
     } else {
-      ({ s, th } = F.closest(th));
-      msg.textContent = `There isn't one. No straight line longer than the ${F.longestName} fits inside a ${F.noun}, ` +
-        `so this walk always reaches the edge. The closest call is starting right at the edge and walking along the ${F.longestName}.`;
+      label(g, e[0] + 0.07 * Z * q[0], e[1] + (0.07 * q[1] + 0.016) * Z, "still lost", C.fail, q);
     }
-    walk();
-  };
-
-  // ---- length controls
-  presets.innerHTML = F.presets.map(([name, v]) => `<button data-v="${v}">${name}</button>`).join("");
-  lenI.min = (0.2 * F.longest).toFixed(2); lenI.max = (1.2 * F.longest).toFixed(2);
-  function setLen(v, fromPreset) {
-    stop(); L = +v; lenI.value = L; $("len-o").textContent = L.toFixed(2) + " km";
-    presets.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", Math.abs(+b.dataset.v - L) < 0.005));
-    trails.innerHTML = ""; tries = escapes = 0; showTally(); msg.textContent = "";
-    if (fromPreset) { s = [0, 0]; walk(); } else { drawLive(L); setVerdict(outcome()); }
+    P.verdict.className = "verdict " + (out ? "ok" : "no");
+    P.verdict.textContent = out ? (spare > 0.004 ? `Gets out, with ${spare.toFixed(2)} km to spare` : "Gets out, only just: it ends on the edge")
+                                : `Still lost, ${F.gap(e).toFixed(2)} km from the edge`;
   }
-  lenI.oninput = () => setLen(lenI.value);
-  presets.addEventListener("click", e => { if (e.target.dataset.v) setLen(e.target.dataset.v, true); });
 
-  // ---- dragging the start or the heading
-  const toSvg = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
-  svg.addEventListener("pointerdown", e => {
-    const k = e.target.dataset && e.target.dataset.drag; if (!k) return;
-    stop(); if (tries) addTrail(); drag = k; msg.textContent = "";
-    svg.setPointerCapture(e.pointerId); e.preventDefault();
-  });
-  svg.addEventListener("pointermove", e => {
-    if (!drag) return;
-    const q = toSvg(e);
-    if (drag === "start") s = F.clamp(q); else th = Math.atan2(q[1] - s[1], q[0] - s[0]);
-    drawLive(L); setVerdict(outcome());
-  });
-  const release = () => { if (!drag) return; drag = null; tries++; if (outcome().out) escapes++; showTally(); };
-  svg.addEventListener("pointerup", release); svg.addEventListener("pointercancel", release);
+  let clock = 0, last = null, visible = false, raf = null;
+  let drag = null, back = null, cur = pose(0);          // drag: {id, grab}; back: {from, t0}
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const angle = u => Math.atan2(u[1], u[0]);
+  const show = q => { cur = q; panels.forEach(P => draw(P, q)); };
+  function frame(now) {
+    const dt = last == null ? 0 : Math.min(0.25, (now - last) / 1000); last = now;
+    if (!drag) {
+      if (!reduce) clock += dt;
+      let q = reduce ? cur : pose(clock % TOTAL);
+      if (back) {                                       // glide from where the reader let go back into the loop
+        const f = Math.min(1, (now - back.t0) / 700), e = ease(f), A = back.from;
+        let da = angle(q.u) - angle(A.u); da = Math.atan2(Math.sin(da), Math.cos(da));
+        const th = angle(A.u) + da * e;
+        q = { s: [A.s[0] + (q.s[0] - A.s[0]) * e, A.s[1] + (q.s[1] - A.s[1]) * e], u: [Math.cos(th), Math.sin(th)] };
+        if (f >= 1) back = null;
+      }
+      if (!reduce || back) show(q);
+    }
+    raf = visible && (!reduce || back) ? requestAnimationFrame(frame) : null;
+  }
+  const kick = () => { if (!raf && visible) { last = null; raf = requestAnimationFrame(frame); } };
 
-  // ---- start: first preset from the centre, played when the figure scrolls into view
-  setLen(L); drawLive(0); setVerdict(outcome(), true); verdict.textContent = "Ready";
-  new IntersectionObserver((es, obs) => { if (es[0].isIntersecting) { obs.disconnect(); walk(); } }, { threshold: 0.6 }).observe(svg);
+  const toKm = (svg, e) => { const m = svg.getScreenCTM().inverse(); return [m.a * e.clientX + m.c * e.clientY + m.e, m.b * e.clientX + m.d * e.clientY + m.f]; };
+  const nearWalk = (P, x) => {                          // distance from x to the drawn walk, in km
+    const { s, u } = cur, t = Math.max(0, Math.min(P.L, (x[0] - s[0]) * u[0] + (x[1] - s[1]) * u[1]));
+    return Math.hypot(x[0] - s[0] - t * u[0], x[1] - s[1] - t * u[1]);
+  };
+  panels.forEach(P => {
+    const svg = P.svg;
+    svg.style.touchAction = "pan-y";
+    svg.addEventListener("pointermove", e => {
+      const x = toKm(svg, e);
+      if (drag && drag.id === e.pointerId) show({ s: F.clamp([x[0] - drag.grab[0], x[1] - drag.grab[1]]), u: cur.u });
+      else svg.style.cursor = nearWalk(P, x) < 0.06 * Z ? "grab" : "";
+    });
+    svg.addEventListener("pointerdown", e => {
+      const x = toKm(svg, e);
+      if (nearWalk(P, x) >= 0.06 * Z) return;
+      e.preventDefault();
+      drag = { id: e.pointerId, grab: [x[0] - cur.s[0], x[1] - cur.s[1]] }; back = null;
+      try { svg.setPointerCapture(e.pointerId); } catch (_) { /* keep dragging without capture */ }
+      svg.style.cursor = "grabbing";
+    });
+    const release = e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      drag = null; svg.style.cursor = "";
+      back = { from: cur, t0: performance.now() }; kick();
+    };
+    svg.addEventListener("pointerup", release);
+    svg.addEventListener("pointercancel", release);
+  });
+
+  show(reduce ? pose(times[cfg.closest]) : pose(0));    // no motion: the closest call, still draggable
+  new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; if (visible) kick(); }), { threshold: 0.35 }).observe(fig);
 });
 
 /* ============ V walks in a long rectangle ============ */

@@ -15,7 +15,7 @@ scripts:
   - Sidenote: <span class="sidenote">...</span> inside a paragraph.
   - Maths (KaTeX): $$w(P) \ge 1$$ inline, or on its own line for display.
   - Section numbers: ## <span class="num">01</span>Heading
-  - Interactive figure: {% raw %}{% include lost-in-forest/fig-walk.html id="rect" shape="rect 1.5 1" caption="..." %}{% endraw %}
+  - Sliding-walk figure: {% raw %}{% include lost-in-forest/fig-slide.html shape="rect" caption="..." %}{% endraw %}
 -->
 
 Imagine you wake up in the middle of a forest. There are trees in every direction, and they all look the same. There's no path, no sun to steer by, and no glimpse of the edge. You have **no idea where in the forest you are**, and **no idea which way you're facing**.
@@ -45,7 +45,7 @@ Start with the round forest, one kilometre across. Your first instinct is probab
 
 Let's try a guess: half a kilometre, the radius of the forest. If you happen to wake up right in the centre, that's just enough. Whichever way you're facing, half a kilometre takes you to the edge.
 
-{% include lost-in-forest/fig-circle-anim.html caption="<b>Figure 2.</b> A straight walk in a round forest one kilometre across, slid to different starting points and then turned at the very edge. When the walk reaches the edge it turns <span class='escape'>blue</span>, and the dashed part is the bit of the walk that is already outside the forest. When it ends among the trees it is <span class='fail'>red</span>. Left: the radius gets you out from the centre, but not from everywhere. Right: the diameter always reaches the edge. Even in the closest call, starting right at the edge and heading through the centre, it ends exactly on the far side. Turn it any other way and more of it sticks out." %}
+{% include lost-in-forest/fig-slide.html shape="circle" caption="<b>Figure 2.</b> A straight walk in a round forest one kilometre across, slid to different starting points and then turned at the very edge. When the walk reaches the edge it turns <span class='escape'>blue</span>, and the dashed part is the bit of the walk that is already outside the forest. When it ends among the trees it is <span class='fail'>red</span>. Left: the radius gets you out from the centre, but not from everywhere. Right: the diameter always reaches the edge. Even in the closest call, starting right at the edge and heading through the centre, it ends exactly on the far side. Turn it any other way and more of it sticks out." %}
 
 But you don't know that you're in the centre. The left of Figure 2 slides the same half-kilometre walk to other starting points. From some of them you still get out, but from others the walk runs out while you're still among the trees. A plan that only works sometimes isn't good enough.
 
@@ -59,7 +59,7 @@ Explain why bending never helps in a disk: a bent path of length L always fits s
 
 Now suppose the forest is a rectangle, 1 km wide and 1.5 km long. The same trick works. The longest straight line that fits inside a rectangle is its **diagonal**, about 1.8 km here. A straight walk a hair longer than the diagonal can't fit inside the forest anywhere, so it always gets you out.
 
-{% include lost-in-forest/fig-walk.html id="rect" shape="rect 1.5 1" caption="<b>Figure 3.</b> The same straight walk in a rectangular forest, 1 km by 1.5 km. Walking the length of the long side isn't enough: press <i>Find a start where it fails</i> and the walk is tucked along the diagonal. Switch to <i>Diagonal</i> and there's nowhere left to hide it." %}
+{% include lost-in-forest/fig-slide.html shape="rect" caption="<b>Figure 3.</b> The same straight walk in a rectangular forest, 1 km by 1.5 km, slid to different starting points and then turned in a corner. Left: walking the length of the long side gets you out from most starts, but not from a corner heading along the diagonal. Right: the diagonal always reaches the edge. Even in the closest call, starting in a corner and heading for the opposite one, it ends exactly on the far corner. Turn it any other way and more of it sticks out." %}
 
 ### A long rectangle
 

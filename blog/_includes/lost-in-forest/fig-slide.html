@@ -1,0 +1,24 @@
+<!-- Animation: the same straight walk, with two walk lengths, sliding and turning inside a forest.
+     Use in a post as:
+       include lost-in-forest/fig-slide.html shape="circle" caption="..."
+       include lost-in-forest/fig-slide.html shape="rect" caption="..."
+     Shapes, walk lengths and the animation path are set in assets/lost-in-forest/forest.js (SLIDES).
+     Readers can drag either walk; it glides back into the animation when let go. -->
+<figure class="wide circanim slidefig" data-shape="{{ include.shape }}">
+  <div class="panel">
+    <div class="ca-row">
+      <div class="ca-col">
+        <p class="ca-head"></p>
+        <svg role="img" aria-label="A shorter straight walk sliding around the forest: from some starts it reaches the edge, from others it ends inside"></svg>
+        <div class="verdict" data-role="verdict"></div>
+      </div>
+      <div class="ca-col">
+        <p class="ca-head"></p>
+        <svg role="img" aria-label="A longer straight walk sliding around the same forest: from every start it reaches the edge"></svg>
+        <div class="verdict" data-role="verdict"></div>
+      </div>
+    </div>
+    <p class="ca-hint">Drag either walk to try your own start.</p>
+  </div>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>

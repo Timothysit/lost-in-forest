@@ -159,6 +159,7 @@
 .explainer .circanim .ca-head { font-family: var(--sans); font-size: .85rem; color: var(--ink); margin: 0 0 .3rem; }
 .explainer .circanim .ca-head span { color: var(--ink-2); }
 .explainer .circanim .verdict { display: inline-block; margin-top: .3rem; min-width: 15rem; }
+.explainer .circanim .ca-hint { font-family: var(--sans); font-size: .72rem; color: var(--ink-2); text-align: center; margin: .5rem 0 0; }
 .explainer .circanim .ca-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .6rem;
                                 font-family: var(--sans); font-size: .78rem; color: var(--ink-2); }
 @media (max-width: 560px) { .explainer .circanim .ca-row { grid-template-columns: 1fr; } }
