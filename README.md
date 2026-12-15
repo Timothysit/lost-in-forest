@@ -14,11 +14,7 @@ Tim (2026-12-13)
 
 ## Which forests have been solved?
 
-You are lost in a forest whose shape you know, but you don't know where you are or which way you are facing. What is the shortest walk that is guaranteed to get you out? (Bellman, 1956.) The answer is known for only a handful of shapes:
-
 ![Which forest shapes have a known shortest escape walk: solved before, solved in this work, and still open](assets/solved_shapes.svg)
-
-Blue lines are the escape walks, each drawn where it fits most tightly in its forest. Shapes are not to a common scale. The walks for the 50° isosceles triangle and the golden gnomon were computed numerically. The precise conditions for "thin" and "long" are in the [paper](paper/main.pdf).
 
 ## Status
 

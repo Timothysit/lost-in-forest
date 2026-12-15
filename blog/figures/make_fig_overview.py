@@ -160,41 +160,44 @@ def _resolve(svg):
 
 
 def readme_svg():
-    CW, GAP, PADX = 168, 12, 16
-    ncol = max(len(c) for _, _, c in GROUPS)
-    W = PADX * 2 + ncol * CW + (ncol - 1) * GAP
-    out, y = [], 10
+    """Three cards per row and large text, so it stays readable at GitHub's README width (~830 px)."""
+    NCOL, CW, GAP, PADX, TS = 3, 262, 14, 2, 1.5         # TS: thumbnail scale (thumbnails are 140 x 84)
+    W = PADX * 2 + NCOL * CW + (NCOL - 1) * GAP
+    TW, TH = 140 * TS, 84 * TS
+    out, y = [], 4
     for status, title, cards in GROUPS:
         out.append(f'<text x="{PADX}" y="{y + 20}" class="gt" fill="{HEAD[status]}">{_html.escape(title.upper())}</text>')
-        y += 32
-        texts = [(_tw.wrap(_plain(n), 22)[:3], _tw.wrap(_plain(a), 28)[:3], _tw.wrap(_plain(w), 30)[:3] if w else [])
+        y += 34
+        texts = [(_tw.wrap(_plain(n), 27)[:3], _tw.wrap(_plain(a), 32)[:3], _tw.wrap(_plain(w), 38)[:3] if w else [])
                  for _, n, a, w in cards]
-        CHg = max(8 + 84 + 18 + 15 * len(a) + 2 + 13 * len(b) + (2 + 12 * len(c) if c else 0) for a, b, c in texts) + 4
-        for i, ((key, *_), (nl, al, wl)) in enumerate(zip(cards, texts)):
-            x = PADX + i * (CW + GAP)
-            out.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CHg}" rx="6" fill="#fff" stroke="#E3E1D8"/>')
-            th = thumb(key, status).replace('<svg viewBox="0 0 140 84" aria-hidden="true">', "").replace("</svg>", "")
-            th = th.replace('class="ov-path" pathLength="1"', 'stroke="#1F6FB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"')
-            out.append(f'<g transform="translate({x + (CW - 140) / 2},{y + 8})">{_resolve(th)}</g>')
-            ty = y + 8 + 84 + 18
-            for line in nl:
-                out.append(f'<text x="{x + 10}" y="{ty}" class="nm">{_html.escape(line)}</text>'); ty += 15
-            ty += 2
-            for line in al:
-                out.append(f'<text x="{x + 10}" y="{ty}" class="an">{_html.escape(line)}</text>'); ty += 13
-            if wl:
-                ty += 2
-                for line in wl:
-                    out.append(f'<text x="{x + 10}" y="{ty}" class="wh">{_html.escape(line)}</text>'); ty += 12
-        y += CHg + 18
+        for r0 in range(0, len(cards), NCOL):
+            row = list(zip(cards, texts))[r0:r0 + NCOL]
+            CHr = max(10 + TH + 26 + 20 * len(a) + 4 + 18 * len(b) + (4 + 16 * len(c) if c else 0) for _, (a, b, c) in row) + 6
+            for i, ((key, *_), (nl, al, wl)) in enumerate(row):
+                x = PADX + i * (CW + GAP)
+                out.append(f'<rect x="{x}" y="{y}" width="{CW}" height="{CHr}" rx="8" fill="#fff" stroke="#D9D7CD"/>')
+                th = thumb(key, status).replace('<svg viewBox="0 0 140 84" aria-hidden="true">', "").replace("</svg>", "")
+                th = th.replace('class="ov-path" pathLength="1"', 'stroke="#1F6FB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"')
+                out.append(f'<g transform="translate({x + (CW - TW) / 2},{y + 10}) scale({TS})">{_resolve(th)}</g>')
+                ty = y + 10 + TH + 26
+                for line in nl:
+                    out.append(f'<text x="{x + 14}" y="{ty}" class="nm">{_html.escape(line)}</text>'); ty += 20
+                ty += 4
+                for line in al:
+                    out.append(f'<text x="{x + 14}" y="{ty}" class="an">{_html.escape(line)}</text>'); ty += 18
+                if wl:
+                    ty += 4
+                    for line in wl:
+                        out.append(f'<text x="{x + 14}" y="{ty}" class="wh">{_html.escape(line)}</text>'); ty += 16
+            y += CHr + GAP
+        y += 12
     H = y
     style = ('<style>text{font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif}'
-             '.gt{font-size:12px;font-weight:700;letter-spacing:.08em}.nm{font-size:12.5px;font-weight:600;fill:#23241F}'
-             '.an{font-size:11px;fill:#23241F}.wh{font-size:10px;fill:#5E6058}</style>')
+             '.gt{font-size:15px;font-weight:700;letter-spacing:.08em}.nm{font-size:16px;font-weight:600;fill:#23241F}'
+             '.an{font-size:14px;fill:#23241F}.wh{font-size:12.5px;fill:#5E6058}</style>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{style}'
-           f'<rect width="{W}" height="{H}" fill="#FBFAF6"/>' + "".join(out) + "</svg>\n")
+           + "".join(out) + "</svg>\n")
     README_SVG.write_text(svg)
     print("wrote", README_SVG)
-
 
 readme_svg()
