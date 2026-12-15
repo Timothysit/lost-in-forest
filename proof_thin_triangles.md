@@ -1319,3 +1319,20 @@ value of τ, and a closed form for the gain. The same mechanism should apply pas
   measure has a further component or the family lacks a degree of freedom (C and a₀ move by 10⁻⁶–10⁻⁵ at the optimum).
 - **Resolution.** Two full optimisations give gains 6.85·10⁻⁶ and 6.69·10⁻⁶ (Nelder–Mead at this precision): the
   structure is reliable, digits below 10⁻⁷ are not. A closed form needs the optimality (KKT) conditions solved directly.
+
+*Step 2b: closed-form calibration ansatz — does not exist.* Ansatz: both arcs kept, a kink K at the start of the B-arc,
+measure = Zalgaller-type arcs (density 1) + gap atom μ (split f) + one atom m* at θ*. Exact tightness forces:
+1. Arcs: on each arc window the other two slots land on an endpoint (B, resp. A), so F ≡ 1 there forces each arc to be
+   the unit circle about that endpoint.
+2. The state on the segment A → K is (0, fμ) + ∫ u over the A-arc; its x-component −sin n₁ equals sin φ_A − sin σ,
+   and with the A-arc ending at 180° − φ_A (tangent through B, a cos φ_A = 1) and the corner relation σ = 180° − ω,
+   μ = 2 cos ω (from the corner states), this gives n₁ = φ_A: the segment keeps Zalgaller's direction.
+3. The kink jump t(n₁) − t(τ) = m* u(θ*) forces θ* = (n₁ + τ)/2, m* = 2 sin((τ − n₁)/2); with n₁ = φ and θ* = β − φ
+   (the observed tight direction) this is τ = φ + 2d — consistent with block separation.
+4. But tightness at θ* fails: its slots are (K, B, B), so F(θ*) = K·u(θ*) = cos(τ − θ*) < 1 unless θ* = τ (no kink).
+   Equivalently K = u(τ) cannot lie on the segment from A with normal φ unless τ = φ.
+So no calibration of this type certifies a kinked curve with tight unit arcs. Numerically, the optimised kinked caliper
+escapes only after a uniform rescale by 1/cos(τ − θ*) ≈ 1 + 1.4·10⁻⁶, which leaves its arcs slack and unable to carry
+measure. **Conclusion:** the true optimum past the arc boundary is not a kinked caliper; its arcs must leave the unit
+circle near the kink (as the "shoulder" arcs of the golden-gnomon solution do) and its measure must change accordingly.
+The kinked caliper remains a certified-quality competitor (E < ζw by about d³/6), not the optimum.
