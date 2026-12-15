@@ -1336,3 +1336,21 @@ escapes only after a uniform rescale by 1/cos(τ − θ*) ≈ 1 + 1.4·10⁻⁶,
 measure. **Conclusion:** the true optimum past the arc boundary is not a kinked caliper; its arcs must leave the unit
 circle near the kink (as the "shoulder" arcs of the golden-gnomon solution do) and its measure must change accordingly.
 The kinked caliper remains a certified-quality competitor (E < ζw by about d³/6), not the optimum.
+
+## 17. Parallelograms: the disjunctive calibration does not extend [N, negative]
+
+(scripts/polygons/parallelogram_map.py, results/logs/parallelogram_map.log.) A parallelogram of minimum width 1 is
+S ∩ S₂, S its width strip and S₂ the strip between the slanted sides (slant θ, width h₂ = L sin θ ≥ 1). The two strips
+constrain independent translations, so a curve escapes iff at every rotation its width across S is ≥ 1 or its width
+across S₂ is ≥ h₂: the same disjunction as for trapezoids, with the leg triangle replaced by S₂.
+- Parallelograms with θ ∈ {40°, …, 80°}, L ∈ {1.2, …, 3.6} not already covered by Corollary G or G′ (Jones–Schaer):
+  the worst-case ledger over all switching sets is ≥ 1.079 for every one (atom on the strip; switching the atom is
+  worse), so the method certifies none.
+- Reason: as h₂ grows the S₂ option carries vectors of mass 1/h₂ → 0, so the worst case is "delete any subset of
+  Zalgaller's sources", whose ledger plateaus at 1.0789. For trapezoids the leg-triangle option carries vectors of
+  comparable size (H₁ close to 1), which is what kept the ledger inside the disc.
+- What would be needed: restricting the switching sets geometrically. A direction t can only be switched if the
+  path's width is < 1 across t and ≥ h₂ across t + θ, which a curve shorter than ζ rarely achieves. That is a new
+  calibration idea, not an extension of the current one.
+- (Trivial bound, for the record: if h₂ ≥ ζ then E = ζ, since a curve of length < ζ has width < ζ ≤ h₂ in every
+  direction; this is dominated by Corollary G′.) Kites have not been tried; they are expected to behave similarly.

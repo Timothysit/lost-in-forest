@@ -1,0 +1,33 @@
+theta 40 L 1.6 h2 1.028: worst ledger  atom on strip 1.1581  atom switched 2.0111  -> fails
+theta 40 L 2.0 h2 1.286: worst ledger  atom on strip 1.0807  atom switched 1.7012  -> fails
+theta 40 L 2.4 h2 1.543: worst ledger  atom on strip 1.0789  atom switched 1.4967  -> fails
+theta 40 L 2.8 h2 1.800: worst ledger  atom on strip 1.0789  atom switched 1.3521  -> fails
+theta 40 L 3.2 h2 2.057: worst ledger  atom on strip 1.0789  atom switched 1.2449  -> fails
+theta 40 L 3.6 h2 2.314: covered by Cor. G'
+theta 50 L 1.6 h2 1.226: worst ledger  atom on strip 1.1360  atom switched 1.8143  -> fails
+theta 50 L 2.0 h2 1.532: worst ledger  atom on strip 1.0789  atom switched 1.5531  -> fails
+theta 50 L 2.4 h2 1.839: worst ledger  atom on strip 1.0789  atom switched 1.3803  -> fails
+theta 50 L 2.8 h2 2.145: worst ledger  atom on strip 1.0789  atom switched 1.2579  -> fails
+theta 50 L 3.2 h2 2.451: covered by Cor. G'
+theta 50 L 3.6 h2 2.758: covered by Cor. G'
+theta 60 L 1.2 h2 1.039: worst ledger  atom on strip 1.2298  atom switched 2.0936  -> fails
+theta 60 L 1.6 h2 1.386: worst ledger  atom on strip 1.1387  atom switched 1.7035  -> fails
+theta 60 L 2.0 h2 1.732: worst ledger  atom on strip 1.1267  atom switched 1.4706  -> fails
+theta 60 L 2.4 h2 2.078: worst ledger  atom on strip 1.1188  atom switched 1.3161  -> fails
+theta 60 L 2.8 h2 2.425: covered by Cor. G'
+theta 60 L 3.2 h2 2.771: covered by Cor. G'
+theta 60 L 3.6 h2 3.118: covered by Cor. G'
+theta 70 L 1.2 h2 1.128: worst ledger  atom on strip 1.2651  atom switched 2.0019  -> fails
+theta 70 L 1.6 h2 1.504: worst ledger  atom on strip 1.1894  atom switched 1.6403  -> fails
+theta 70 L 2.0 h2 1.879: worst ledger  atom on strip 1.1505  atom switched 1.4239  -> fails
+theta 70 L 2.4 h2 2.255: worst ledger  atom on strip 1.1251  atom switched 1.2799  -> fails
+theta 70 L 2.8 h2 2.631: covered by Cor. G'
+theta 70 L 3.2 h2 3.007: covered by Cor. G'
+theta 70 L 3.6 h2 3.383: covered by Cor. G'
+theta 80 L 1.2 h2 1.182: worst ledger  atom on strip 1.2687  atom switched 1.9540  -> fails
+theta 80 L 1.6 h2 1.576: worst ledger  atom on strip 1.2015  atom switched 1.6075  -> fails
+theta 80 L 2.0 h2 1.970: worst ledger  atom on strip 1.1612  atom switched 1.3997  -> fails
+theta 80 L 2.4 h2 2.364: covered by Cor. G'
+theta 80 L 2.8 h2 2.757: covered by Cor. G'
+theta 80 L 3.2 h2 3.151: covered by Cor. G'
+theta 80 L 3.6 h2 3.545: covered by Cor. G'
