@@ -1219,10 +1219,10 @@ So past g* the tilted truncated caliper can be strictly shortened, exactly by th
 replaced by t₁: once g > 2t₁, the escape constraints that touch the arc's first normals have slack. **Theorem P's
 boundary is therefore sharp at the isosceles point g* too (numerically), and Gibbs's "phase 2 up to 30.8°" is not
 the truncated caliper beyond 29.62°:** a simple chord cut already shortens it by 10⁻⁶–10⁻⁵, which coarse numerics
-cannot distinguish, so the true optimum there is shorter by at least that much. **This isosceles statement (s > 2g*)
-remains numerical [N]:** Proposition S′ below proves the same mechanism rigorously along the boundary
-max(α, β) = 2t₁(s) for 2ψ ≤ s ≤ 2g*, but its Case 2 uses α < 2t₁, which fails on the isosceles ray past g*. The
-optimum past g* is open.
+cannot distinguish, so the true optimum there is shorter by at least that much. Proposition S′ below proves the
+mechanism along the boundary max(α, β) = 2t₁(s) for 2ψ ≤ s ≤ 2g* (its Case 2 uses α < 2t₁, which fails on the
+isosceles ray past g*); **the isosceles ray itself is proved for g*+0.01° ≤ g ≤ 30.8° by Proposition S″ (§15.8).**
+The optimum past g* is open.
 
 ### 15.7 Sharpness of Theorem P's boundary: Proposition S′ [A + C]
 
@@ -1272,6 +1272,35 @@ g*. The optimum past the boundary is not determined.
 controls repeated. The reviewer pointed out that §15.6 overstated S′ (it does not cover the isosceles ray s > 2g*);
 §15.6 now says so. Other edits: §15.5's sharpness bullet, the T′/T″ cross-references, the tightest T″ box, and a
 failure counter with nonzero exit in asym_cert.py.
+
+
+### 15.8 The isosceles ray past g*: Proposition S″ [C]
+
+**Proposition S″.** For every g with g* + 0.01° ≤ g ≤ 30.8° (g* = 29.6246°),
+  E(T(g, g)) ≤ L(2g)·w − 2(ε − 2 sin(ε/2))·w < L(2g)·w
+for an explicit ε = ε(g) > 0 (from 0.014° near the lower end to about 1.2° at 30.8°). So past g* the truncated caliper
+is not optimal anywhere on this range, which contains the part of Gibbs's reported "phase 2" (up to about 30.8°)
+beyond g*.
+
+*Proof.* Let Γ_ε be the truncated caliper of T(g, g) (15.1, with α = β = g) with chords cut at both arc ends: the
+B-arc piece of normals (t₁, t₁ + ε) and the A-arc piece of normals (180° − t₁ − ε, 180° − t₁) are replaced by their
+chords. Its length is L(2g) − 2(ε − 2 sin(ε/2)) (15.1's length identity holds for s ≥ 2ψ; r₁, r₂ > 0 are checked).
+It remains to show that Γ_ε escapes T(g, g): F(θ) ≥ 1 for all θ.
+- On the shortened arc windows [t₁ + ε, 90° − s] and [90° + s, 180° − t₁ − ε], F ≥ 1 identically, by the same triples
+  as in 15.2.
+- The three remaining intervals are [−90°, t₁ + ε], [90° − s, 90° + s], [180° − t₁ − ε, 270°]. Exact zeros of F − 1
+  sit at −90°, t₁ + ε (triple (u(t₁ + ε), B, B)), 90° ∓ s and 270°, and are factored out as in 15.2. At
+  180° − t₁ − ε there is no zero past g*: the second slot is then supported by T₁ (or the chord), not by A, giving
+  slack ≈ p tan t₁ sin(g − 2t₁).
+- **[C] Certificate (scripts/proof/phase2_ray_cert.py, results/logs/phase2_ray_cert.log).** Ball arithmetic on g-boxes
+  (0.005° wide on [29.6346°, 29.6746°], 0.05° on [29.6746°, 30.8°]), with ε = ½(g₀ − 2t₁(2g₀)) per box, rounded down
+  to a dyadic. All 82 boxes pass.
+- **Negative controls.** ε = 1.5(g − 2t₁) fails on every box tested; any cut (ε = 0.2°) at g = 29.0° and 29.4°,
+  inside Theorem P's region, fails, as Proposition S′'s analysis requires. □
+
+*Limit.* Within about 0.002° of g* both ε and the slack are too small for the certificate at 100 bits; the range
+(g*, g* + 0.01°) is not covered. Combined with Theorem P: on the isosceles line E = L(2g)w for ψ ≤ g ≤ g*, and
+E < L(2g)w for g* + 0.01° ≤ g ≤ 30.8°.
 
 ## 16. Past the arc boundary of Theorem A: the kinked caliper [N, exploratory]
 
