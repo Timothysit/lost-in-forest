@@ -43,7 +43,8 @@ with a new source measure, a new ledger analysis, and computer-certified finite 
 in interval arithmetic. Past the corner threshold we prove a second exact formula: with $s=\alpha+\beta$ and
 $2\sin t_1=\cos s$, if $s\ge2\psi$ and $\max(\alpha,\beta)\le2t_1$, then $E(T)=(\pi-2s-2t_1+2\sin s)\,w$, attained by
 a tilted truncated caliper, and the boundary $\max(\alpha,\beta)=2t_1$ is sharp. For isosceles triangles this proves
-Gibbs's truncated-caliper phase for base angles from $27.555^\circ$ to $29.62^\circ$. For general convex regions we
+Gibbs's truncated-caliper phase for base angles from $27.555^\circ$ to $29.62^\circ$, and we show that the truncated
+caliper is no longer optimal from $29.63^\circ$ to $30.8^\circ$, where Gibbs's numerics placed the end of that phase. For general convex regions we
 obtain a sufficient condition for $E(K)=\zeta w$, a criterion showing $E(K)<\zeta w$, and exact values $E(K)=\zeta w$
 for a two-parameter family of isosceles trapezoids, a three-parameter family of non-isosceles trapezoids and 19
 further trapezoids, by a disjunctive calibration and a witness-point argument.
@@ -125,9 +126,9 @@ $L=\zeta$, so Theorems~\ref{thm:A} and~\ref{thm:P} combine into one statement: i
 $\max(\alpha,\beta)\le2t_1(\max(s,2\psi))$ then $E(T)=L(\max(s,2\psi))\,w$ (Figure~\ref{fig:region}). For isosceles
 triangles $T(g,g)$ this proves the ``truncated caliper'' phase that Gibbs~\cite{gibbs} observed numerically, for
 $\psi\le g\le g^*=29.62^\circ$. The boundary $\max(\alpha,\beta)=2t_1$ is sharp (Proposition~\ref{prop:Ssharp}): just
-beyond it the caliper can be shortened. Gibbs reports the phase up to about $30.8^\circ$; numerically the same
-shortening already works on the isosceles line past $g^*$, by about $10^{-6}$, so beyond $g^*$ the optimum appears not
-to be the truncated caliper, although this case is not proved and the optimum there is open.
+beyond it the caliper can be shortened. Gibbs reports the phase up to about $30.8^\circ$, but on the isosceles line
+the caliper can already be shortened for $g^*+0.01^\circ\le g\le30.8^\circ$ (Proposition~\ref{prop:Sray}); the gain is
+of order $10^{-6}$--$10^{-5}$, below the resolution of earlier numerics. The optimum beyond $g^*$ is open.
 
 Three features may be of independent interest.
 \begin{itemize}
@@ -681,10 +682,26 @@ There the escape sum has slack independent of $\varepsilon$:
 So for small $\varepsilon$ the shortened curve still escapes.
 \end{proof}
 
-The proposition does not reach the isosceles line past $g^*$ ($s>2g^*$), where the second case fails. There, a
-numerical chord test gives the same picture: at $g=30.5^\circ$ a $2^\circ$ chord keeps escape and saves
-$3.5\times10^{-6}$. Beyond $g^*$, block separation fails and a different measure, or a different curve, would be
-needed.
+The proposition does not reach the isosceles line past $g^*$ ($s>2g^*$), where the second case fails. There a
+separate certificate applies.
+
+\begin{proposition}[Computer-certified]\label{prop:Sray}
+For $g^*+0.01^\circ\le g\le30.8^\circ$ there is $\varepsilon=\varepsilon(g)>0$ with
+$E(T(g,g))\le\big(L(2g)-2(\varepsilon-2\sin\tfrac\varepsilon2)\big)\,w<L(2g)\,w$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+Cut a chord of angle $\varepsilon$ off both ends of the truncated caliper. The cut curve still escapes. As in
+Proposition~\ref{prop:Pescape}, the exact zeros of $F-1$ are factored out; at the moved end of the arc about $A$
+there is no zero past $g^*$, because the second slot is then supported by the chord's end point, which gives slack of
+about $p\tan t_1\sin(g-2t_1)$. The certificate uses 82 boxes in $g$, with
+$\varepsilon=\tfrac12\big(g-2t_1(2g)\big)$ per box, ranging from $0.014^\circ$ to $1.2^\circ$. A cut that is too large
+fails, and so does any cut inside the region of Theorem~\ref{thm:P}, as it must. Within about $0.002^\circ$ of $g^*$
+the margins fall below the resolution of the arithmetic.
+\end{proof}
+
+So on the isosceles line, $E=\zeta w$ for $g\le\psi$, $E=L(2g)\,w$ for $\psi\le g\le g^*$, and $E<L(2g)\,w$ for
+$g^*+0.01^\circ\le g\le30.8^\circ$.
 
 
 %======================================================================
@@ -828,20 +845,42 @@ centre.
 \begin{enumerate}
 \item Extend Theorems~\ref{thm:Tp} and~\ref{thm:Tpp} to bases below $3$ and to tops further off centre, and prove
   Conjecture~\ref{conj:T}, or find the true criterion for $E(K)=\zeta w$ among trapezoids.
-\item Find the optimum just past the boundary of Theorem~\ref{thm:P} (Proposition~\ref{prop:Ssharp} only shows that
-  the truncated caliper is no longer optimal there), and prove the same for the isosceles line past $g^*$, where it
-  holds numerically. Past the arc boundary of Theorem~\ref{thm:A}, find the structure of the optimum; this regime is
-  invisible in the isosceles family.
+\item Find the optimum just past the boundary of Theorem~\ref{thm:P}; Propositions~\ref{prop:Ssharp}
+  and~\ref{prop:Sray} only show that the truncated caliper is no longer optimal there. Past the arc boundary of
+  Theorem~\ref{thm:A}, find the structure of the optimum; this regime is invisible in the isosceles family.
 \item Prove uniqueness of the minimiser in the open region. The equality analysis of the calibration points to it, but
   a rigorous proof needs the calibration for rectifiable curves, since the minimiser has arcs.
 \item Formalise the calibration itself (the angular ledger and Lemma~\ref{lem:migr}) in Lean.
 \end{enumerate}
+
+
+\subsection*{Limits of the method and open leads}
+Three attempts to go further did not succeed; we record what they show.
+\begin{itemize}
+\item \emph{Past the arc boundary of Theorem~\ref{thm:A}} ($\beta=2\varphi+d$). A ``kinked caliper'' beats $\zeta$ by
+  about $d^3/6$, four times the chord cut of Proposition~\ref{prop:S}. It replaces the tangent from $A$ and the start
+  of the arc about $B$ by one segment from $A$ to the arc point with normal close to $\beta-\varphi$. The saving
+  depends on $\beta$ alone. At its optimum the only new tight direction is $\beta-\varphi$, where block separation is
+  restored. But it cannot be calibrated: with tight unit arcs and an atom at the kink, the escape sum in that direction
+  is $\cos(\tau-\theta^*)<1$. A shoulder arc of radius $1-q$, which tightness in the overlap window suggests, fails for a
+  different reason: the measure's mass and the curve's length cannot both balance along it. So the optimum needs a
+  measure of non-unit density, or several atoms, near the start of that arc.
+\item \emph{Parallelograms.} A parallelogram of width $1$ is the intersection of two strips, so escape is again a
+  disjunction: width $\ge1$ across the first strip, or $\ge h_2$ across the second. The disjunctive calibration
+  certifies none of the parallelograms not already settled by Corollaries~\ref{cor:G} and~\ref{cor:Gp}: the worst
+  ledger is at least $1.079$, and switching a single source is already fatal for most sources. Numerically, short or
+  steep parallelograms have $E<\zeta$ (bent paths win), while longer ones show no improvement on $\zeta$. Proving
+  $E=\zeta$ for those needs a different kind of certificate.
+\item \emph{The isosceles line near $g^*$.} The interval $(g^*,g^*+0.01^\circ)$ is not covered by
+  Proposition~\ref{prop:Sray}.
+\end{itemize}
 
 \subsection*{Acknowledgements}
 The mathematics, code and Lean formalisation in this paper were developed largely by the AI system Claude
 (Claude Opus 5.5, Anthropic), working under the author's direction. The proof of Theorem~\ref{thm:A} received two
 independent reviews, and those of Theorems~\ref{thm:T}, \ref{thm:P}, \ref{thm:Tp} and~\ref{thm:Tpp} and
 Proposition~\ref{prop:Ssharp} one each, all by Gemini 4 Neon; their corrections were incorporated.
+Proposition~\ref{prop:Sray} has not yet been independently reviewed.
 
 %======================================================================
 \appendix
@@ -877,6 +916,8 @@ All code is in the accompanying repository.
   89\,min). Not in Lean.
 \item \textbf{Proposition~\ref{prop:Ssharp}}: \texttt{phase2\_sharp\_cert.py} (ball arithmetic, 214 boxes, under
   1\,s); the gain lemma is in Lean (\texttt{Sharpness.lean}).
+\item \textbf{Proposition~\ref{prop:Sray}}: \texttt{phase2\_ray\_cert.py} (ball arithmetic, 82 boxes in $g$, under
+  1\,s). Not in Lean.
 \item \textbf{Theorem~\ref{thm:P}}: \texttt{phase2\_escape\_cert.py} (Proposition~\ref{prop:Pescape}, ball arithmetic,
   218 boxes, under 1\,s) and \texttt{phase2\_fivepoint.py} (exact rationals, 57 cells). In Lean,
   \texttt{LIF.P.five\_point\_exclusion\_P\_angles} proves the five-point exclusion on the region from the defining

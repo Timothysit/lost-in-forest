@@ -24,7 +24,7 @@ The write-up is [paper/main.pdf](paper/main.pdf); the full working notes are in
 | | Work | Where |
 |---|---|---|
 | ✅ | **Main theorem**: a thin triangular forest is exactly as hard to escape as an endless corridor of the same width | [Paper](paper/main.pdf) |
-| ✅ | **Slightly fatter triangles**: once the triangle is a bit too fat for the corridor answer, the shortest escape path is a new curve that cuts the corridor path's corner; its exact length is found for a whole range of such triangles, and the edge of that range is proved to be exactly where the formula stops working (reviewed; key steps also checked in Lean) | [Paper](paper/main.pdf) §8 |
+| ✅ | **Slightly fatter triangles**: once the triangle is a bit too fat for the corridor answer, the shortest escape path is a new curve that cuts the corridor path's corner; its exact length is found for a whole range of such triangles, and the edge of that range is proved to be exactly where the formula stops working, including for symmetric triangles where earlier numerics had placed the edge further out (mostly reviewed; key steps also checked in Lean) | [Paper](paper/main.pdf) §8 |
 | ✅ | **Thin trapezoids**: the corridor answer also holds for whole families of trapezoid-shaped forests, symmetric and lopsided, and for 19 further shapes, most of which contain no suitable triangle (reviewed) | [Paper](paper/main.pdf) §9 |
 | ✅ | **Computer-checked steps** (Lean 4, interval arithmetic) | [lean/](lean/), [Paper](paper/main.pdf) App. A |
 | ✅ | **Novelty check** | [NOVELTY.md](NOVELTY.md) |
