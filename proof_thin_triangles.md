@@ -1354,3 +1354,16 @@ across S₂ is ≥ h₂: the same disjunction as for trapezoids, with the leg tr
   calibration idea, not an extension of the current one.
 - (Trivial bound, for the record: if h₂ ≥ ζ then E = ζ, since a curve of length < ζ has width < ζ ≤ h₂ in every
   direction; this is dominated by Corollary G′.) Kites have not been tried; they are expected to behave similarly.
+
+*Follow-up (restricted switching sets).*
+- **First-order obstruction** (θ = 60°, h₂ = 1.5): on the part of the walk where the strip-only state lies on the unit
+  circle (712 of 1198 positions), switching a single source pushes |R| outward for 262 of the 300 arc sources at some
+  position (35% of all source–position pairs). So a restriction of the switching sets would have to forbid switching
+  almost entirely for curves shorter than ζ, which is as hard as the theorem itself.
+- **Which parallelograms are candidates at all** (scripts/polygons/parallelogram_numerics.py, multistart polyline
+  optimisation, noise ~3·10⁻⁴; results/logs/parallelogram_numerics.log): short or steep ones have E clearly below ζ
+  ((θ, L) = (80°, 1.6): 2.038; (70°, 1.2): 1.856), as for Deng's thin rhombi; longer ones show no improvement on ζ
+  ((60°, 2.0), (40°, 2.4), (50°, 2.8): best 2.2788–2.2790). So E = ζ is plausible for the longer uncovered
+  parallelograms, but the disjunction "width ≥ 1 across S or ≥ h₂ across S₂" is genuinely non-convex and the
+  Zalgaller-measure calibration cannot certify it. A proof needs a different certificate (for instance a contact-order
+  case tree as in Keller's method, which however yields E ≥ ζ − δ rather than equality).
