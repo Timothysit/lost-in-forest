@@ -1,0 +1,4 @@
+T(10.0, 2phi+2.0): best gain -6.598306e-06 at rho 0.00000 (1 - q = 0.75543), tau - phi 2.01394, phi1 - phi +0.10609;  kinked (rho=0, tau = beta - phi) -6.531749e-06
+T(10.0, 2phi+3.0): best gain -2.155228e-05 at rho 0.00000 (1 - q = 0.75956), tau - phi 3.03007, phi1 - phi +0.22800;  kinked (rho=0, tau = beta - phi) -2.124433e-05
+T(5.0, 2phi+2.0): best gain -6.598306e-06 at rho 0.00000 (1 - q = 0.86507), tau - phi 2.01394, phi1 - phi +0.10609;  kinked (rho=0, tau = beta - phi) -6.531749e-06
+T(15.0, 2phi+2.0): best gain -6.598306e-06 at rho 0.00000 (1 - q = 0.66330), tau - phi 2.01394, phi1 - phi +0.10609;  kinked (rho=0, tau = beta - phi) -6.531749e-06

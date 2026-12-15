@@ -1304,3 +1304,18 @@ Zalgaller's curve. With A, the corner and the A-side arc also free (7 parameters
 
 *Not established.* Whether the kinked caliper (with A and the corner re-optimised) is the true optimum, the exact
 value of τ, and a closed form for the gain. The same mechanism should apply past Theorem P's boundary (§15.7).
+
+*Step 2 (dual structure; scripts/exploration/arcphase_dual.py, arcphase_smooth.py, arcphase_tight.py and logs).*
+- **SOCP duals are unusable at this scale.** Polishing a polyline of the optimum lowers its length by 4·10⁻⁴
+  (rotation sampling), 60 times the effect being studied, so its multipliers do not describe the exact optimum.
+- **The kink is genuine.** Replacing it by an arc of radius ρ tangent to the unit circle at τ: the optimum is ρ → 0
+  (gain unchanged), at α = 5°, 10°, 15° and d = 2°, 3°. The heuristic ρ = 1 − q is wrong.
+- **One new tight direction.** At the fully optimised kinked caliper (a, τ, C, a₀ free; d = 2°, α = 10°) the only
+  isolated tight direction outside the arcs and the gap is θ* = β − φ (18.618°), with slots (u(τ), B, B); its third
+  slot is exactly 180° − φ, the end of the A-arc. So the calibration measure gains an atom at β − φ, where block
+  separation is restored.
+- **Not yet consistent.** For an exactly tight ledger the jump at the kink, e_seg − t(τ), would have to point along
+  θ* (forcing the segment normal to be 2θ* − τ ≈ 18.5°), but the optimised segment has normal ≈ 16.7°. Either the
+  measure has a further component or the family lacks a degree of freedom (C and a₀ move by 10⁻⁶–10⁻⁵ at the optimum).
+- **Resolution.** Two full optimisations give gains 6.85·10⁻⁶ and 6.69·10⁻⁶ (Nelder–Mead at this precision): the
+  structure is reliable, digits below 10⁻⁷ are not. A closed form needs the optimality (KKT) conditions solved directly.

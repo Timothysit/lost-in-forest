@@ -1,0 +1,10 @@
+T(10.0, 2phi+2.0): kinked caliper optimum gain -6.847292e-06; a 1.04359011 (Zalg 1.04359011), tau - phi 2.10014 deg (beta - 2phi = 2.0), C (0.5217929, 0.9999985), a0 1.04359162
+  orientation check T(alpha,beta): margin ratio 0.99999805
+  orientation check T(beta,alpha): margin ratio 0.99940055
+  polished polyline (323 pts): length 2.27790631 (exact optimum 2.27828479)
+  SOCP value 2.27790631; trust duals max 7.2e-10
+  circuit lambda [0.48611 0.11889 0.39501]  normals (deg) [-90.     54.763 100.   ]
+  t in [   0.0000,    0.0500]  mass 3.353691  atom
+  t in [ 107.1500,  124.9000]  mass 0.665462  mean density 2.14203/rad
+  t in [ 235.1000,  249.5000]  mass 0.535426  mean density 2.12302/rad
+  t in [ 251.3500,  251.4000]  mass 0.131429  atom

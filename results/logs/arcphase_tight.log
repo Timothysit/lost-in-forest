@@ -1,0 +1,4 @@
+optimum gain -6.6880952e-06; a-a_Z +3.19e-07, tau-phi 2.09594, C-C_Z (+1.13e-05, -1.24e-06), a0-a_Z +1.62e-06
+isolated near-tight directions (F - 1 < 1e-6) outside the arc windows:
+     18.61813  F-1 +2.88e-12  slots: u(tau), B, B
+arc windows (deg): [(np.float64(18.7144), np.float64(34.8893)), (np.float64(145.1107), np.float64(163.3816))]  phi 16.6184
