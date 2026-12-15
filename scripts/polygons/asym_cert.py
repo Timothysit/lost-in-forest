@@ -158,7 +158,7 @@ if __name__ == "__main__":
                     u += du
                 l += dl
             b += db
-        t0 = time.time(); done = []; worst_nc = None
+        t0 = time.time(); done = []; worst_nc = None; failed = 0
         with Pool(4) as pool:
             while boxes:
                 res = pool.map(check, [(bx, h, K) for bx in boxes], chunksize=1)
@@ -167,11 +167,14 @@ if __name__ == "__main__":
                     if ok:
                         done.append(bx); worst_nc = nb if worst_nc is None else min(worst_nc, nb)
                     elif bx[1] - bx[0] <= minstep:
+                        failed += 1
                         print("FAILED box", [float(x) for x in bx], why, flush=True)
                     else:
                         boxes += [c for c in split(bx) if meets(c)]
                 print(f"certified {len(done)} boxes, {len(boxes)} to split ({time.time() - t0:.0f} s)", flush=True)
         print(f"done: {len(done)} boxes certified; worst NC bound {worst_nc:.4f} ({time.time() - t0:.0f} s)")
+        if failed:
+            print(f"NOT CERTIFIED: {failed} boxes failed at the minimum size"); sys.exit(1)
     if mode == "map":
         db, dl, du = Fr("0.1"), Fr("0.1"), Fr("0.05")
         boxes = []

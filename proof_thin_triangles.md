@@ -975,9 +975,8 @@ top is admissible there), **every isosceles trapezoid with b ≥ 3, 0.3 ≤ l �
   box at b = 2.4, l = 0.3 (bound 2.263 < ζ).
 
 Floating-point maps suggest the method also works for some b in [2.6, 3), with tops near 0.5 to 1.1; this is not
-certified. The asymmetric (three-parameter) family and Lean versions of the box certificates are not done; both would
-use the same box method (a 3-D grid in (b, l, x₁); exporting the exact non-convex certificates to Lean as for
-Theorem T), but neither has been attempted.
+certified. The asymmetric (three-parameter) family is Theorem T″ below. Lean versions of the box certificates are not
+done (they would export the exact non-convex certificates as for Theorem T).
 
 **Round-5 review (REVIEW_NOTES_5.md, Gemini 4 Neon):** R1–R5 all ✔, no errors; both box certificates, the 19-point
 certificate and the three negative controls were re-run and match the logs. Findings recorded here:
@@ -1008,14 +1007,15 @@ Per box, all exact or in ball arithmetic:
 - *Convex paths:* lemma_d_cert.py with b, l, x₁, x_r and b − l as independent arb balls, in either frame (one frame
   per trapezoid suffices, §13 round-3 note).
 Result: 2031 boxes (initial 0.1 × 0.1 × 0.05, split adaptively down to 0.0125), no failures; worst non-convex bound
-2.2800 > ζ = 2.27829; 89 min. Coverage: the initial grid covers the region, and a box is discarded only if no point of it
+2.2800 > ζ = 2.27829 (on the box [3.20, 3.25] × [0.30, 0.35] × [0, 0.025], order F, L′, L, M, R, R′, T; splitting
+it once gives ≥ 2.3153, so the small margin is relaxation slack — round-6 review); 89 min. Coverage: the initial grid covers the region, and a box is discarded only if no point of it
 satisfies the four inequalities (the test checks each inequality at the box's most favourable corner). □
 
 *Scope.* The region is chosen from a coarse map (results/logs/asym_map.log, asym_remap.log): with x₁ ≥ x_r, the convex
 ledger fails first, along x_r ≈ 0.75 and along a second edge in the (b, l, u) map; the non-convex certificate never
 binds. A control box just past x_r = 0.8 fails (ledger, cell G1); a box just past l + x_r = 1.7 still passes, so that
 edge is conservative and the true reach of the method is somewhat larger. For x₁ = x_r the conditions are those of
-Theorem T′ except near b = 3, l = 0.3 (T′ covers that corner).
+Theorem T′ except near b = 3, l = 0.3 and for 3.8 < b ≤ 3.9 (T′ covers both; Corollary G covers b ≥ 3.833).
 
 
 ## 14. Past the corner boundary: the truncated caliper and its candidate calibration [N]
@@ -1201,8 +1201,8 @@ where the A-window is [−90° + α, −t₁ − β] ∪ [−90° + s + α, α �
 - **Round-4 review (REVIEW_NOTES_4.md, Gemini 4 Neon):** all of R1–R8 ✔, no errors; both certificates re-run and the
   Lean axioms confirmed. Edits made in response: the explicit c ↔ Δ identity above (and `cut_len_eq` in Lean), the
   end of the q-piece in the window bullet, 2g* = 59.2491°, the 15.3 cross-reference, and the two remarks below.
-- **Sharpness is not claimed.** Theorem P gives a sufficient condition. Just outside max(α, β) = 2t₁(s) the ledger of
-  ν_s exceeds 1 but the curve still escapes, so whether E < L(s) there is not settled here.
+- **Sharpness.** Theorem P gives a sufficient condition. Its boundary max(α, β) = 2t₁(s) is sharp for 2ψ ≤ s ≤ 2g*:
+  just outside it E < L(s) (Proposition S′, §15.7).
 - The region ends at the isosceles point g* = 29.62°. Gibbs's phase 2 runs to about 30.8°; beyond g* block separation
   fails, and the ledger of ν_s exceeds 1 (by 1.0002 at g = 30°, §14), so a different measure would be needed there.
   **The range g* < g ≤ 30.8° remains open.**
@@ -1217,9 +1217,12 @@ to escape, and compare with L(2g):
   g − 2t₁ loses escape.
 So past g* the tilted truncated caliper can be strictly shortened, exactly by the mechanism of Proposition S with φ
 replaced by t₁: once g > 2t₁, the escape constraints that touch the arc's first normals have slack. **Theorem P's
-boundary is therefore sharp on the isosceles line (numerically), and Gibbs's "phase 2 up to 30.8°" is not the
-truncated caliper beyond 29.62°:** the true optimum there is a slightly different curve, shorter by about 10⁻⁶–10⁻⁵,
-which coarse numerics cannot distinguish. The rigorous version is Proposition S′ below; the optimum past g* is open.
+boundary is therefore sharp at the isosceles point g* too (numerically), and Gibbs's "phase 2 up to 30.8°" is not
+the truncated caliper beyond 29.62°:** a simple chord cut already shortens it by 10⁻⁶–10⁻⁵, which coarse numerics
+cannot distinguish, so the true optimum there is shorter by at least that much. **This isosceles statement (s > 2g*)
+remains numerical [N]:** Proposition S′ below proves the same mechanism rigorously along the boundary
+max(α, β) = 2t₁(s) for 2ψ ≤ s ≤ 2g*, but its Case 2 uses α < 2t₁, which fails on the isosceles ray past g*. The
+optimum past g* is open.
 
 ### 15.7 Sharpness of Theorem P's boundary: Proposition S′ [A + C]
 
@@ -1264,3 +1267,8 @@ the curve by 3.5·10⁻⁶.
 *What this does and does not show.* Theorem P's boundary max(α, β) = 2t₁ is sharp along its whole length
 (2ψ ≤ s ≤ 2g*). The other edges of Theorem P's region are s = 2ψ, where it meets Theorem A, and the isosceles endpoint
 g*. The optimum past the boundary is not determined.
+
+*Round-6 review (REVIEW_NOTES_6.md, Gemini 4 Neon):* S1–S6 and T1–T6 all ✔; phase2_sharp_cert.py re-run and the
+controls repeated. The reviewer pointed out that §15.6 overstated S′ (it does not cover the isosceles ray s > 2g*);
+§15.6 now says so. Other edits: §15.5's sharpness bullet, the T′/T″ cross-references, the tightest T″ box, and a
+failure counter with nonzero exit in asym_cert.py.
