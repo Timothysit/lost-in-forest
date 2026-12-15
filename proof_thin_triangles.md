@@ -1272,3 +1272,35 @@ g*. The optimum past the boundary is not determined.
 controls repeated. The reviewer pointed out that §15.6 overstated S′ (it does not cover the isosceles ray s > 2g*);
 §15.6 now says so. Other edits: §15.5's sharpness bullet, the T′/T″ cross-references, the tightest T″ box, and a
 failure counter with nonzero exit in asym_cert.py.
+
+## 16. Past the arc boundary of Theorem A: the kinked caliper [N, exploratory]
+
+Step 1 of the programme "next exact regime" (scripts/exploration/arcphase_family.py, arcphase_scan.py,
+arcphase_collinear.py; results/logs/arcphase_scan.log, arcphase_collinear.log).
+
+*Method.* Triangles T(α, β) with β = 2φ + d just past Theorem A's arc boundary (α + β ≤ 2ψ). Curves are evaluated
+exactly: support functions of points and arcs in closed form, the escape minimum on a 2·10⁵-point grid refined by
+1-D minimisation. Checks: Zalgaller's curve gives ζ to 10⁻¹⁰, and Proposition S's chord cuts save exactly
+ε − 2 sin(ε/2).
+
+*Family.* A → V → (straight) → point u(τ) of the unit circle about B → arc about B over [τ, 90° − 2ψ] → rest of
+Zalgaller's curve. With A, the corner and the A-side arc also free (7 parameters) the gain at d = 2°, α = 10° is
+6.78·10⁻⁶; with them fixed (V, τ free) it is 6.60·10⁻⁶; so these other parameters matter at the 1% level only.
+
+*Findings.*
+- **The gain depends on β only** (identical at α = 5°, 10°, 15°): the change is local to the start of the B-arc.
+- **Gain ≈ d³/6** (d = β − 2φ, radians): 8.9·10⁻⁸, 8.5·10⁻⁷, 6.6·10⁻⁶, 2.2·10⁻⁵ at d = 0.5°, 1°, 2°, 3°, against
+  d³/6 = 1.1·10⁻⁷, 8.9·10⁻⁷, 7.1·10⁻⁶, 2.4·10⁻⁵. Four times the best chord cut (d³/24).
+- **The arc now starts at τ ≈ β − φ** (τ − φ = d + 0.004° to 0.03°). This is exactly the value at which the ledger's
+  block separation is restored: the B-window (leg images of the B-arc) starts at 180° + τ − β ≥ 180° − φ iff
+  τ ≥ β − φ.
+- **The optimal V lies on the straight segment from A to u(τ)**: sliding V along it changes neither the length nor the
+  escape minimum. So the optimum in this family is the **kinked caliper**: the end tangent A → u(φ) and the B-arc
+  piece [φ, τ] are replaced by the single segment A → u(τ), with a kink at u(τ). With τ fixed at β − φ the gain is
+  6.53·10⁻⁶ (vs 6.60·10⁻⁶ with τ free).
+- The escape condition's tight set for the kinked caliper (τ = β − φ) is the two arc windows and the gap atom only;
+  no new direction becomes tight. So the calibration of a kinked caliper would need a different measure near the kink:
+  that is step 2.
+
+*Not established.* Whether the kinked caliper (with A and the corner re-optimised) is the true optimum, the exact
+value of τ, and a closed form for the gain. The same mechanism should apply past Theorem P's boundary (§15.7).

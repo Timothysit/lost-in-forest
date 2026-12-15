@@ -1,0 +1,6 @@
+alpha  10.0 beta-2phi  0.5: gain -8.8543e-08  (d^3/6 = 1.108e-07, chord max -2.769e-08)  tau-phi 0.5086  |V| 0.999964  normal(A->V) 16.6258 (phi 16.6184)
+alpha  10.0 beta-2phi  1.0: gain -8.5395e-07  (d^3/6 = 8.861e-07, chord max -2.215e-07)  tau-phi 1.0036  |V| 0.999864  normal(A->V) 16.6462 (phi 16.6184)
+alpha  10.0 beta-2phi  2.0: gain -6.5983e-06  (d^3/6 = 7.089e-06, chord max -1.772e-06)  tau-phi 2.0139  |V| 0.999449  normal(A->V) 16.7245 (phi 16.6184)
+alpha  10.0 beta-2phi  3.0: gain -2.1552e-05  (d^3/6 = 2.392e-05, chord max -5.981e-06)  tau-phi 3.0301  |V| 0.998806  normal(A->V) 16.8464 (phi 16.6184)
+alpha   5.0 beta-2phi  2.0: gain -6.5983e-06  (d^3/6 = 7.089e-06, chord max -1.772e-06)  tau-phi 2.0139  |V| 0.999449  normal(A->V) 16.7245 (phi 16.6184)
+alpha  15.0 beta-2phi  2.0: gain -6.5983e-06  (d^3/6 = 7.089e-06, chord max -1.772e-06)  tau-phi 2.0139  |V| 0.999449  normal(A->V) 16.7245 (phi 16.6184)
