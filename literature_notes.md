@@ -67,3 +67,21 @@ base angles a, b this reduces to one support-function inequality:
 ## Sociology
 Almost all of this was produced Jun–Nov 2026 with heavy AI assistance (Claude, GPT, Lean). The area is moving
 fast, so expect overlap within weeks.
+
+## Search for new ideas (2026-12-15)
+- Deng, "Promotion and Extension of General Escape-Covering Duality Relationship", arXiv 2611.00569: general
+  escape/cover duality; its finite complete test family (Thms 3.1, 3.5) is translation-only (our per-rotation escape
+  criterion); rotations are discretised, giving E >= zeta - delta type bounds, not equality.
+- Deng, "Closed escape path of smallest diameter in forest", arXiv 2609.32931: diameter analogue, dual to Lebesgue's
+  covering problem; certified bounds via TSPN / mixed-integer SOCP.
+- Ognissanti, "Unit arcs with prescribed chord", arXiv 2612.07404: worm problem split by chord t; monotonicity
+  H(t)/(1+t)^2 down, H(t)/(1-t)^2 up. Analogue: chord-parametrised escape length E(K, t) (our Lemma L is one case).
+- Khandhawit, "Minimum-area convex hulls of three objects and Moser's worm problem", arXiv 2612.00211: exact results by
+  reducing to angular minimisation via widths and mixed area, then supporting-line equality conditions (no measures).
+- Panraksa–Wetzel–Wichiramala (2007): covering all n-segment unit arcs does not imply covering all arcs (Gerriets–Poole
+  question); witness-point/finite-chain arguments can only work with slack.
+- Jung–Yoon–Ahn–Tokuyama, arXiv 2211.14807: covers under translation + discrete rotations (side topic).
+- No exact escape or arc-cover results for parallelograms found.
+Ideas: (1) certified lower bound E >= zeta - delta (Keller/Deng style) + stability near zeta + strict local optimality
+of Zalgaller's curve => E = zeta for long parallelograms; (2) strip problem with an exception window; (3) E(K, t);
+(4) width/mixed-area reformulation of the parallelogram disjunction.
