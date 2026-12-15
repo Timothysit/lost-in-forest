@@ -1,0 +1,25 @@
+<!-- Interactive figure: one walker following a straight walk in a forest of a given shape.
+     Use in a post as:
+       include lost-in-forest/fig-walk.html id="circle" shape="circle" caption="..."
+       include lost-in-forest/fig-walk.html id="rect" shape="rect 1.5 1" caption="..."
+     shape is "circle" (diameter 1) or "rect LONG SHORT" (in km). id must be unique on the page. -->
+<figure class="wide walkfig" data-shape="{{ include.shape }}" id="walk-{{ include.id }}">
+  <div class="panel">
+    <div class="controls">
+      <span class="seg" data-role="presets"></span>
+      <label>walk length <input type="range" data-role="len" step="0.01"><output data-role="len-o"></output></label>
+      <button class="act" data-role="tour">Try other starts</button>
+      <button class="act ghost" data-role="worst">Find a start where it fails</button>
+    </div>
+    <div class="row row-circle">
+      <svg data-role="svg" role="img" aria-label="Forest with one walker following a straight path"></svg>
+      <div class="c-side">
+        <div class="verdict" data-role="verdict"></div>
+        <p class="c-msg" data-role="msg"></p>
+        <p class="tally"><span data-role="tally"></span> <span data-role="tally-l"></span></p>
+        <p class="c-hint">Drag the dot to move the start. Drag the arrowhead to turn.</p>
+      </div>
+    </div>
+  </div>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>

@@ -4,17 +4,18 @@
     <div class="controls">
       <label>total length <input type="range" id="s-len" min="1.6" max="3.2" step="0.01" value="2.0"><output id="s-len-o"></output></label>
       <label>V angle <input type="range" id="s-apex" min="20" max="160" step="1" value="60"><output id="s-apex-o"></output></label>
-      <label>orientation <input type="range" id="s-rot" min="0" max="180" step="1" value="0"><output id="s-rot-o"></output></label>
+      <label>facing <input type="range" id="s-rot" min="0" max="180" step="1" value="0"><output id="s-rot-o"></output></label>
       <span class="verdict" id="s-verdict"></span>
     </div>
     <div class="row">
-      <svg id="s-strip" viewBox="0 0 360 230" role="img" aria-label="V-shaped path inside a strip of width 1"></svg>
+      <svg id="s-strip" viewBox="0 0 360 230" role="img" aria-label="V-shaped walk inside a rectangle 1 km wide and 4 km long"></svg>
       <div class="rel">
-        <svg id="s-chart" viewBox="0 0 360 230" role="img" aria-label="Span of the path across the strip versus orientation"></svg>
+        <svg id="s-chart" viewBox="0 0 360 230" role="img" aria-label="How far the V reaches across the forest, for each direction you might be facing"></svg>
         <div class="tip" id="s-tip"></div>
       </div>
     </div>
   </div>
-  <figcaption>{% if include.caption %}{{ include.caption }}{% else %}<b>Figure 2.</b> Left: the V placed against the lower edge at the chosen orientation. Right: how far the V spans across the strip at every orientation.
-    The path is a guaranteed escape only if the curve never dips below the dashed line. Hover or drag on the chart to rotate the V.{% endif %}</figcaption>
+  <figcaption>{% if include.caption %}{{ include.caption }}{% else %}<b>Figure 4.</b> Left: a V-shaped walk in a forest 1 km wide and 4 km long, placed against the lower edge.
+    Right: how far the V reaches across the forest, for every direction you might have been facing. Wherever the curve dips below the dashed line,
+    the V fits between the two long edges, and you can stay lost. Hover or drag on the chart to turn the V.{% endif %}</figcaption>
 </figure>

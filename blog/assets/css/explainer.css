@@ -109,3 +109,74 @@
 
 /* ---------- references (last ordered list after a "References" heading) ---------- */
 .explainer ol.refs { font-family: var(--sans); font-size: .74rem; color: var(--ink-2); padding-left: 1.2rem; }
+
+/* ---------- opening figure (fig-lost): wide first-person view + small map ---------- */
+.explainer .row-pov { grid-template-columns: 2.3fr 1fr; align-items: start; }
+@media (max-width: 720px) { .explainer .row-pov { grid-template-columns: 1fr; } }
+.explainer .panel-label { font-family: var(--sans); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+                          font-weight: 700; color: var(--edge); margin-bottom: .45rem; }
+
+/* ---------- round-forest figure (fig-circle) ---------- */
+.explainer .row-circle { grid-template-columns: 1.35fr 1fr; }
+@media (max-width: 720px) { .explainer .row-circle { grid-template-columns: 1fr; } }
+.explainer .c-side { font-family: var(--sans); }
+.explainer .c-side .verdict { display: inline-block; margin: 0; font-size: .9rem; padding: .3rem .7rem; }
+.explainer .verdict.wait { color: var(--ink-2); background: #EEEDE6; }
+.explainer .c-msg { font-size: .8rem; line-height: 1.5; color: var(--ink); margin: .8rem 0; min-height: 3em; }
+.explainer .c-hint { font-size: .7rem; color: var(--ink-2); margin-top: 1.2rem; }
+.explainer button.act.ghost { background: #fff; color: var(--ink); }
+.explainer .row-circle svg { max-height: 330px; }
+.explainer .row-circle { align-items: center; }
+.explainer { --rc-diag: #B5762E; }   /* diagonal walk in the rectangle comparison figure */
+
+/* ---------- overview of solved / new / open shapes (fig-overview) ---------- */
+.explainer .ov-group { margin: 0 0 1.4rem; }
+.explainer .ov-title { font-family: var(--sans); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+                       font-weight: 700; margin-bottom: .5rem; }
+.explainer .ov-known .ov-title { color: var(--edge); }
+.explainer .ov-new .ov-title { color: var(--escape); }
+.explainer .ov-open .ov-title { color: #8A8C82; }
+.explainer .ov-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.2rem, 1fr)); gap: .7rem; }
+.explainer .ov-card { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .5rem .6rem .6rem;
+                      font-family: var(--sans); }
+.explainer .ov-new .ov-card { border-color: #B9D3EA; background: #F5F9FD; }
+.explainer .ov-card svg { margin-bottom: .3rem; }
+.explainer .ov-name { font-size: .74rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.explainer .ov-ans { font-size: .7rem; color: var(--ink-2); line-height: 1.4; margin-top: .2rem; }
+.explainer .ov-who { font-size: .64rem; color: #8A8C82; margin-top: .3rem; font-style: italic; }
+.explainer .ov-hint { font-weight: 400; letter-spacing: 0; text-transform: none; color: #8A8C82; margin-left: .7rem; font-size: .72rem; }
+.explainer .ov-click { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.explainer .ov-click:hover, .explainer .ov-click:focus-visible { border-color: var(--ink-2); box-shadow: 0 1px 4px rgba(0,0,0,.08); outline: none; }
+.explainer .ov-path { stroke: var(--escape); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+                      stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset .9s ease, opacity .15s; }
+.explainer .ov-new .ov-path { stroke: #0F4C81; }
+.explainer .ov-click.show .ov-path { stroke-dashoffset: 0; opacity: 1; }
+
+/* ---------- radius vs diameter animation ---------- */
+.explainer .circanim .ca-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.explainer .circanim .ca-col { text-align: center; }
+.explainer .circanim svg { width: 100%; max-height: 320px; display: block; }
+.explainer .circanim .ca-head { font-family: var(--sans); font-size: .85rem; color: var(--ink); margin: 0 0 .3rem; }
+.explainer .circanim .ca-head span { color: var(--ink-2); }
+.explainer .circanim .verdict { display: inline-block; margin-top: .3rem; min-width: 15rem; }
+.explainer .circanim .ca-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .6rem;
+                                font-family: var(--sans); font-size: .78rem; color: var(--ink-2); }
+@media (max-width: 560px) { .explainer .circanim .ca-row { grid-template-columns: 1fr; } }
+
+/* ---------- real forests ---------- */
+.explainer .worldfig .wf-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .8rem; }
+.explainer .worldfig .wf-card { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: .5rem .6rem .6rem; }
+.explainer .worldfig svg { width: 100%; display: block; }
+.explainer .worldfig .wf-forest { fill: var(--forest); stroke: var(--edge); stroke-width: 1; stroke-linejoin: round; }
+.explainer .worldfig .wf-disc { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.explainer .worldfig .wf-diam { stroke: var(--escape); stroke-width: 1.6; stroke-linecap: round; }
+.explainer .worldfig .wf-bar { stroke: var(--ink); stroke-width: 1.5; }
+.explainer .worldfig svg text { font-size: 9px; }
+.explainer .worldfig .wf-name { font-family: var(--serif); font-weight: 600; font-size: .95rem; margin-top: .2rem; }
+.explainer .worldfig .wf-name span { font-family: var(--sans); font-weight: 400; font-size: .7rem; color: var(--ink-2); margin-left: .2rem; }
+.explainer .worldfig .wf-ans { font-family: var(--sans); font-size: .78rem; color: var(--ink); margin-top: .15rem; }
+.explainer .worldfig .wf-who { font-family: var(--sans); font-size: .68rem; color: var(--ink-2); margin-top: .15rem; }
+.explainer .worldfig .wf-legend { font-family: var(--sans); font-size: .72rem; color: var(--ink-2); margin-bottom: .6rem; }
+.explainer .worldfig .wf-k { display: inline-block; width: 1.4rem; height: 0; vertical-align: middle; margin-right: .2rem; }
+.explainer .worldfig .wf-k.disc { border-top: 1.5px dashed var(--ink-2); }
+.explainer .worldfig .wf-k.diam { border-top: 2px solid var(--escape); }

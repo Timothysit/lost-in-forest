@@ -1,0 +1,21 @@
+<!-- Animation: a straight walk of fixed length slides to different starts in a round forest.
+     Left: a radius-long walk. Right: a diameter-long walk. Plays by itself when scrolled into view.
+     Script: assets/lost-in-forest/forest.js ("Radius vs diameter"). -->
+<figure class="wide circanim" id="circanim">
+  <div class="panel">
+    <div class="ca-row">
+      <div class="ca-col" data-len="0.5">
+        <p class="ca-head">Walk <b>0.5 km</b> <span>(the radius)</span></p>
+        <svg role="img" aria-label="A half-kilometre straight walk sliding around a round forest: from some starts it reaches the edge, from others it ends inside"></svg>
+        <div class="verdict" data-role="verdict"></div>
+      </div>
+      <div class="ca-col" data-len="1">
+        <p class="ca-head">Walk <b>1 km</b> <span>(the diameter)</span></p>
+        <svg role="img" aria-label="A one-kilometre straight walk sliding around the same forest: from every start it sticks out past the edge"></svg>
+        <div class="verdict" data-role="verdict"></div>
+      </div>
+    </div>
+    <div class="ca-foot"><span class="ca-step" data-role="step"></span><button class="act ghost" data-role="play">Pause</button></div>
+  </div>
+  <figcaption>{{ include.caption }}</figcaption>
+</figure>

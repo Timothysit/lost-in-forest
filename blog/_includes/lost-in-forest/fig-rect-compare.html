@@ -1,0 +1,21 @@
+<!-- Interactive figure: diagonal vs equilateral V as the rectangle gets longer.
+     Use in a post as: include lost-in-forest/fig-rect-compare.html (optional caption="...") -->
+<figure class="wide">
+  <div class="panel">
+    <div class="controls">
+      <label>length of the forest <input type="range" id="rc-len" min="1.2" max="4" step="0.01" value="1.5"><output id="rc-len-o"></output></label>
+      <span class="verdict ok" id="rc-verdict"></span>
+    </div>
+    <div class="row">
+      <svg id="rc-rect" viewBox="0 0 360 230" role="img" aria-label="A rectangular forest 1 km wide with the diagonal walk and the V walk drawn to scale"></svg>
+      <div class="rel">
+        <svg id="rc-chart" viewBox="0 0 360 230" role="img" aria-label="Length of the diagonal walk and of the V walk against the length of the forest"></svg>
+        <div class="tip" id="rc-tip"></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>{% if include.caption %}{{ include.caption }}{% else %}<b>Figure 5.</b> Two walks that always get you out of a forest 1 km wide:
+    the <span style="color:var(--rc-diag)">diagonal</span>, which grows as the forest gets longer, and the
+    <span class="escape">V</span> with 60° between its arms, which is 2.31 km whatever the length.
+    The V is just wide enough that it can never fit between the two long edges. Drag the slider, or hover on the chart.{% endif %}</figcaption>
+</figure>
