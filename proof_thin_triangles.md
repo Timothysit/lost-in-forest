@@ -1008,7 +1008,7 @@ Per box, all exact or in ball arithmetic:
 - *Convex paths:* lemma_d_cert.py with b, l, x₁, x_r and b − l as independent arb balls, in either frame (one frame
   per trapezoid suffices, §13 round-3 note).
 Result: 2031 boxes (initial 0.1 × 0.1 × 0.05, split adaptively down to 0.0125), no failures; worst non-convex bound
-2.2800 > ζ = 2.27829; 89 min. Coverage: the initial grid covers R″, and a box is discarded only if no point of it
+2.2800 > ζ = 2.27829; 89 min. Coverage: the initial grid covers the region, and a box is discarded only if no point of it
 satisfies the four inequalities (the test checks each inequality at the box's most favourable corner). □
 
 *Scope.* The region is chosen from a coarse map (results/logs/asym_map.log, asym_remap.log): with x₁ ≥ x_r, the convex
