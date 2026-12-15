@@ -1444,3 +1444,31 @@ function, so min (per − w(d)) is an LP (support function on a 1° grid; d scan
   bounds; each node needs a scan over the diameter direction d); (ii) rigour for the discretisation (polygon perimeter
   vs per(C), constraints only at grid directions — both go the safe way up to a factor 1 + O(Δ²)); (iii) exact or
   interval arithmetic for the LP certificates. The margin is 0.049 for (60°, 2.0) and 0.386 for (50°, 2.8).
+
+**Theorem Q (two parallelograms) [C; not yet independently reviewed].** For the parallelograms K of minimum width 1
+with slant θ and base L
+  K(50°, 2.8) and K(60°, 2.0),
+E(K) = ζ, and Zalgaller's curve is a shortest escape path. Neither contains a triangle of Theorem A or a 1 × 2.047
+rectangle with the right width, so Corollaries G and G′ do not apply.
+
+*Proof.* E ≤ ζ since K lies in its width strip S. Let Γ escape K with length ℓ < ζ; we derive a contradiction.
+1. By Zalgaller, Γ does not escape S, so the set U = {ρ : w(90° + ρ) < 1} is a nonempty open set (w the width function
+   of C = conv Γ). Rotate Γ so that 0 ∈ U.
+2. K = S ∩ S₂ (independent translations), so Γ fits K at rotation ρ iff w(90° + ρ) < 1 and w(90° + θ + ρ) < h₂.
+   Escape: for each ρ, either ρ ∉ U (w(90° + ρ) ≥ 1) or ρ ∈ U and w(90° + θ + ρ) ≥ h₂.
+3. Grid of outer normals with step Δ = 5° (Δ | θ); h_j the support values of C there; P the circumscribed polygon.
+   - per(C) ≥ cos(Δ/2) per(P): touch points q_j ∈ C on edge j of P lie in cyclic order, and the chord q_j q_{j+1} is
+     ≥ cos(Δ/2)·(|q_j V| + |V q_{j+1}|), V the vertex between the edges.
+   - diam C ≤ max_k W_k / cos(Δ/2), since the width is sublinear.
+   - ℓ ≥ per(C) − diam(C) (close Γ with its end chord). So ℓ ≥ cos(Δ/2)·2tan(Δ/2)·Σh_j − max_k W_k / cos(Δ/2).
+   - h_j are support values of C, so edge_j(h) ≥ 0; the translation gauge h_0 = h_{N/4} = 0 and the box |h_j| ≤ 5
+     (diam C ≤ ℓ < ζ) are valid.
+4. Branch and bound over U ∩ grid (each grid rotation in U, not in U, or undecided; undecided gives no constraint), each
+   node bounded by min over d of an LP. [C] scripts/polygons/para_bnb_cert.py: every bound used to prune is certified
+   by weak duality in ball arithmetic (100 bits; HiGHS multipliers clipped to their signs, residual absorbed with the
+   box), infeasible nodes by a certified positive minimal violation; against a rigorous upper bound for ζ.
+   K(50°, 2.8): 11 nodes, smallest certified bound 2.3601. K(60°, 2.0): 395 nodes, smallest certified bound 2.27874
+   (margin 4.5·10⁻⁴). Every branch is pruned, so no such Γ exists. □
+- Negative control: K(70°, 1.2), where E = 1.856 < ζ, leaves 21 unpruned leaves (not certified). K(40°, 2.4) is not
+  closed by this method (leaf bound 2.227 < ζ), consistent with the LP scan.
+- Not yet: other parallelograms or a region of them (box certificates in (θ, L)), Lean, independent review.

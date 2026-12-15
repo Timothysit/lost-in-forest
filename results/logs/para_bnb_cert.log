@@ -1,0 +1,5 @@
+K(50.0, 2.8) grid 5.0 deg: 11 nodes, 0 unpruned leaves; smallest certified bound at a pruned node 2.360054 vs zeta_up 2.2782916414; 1s
+CERTIFIED: every class-(b) escape path has length >= zeta, so E(K) = zeta
+K(60.0, 2.0) grid 5.0 deg: 395 nodes, 0 unpruned leaves; smallest certified bound at a pruned node 2.278739 vs zeta_up 2.2782916414; 22s
+CERTIFIED: every class-(b) escape path has length >= zeta, so E(K) = zeta
+negative control K(70, 1.2) (E = 1.856 < zeta): 413 nodes, 21 unpruned leaves -> not certified, as required
