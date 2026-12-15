@@ -1,2 +1,3 @@
 region 45 <= theta <= 72.5, L_low(theta) <= L <= 2.047 + cot(theta): 510 initial boxes, 510 final, 0 failures (644 s)
 top-up: 7 boxes, 0 failures
+

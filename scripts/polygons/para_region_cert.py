@@ -59,7 +59,8 @@ def job(box):
 
 
 def L_low(t):
-    return 2.6 if t < 47.5 else 2.4 if t < 55 else 2.2 if t < 67.5 else 2.0
+    return (2.8 if t < 42.5 else 2.6 if t < 47.5 else 2.4 if t < 55 else 2.2 if t < 67.5 else 2.0 if t < 72.5
+            else 2.2)
 
 
 def L_high(t1):                                    # Cor. G' boundary at the box's smaller theta end... use t1 (larger cot at smaller t)
@@ -114,6 +115,24 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "topup":
                 if not good: bad.append(box); print("FAILED", box, info, flush=True)
     print(f"top-up: {len(boxes)} boxes, {len(bad)} failures"); sys.exit(0)
 
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "extend":
+    # new cells theta in [40, 45) and [72.5, 80], with the top-up to the Cor. G' line at each cell's smaller theta
+    from lif.zalgaller import ZETA
+    g = math.sqrt(ZETA ** 2 - 1); MAXNODES = 1500; boxes = []
+    cells = list(np.arange(40, 45 - 1e-9, 0.25)) + list(np.arange(72.5, 80 - 1e-9, 0.25))
+    for t in cells:
+        L = L_low(t); need = g + 1 / math.tan(math.radians(t)) + 1e-6
+        while L < need: boxes.append((t, t + 0.25, L, min(L + 0.1, need + 0.01))); L += 0.1
+    bad = []; t_start = time.time(); n = 0
+    with Pool(3) as p:
+        for res in p.imap_unordered(region_job, boxes):
+            for box, good, info in res:
+                n += 1
+                if not good: bad.append(box); print("FAILED", box, info, flush=True)
+    print(f"extension theta in [40, 45) and [72.5, 80]: {len(boxes)} initial boxes, {n} final, {len(bad)} failures "
+          f"({time.time() - t_start:.0f} s)")
+    sys.exit(0)
 
 if __name__ == "__main__":
     # map: small sample boxes (theta width 0.25 deg, L width 0.1) at theta = 40..80 step 2.5, L = 1.6..3.6 step 0.2
