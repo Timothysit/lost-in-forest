@@ -1,0 +1,4 @@
+theta 60 L 2.0 h2 1.732: class-(b) local minima (best first): 2.7644, 2.7644, 2.7644, 3.1222, 3.1222, 3.2315   [11 of 11 starts; zeta 2.2783]
+theta 40 L 2.4 h2 1.543: class-(b) local minima (best first): 2.9636, 2.9636, 3.6328, 3.6328, 3.7275, 3.7275   [11 of 11 starts; zeta 2.2783]
+theta 50 L 2.8 h2 2.145: class-(b) local minima (best first): 3.7170, 3.7170, 3.7729, 3.7729, 3.7729, 4.0317   [11 of 11 starts; zeta 2.2783]
+6 s

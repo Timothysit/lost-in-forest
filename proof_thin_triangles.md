@@ -1408,3 +1408,18 @@ across S₂ is ≥ h₂: the same disjunction as for trapezoids, with the leg tr
   parallelograms, but the disjunction "width ≥ 1 across S or ≥ h₂ across S₂" is genuinely non-convex and the
   Zalgaller-measure calibration cannot certify it. A proof needs a different certificate (for instance a contact-order
   case tree as in Keller's method, which however yields E ≥ ζ − δ rather than equality).
+
+*Idea 1: split by whether the path fits the width strip (scripts/polygons/para_classb.py, para_classb_scan.py,
+para_casetree.py; results/logs/para_classb*.log).* Every escape path of a parallelogram K either escapes S too (length
+≥ ζ by Zalgaller) or fits S at some rotation ("class (b)"), where it must be h₂-wide across S₂. So E(K) = ζ iff every
+class-(b) escape path has length ≥ ζ.
+- Classifying all local optima of the general solver by minimum width: for (70°, 1.2) and (80°, 1.6) every optimum is
+  class (b) and is **the long diagonal as a segment** (1.8563, 2.0384 = √((L + cot θ)² + 1)); for (60°, 2.0),
+  (40°, 2.4), (50°, 2.8) none of 24 local optima is class (b), and the shortest class-(b) path found directly is again
+  the diagonal (2.765 for (60°, 2.0)).
+- **Conjecture (parallelograms with no bent shortcut):** E(K) = min(ζw, diam K) — the analogue of the Jones–Schaer
+  rectangle criterion. It cannot hold for all parallelograms (Deng's thin rhombi have bent optima below both).
+- **Towards a proof for the long ones:** the class-(b) margin is large (2.765 vs ζ = 2.278 at (60°, 2.0)). A case tree
+  with 1–2 test rotations certifies only ≈ h₂ (1.73); the binding rotation aligns the curve with the long diagonal and
+  depends on the curve's own direction, so a fine rotation grid is needed and the tree grows quickly. Better ingredient:
+  the order-free bound len ≥ ½ per(conv) = ½∫₀^π w(θ)dθ, exact for segments, combined with the disjunctions on w.

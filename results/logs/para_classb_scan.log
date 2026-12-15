@@ -1,0 +1,6 @@
+theta 70 L 1.2 h2 1.128: best overall 1.8563 (min width 0.0000); best class-(b) 1.8563 (min width 0.0000); 24 of 24 local optima are class (b)   [zeta 2.2783]
+theta 80 L 1.6 h2 1.576: best overall 2.0384 (min width 0.0002); best class-(b) 2.0384 (min width 0.0002); 24 of 24 local optima are class (b)   [zeta 2.2783]
+theta 60 L 2.0 h2 1.732: best overall 2.2790 (min width 1.0000); best class-(b) nan (min width nan); 0 of 24 local optima are class (b)   [zeta 2.2783]
+theta 40 L 2.4 h2 1.543: best overall 2.2790 (min width 1.0000); best class-(b) nan (min width nan); 0 of 24 local optima are class (b)   [zeta 2.2783]
+theta 50 L 2.8 h2 2.145: best overall 2.2790 (min width 1.0000); best class-(b) nan (min width nan); 0 of 24 local optima are class (b)   [zeta 2.2783]
+273 s
