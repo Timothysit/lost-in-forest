@@ -123,7 +123,9 @@ def fig_trapezoids():
                     continue
                 key = (b, l, x1)
                 centred = abs(x1 - (b - l) / 2) < 1e-9
-                if key in thm or (centred and 3 <= b <= 3.9 and 0.3 <= l <= b - 1.6):
+                xa, xb = max(x1, b - x1 - l), min(x1, b - x1 - l)          # leg runs, larger first
+                t_pp = 3 <= b <= 3.8 and l >= 0.3 and xb >= 0.8 and l + xb >= 1.7 and l > 0   # Theorem T''
+                if key in thm or (centred and 3 <= b <= 3.9 and 0.3 <= l <= b - 1.6) or t_pp:
                     cat = 3                           # Theorem T or T' (isosceles family)
                 elif key in und:
                     cat = 1 if l == 0 else 2          # triangles left undecided by the map are Prop. C cases
@@ -134,7 +136,7 @@ def fig_trapezoids():
     pts = np.array(pts)
     fig, axs = plt.subplots(1, 5, figsize=(7.0, 1.9), sharey=True)
     cols = {0: ACC, 1: ACC2, 2: MUTED, 3: INK}
-    labs = {0: "E = ζw (Cor. G, G′)", 3: "E = ζw (Theorems 20, 23)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
+    labs = {0: "E = ζw (Cor. G, G′)", 3: "E = ζw (Theorems 21, 24, 25)", 1: "E < ζw (Prop. N or C)", 2: "undecided"}
     done = set()
     for ax, l in zip(axs, (0.0, 0.3, 0.8, 1.5, 2.2)):
         sel = pts[np.isclose(pts[:, 1], l)]

@@ -42,10 +42,11 @@ $27.555^\circ$. The proof adapts the balanced-support calibration that Temerev a
 with a new source measure, a new ledger analysis, and computer-certified finite steps, which are checked in Lean~4 and
 in interval arithmetic. Past the corner threshold we prove a second exact formula: with $s=\alpha+\beta$ and
 $2\sin t_1=\cos s$, if $s\ge2\psi$ and $\max(\alpha,\beta)\le2t_1$, then $E(T)=(\pi-2s-2t_1+2\sin s)\,w$, attained by
-a tilted truncated caliper. For isosceles triangles this proves Gibbs's truncated-caliper phase for base angles from
-$27.555^\circ$ to $29.62^\circ$. For general convex regions we obtain a sufficient condition for $E(K)=\zeta w$, a
-criterion showing $E(K)<\zeta w$, and exact values $E(K)=\zeta w$ for a two-parameter family of isosceles trapezoids
-and for 19 further trapezoids, by a disjunctive calibration and a witness-point argument.
+a tilted truncated caliper, and the boundary $\max(\alpha,\beta)=2t_1$ is sharp. For isosceles triangles this proves
+Gibbs's truncated-caliper phase for base angles from $27.555^\circ$ to $29.62^\circ$. For general convex regions we
+obtain a sufficient condition for $E(K)=\zeta w$, a criterion showing $E(K)<\zeta w$, and exact values $E(K)=\zeta w$
+for a two-parameter family of isosceles trapezoids, a three-parameter family of non-isosceles trapezoids and 19
+further trapezoids, by a disjunctive calibration and a witness-point argument.
 \end{abstract}
 
 \maketitle
@@ -123,8 +124,10 @@ The region of Theorem~\ref{thm:P} forces $s\le 2g^*=59.2491^\circ$. At $s=2\psi$
 $L=\zeta$, so Theorems~\ref{thm:A} and~\ref{thm:P} combine into one statement: if
 $\max(\alpha,\beta)\le2t_1(\max(s,2\psi))$ then $E(T)=L(\max(s,2\psi))\,w$ (Figure~\ref{fig:region}). For isosceles
 triangles $T(g,g)$ this proves the ``truncated caliper'' phase that Gibbs~\cite{gibbs} observed numerically, for
-$\psi\le g\le g^*=29.62^\circ$; Gibbs reports the phase up to about $30.8^\circ$, and the range beyond $g^*$ remains
-open.
+$\psi\le g\le g^*=29.62^\circ$. The boundary $\max(\alpha,\beta)=2t_1$ is sharp (Proposition~\ref{prop:Ssharp}): just
+beyond it the caliper can be shortened. Gibbs reports the phase up to about $30.8^\circ$; numerically the same
+shortening already works on the isosceles line past $g^*$, by about $10^{-6}$, so beyond $g^*$ the optimum appears not
+to be the truncated caliper, although this case is not proved and the optimum there is open.
 
 Three features may be of independent interest.
 \begin{itemize}
@@ -148,9 +151,10 @@ Jones--Schaer criterion (Corollary~\ref{cor:Gp}). In the
 other direction, Proposition~\ref{prop:N} gives a simple test that proves $E(K)<\zeta w$ for a polygon. We map
 trapezoids with both tests (Figure~\ref{fig:trap}), give explicit certified shorter paths past the corner threshold
 (Section~\ref{sec:trunc}), and formulate a conjecture for the trapezoids left undecided. We prove it for 19 of them
-(Theorem~\ref{thm:T}) and for every isosceles trapezoid of width $1$ with base $3\le b\le3.9$ and top
-$0.3\le l\le b-1.6$ (Theorem~\ref{thm:Tp}, Section~\ref{sec:trap}): there the trivial bound $\zeta w$ is exact although
-most of these trapezoids contain no triangle of Theorem~\ref{thm:A} with the right width.
+(Theorem~\ref{thm:T}), for every isosceles trapezoid of width $1$ with base $3\le b\le3.9$ and top
+$0.3\le l\le b-1.6$ (Theorem~\ref{thm:Tp}), and for a three-parameter family of off-centre ones
+(Theorem~\ref{thm:Tpp}, Section~\ref{sec:trap}): there the trivial bound $\zeta w$ is exact although most of these
+trapezoids contain no triangle of Theorem~\ref{thm:A} with the right width.
 
 \subsection*{Computer assistance}
 Several finite steps are computer-checked.
@@ -161,10 +165,11 @@ Several finite steps are computer-checked.
 \item The competitors of Section~\ref{sec:trunc} are checked in floating point with explicit Lipschitz bounds.
 \item For Theorem~\ref{thm:T}, the ledger bound for convex paths is certified in ball arithmetic, and the
   witness-point bound for non-convex paths in exact rational arithmetic and again in Lean~4. For
-  Theorem~\ref{thm:Tp} both certificates are run over boxes of parameters.
+  Theorems~\ref{thm:Tp} and~\ref{thm:Tpp} both certificates are run over boxes of parameters.
 \item For Theorem~\ref{thm:P}, the escape of the tilted caliper is certified in ball arithmetic, and the five-point
   exclusion is recertified on the new region, in exact arithmetic and in Lean~4, where it is stated in the angles with
-  no numerical facts outside Lean.
+  no numerical facts outside Lean. The sharpness of its boundary (Proposition~\ref{prop:Ssharp}) uses one more
+  ball-arithmetic certificate.
 \end{itemize}
 Lean also proves the constants, the identities, the order-theoretic lemmas of the rigidity argument, and a
 self-contained $\Lambda$-configuration lemma. Appendix~\ref{app:computer} lists what is and is not formalised.
@@ -580,7 +585,8 @@ sharp for trapezoids.
 \end{conjecture}
 
 Theorem~\ref{thm:T} below proves the conjecture for 19 of the undecided trapezoids, and Theorem~\ref{thm:Tp} for
-every isosceles trapezoid with $3\le b\le3.9$ and $0.3\le l\le b-1.6$.
+every isosceles trapezoid with $3\le b\le3.9$ and $0.3\le l\le b-1.6$, and Theorem~\ref{thm:Tpp} for a
+three-parameter family of off-centre ones.
 
 
 %======================================================================
@@ -653,9 +659,32 @@ $2.418>\zeta\ge L(s)$), and in Lean~4 on a wider $k$-region (\texttt{five\_point
 link from the angles proved in Lean). The anchored sweep is unchanged. This completes the proof of
 Theorem~\ref{thm:P}. \qed
 
-\emph{Remarks.} Sharpness of the region is not claimed: just outside $\max(\alpha,\beta)=2t_1$ the ledger of $\nu_s$
-exceeds $1$, but $\Gamma$ still escapes. Beyond $g^*$ on the isosceles line, block separation fails and a different
-measure would be needed.
+\subsection{Sharpness of the boundary}
+
+\begin{proposition}\label{prop:Ssharp}
+Let $2\psi\le s\le 2g^*$ and $2t_1(s)<\beta\le 2t_1(s)+1^\circ$, $\alpha=s-\beta$ (or the mirror image). Then
+$E(T(\alpha,\beta))<L(s)\,w$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+As for Proposition~\ref{prop:S}, with $\varphi$ replaced by $t_1$. First, $\Gamma$ still escapes $T$ on this band:
+the certificate of Proposition~\ref{prop:Pescape} applies unchanged, run on 214 boxes covering it. Replace the piece of
+the arc about $B$ with normals $(t_1,t_1+\varepsilon)$ by its chord; this saves $\varepsilon-2\sin(\varepsilon/2)$
+and lowers the escape sum by $O(\varepsilon^2)$, and only where one of its three directions falls in that interval.
+There the escape sum has slack independent of $\varepsilon$:
+\begin{itemize}
+\item if the first direction is in the interval, the gain lemma gives slack at least
+  $q\tan t_1\sin(\beta-2t_1-\varepsilon)$; this is the only place where $\beta>2t_1$ is used;
+\item if the second is, the width across $A$ and $B$ is $\sec t_1\cos\theta>1$, since $|\theta|<t_1$;
+\item if the third is, the width equals $C_1\cdot u_\theta$, which is certified to be at least $1.0407$.
+\end{itemize}
+So for small $\varepsilon$ the shortened curve still escapes.
+\end{proof}
+
+The proposition does not reach the isosceles line past $g^*$ ($s>2g^*$), where the second case fails. There, a
+numerical chord test gives the same picture: at $g=30.5^\circ$ a $2^\circ$ chord keeps escape and saves
+$3.5\times10^{-6}$. Beyond $g^*$, block separation fails and a different measure, or a different curve, would be
+needed.
 
 
 %======================================================================
@@ -772,16 +801,37 @@ balls, with the leg-triangle weights written in closed form ($1/H_1=(b-l)/b$, $\
 201 boxes. Negative controls outside the region fail as they should.
 \end{proof}
 
+Off-centre tops are handled the same way, with three-dimensional boxes.
+
+\begin{theorem}\label{thm:Tpp}
+Let $K$ be a trapezoid of minimum width $1$ with base $b$, top length $l$ and leg runs $x_1\ge x_r$
+($x_1+l+x_r=b$). If $3\le b\le3.8$, $l\ge0.3$, $x_r\ge0.8$ and $l+x_r\ge1.7$, then $E(K)=\zeta$. The case $x_1<x_r$
+is the mirror image.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Both certificates run on boxes in $(b,l,u)$ with $u=x_1-(b-l)/2\ge0$, the offset of the top. The bound for low convex
+paths is evaluated branch by branch, as $\min\big(b,\ \tfrac{b+l}2+1\mp u,\ 2+l\big)$, which keeps the relation
+$x_1+x_r=b-l$. The non-convex constraints use separate box extremes for $x_1$ and $x_r$. The ledger is run with $b$,
+$l$, $x_1$ and $x_r$ as independent balls, in whichever of the two mirror frames passes; one frame suffices, because a
+convex path can be reversed so that it runs counterclockwise. The result is 2031 boxes after adaptive splitting, with
+worst non-convex bound $2.2800>\zeta$.
+\end{proof}
+
+The region of Theorem~\ref{thm:Tpp} was read off a coarse map, and its edge $l+x_r=1.7$ is conservative: the method
+reaches somewhat further. The convex ledger, not the non-convex step, is what fails first as the top moves off
+centre.
+
 %======================================================================
 \section{Open problems}
 %======================================================================
 \begin{enumerate}
-\item Extend Theorem~\ref{thm:Tp} to non-isosceles trapezoids (a three-parameter family) and to bases below $3$, and
-  prove Conjecture~\ref{conj:T}, or find the true criterion for $E(K)=\zeta w$ among trapezoids.
-\item Extend Theorem~\ref{thm:P} past $\max(\alpha,\beta)=2t_1$, in particular along the isosceles line from
-  $g^*=29.62^\circ$ to the end of Gibbs's phase 2 near $30.8^\circ$, where block separation fails and a different
-  measure is needed; and decide whether the region of Theorem~\ref{thm:P} is sharp. Past the arc boundary of
-  Theorem~\ref{thm:A}, find the structure of the optimum; this regime is invisible in the isosceles family.
+\item Extend Theorems~\ref{thm:Tp} and~\ref{thm:Tpp} to bases below $3$ and to tops further off centre, and prove
+  Conjecture~\ref{conj:T}, or find the true criterion for $E(K)=\zeta w$ among trapezoids.
+\item Find the optimum just past the boundary of Theorem~\ref{thm:P} (Proposition~\ref{prop:Ssharp} only shows that
+  the truncated caliper is no longer optimal there), and prove the same for the isosceles line past $g^*$, where it
+  holds numerically. Past the arc boundary of Theorem~\ref{thm:A}, find the structure of the optimum; this regime is
+  invisible in the isosceles family.
 \item Prove uniqueness of the minimiser in the open region. The equality analysis of the calibration points to it, but
   a rigorous proof needs the calibration for rectifiable curves, since the minimiser has arcs.
 \item Formalise the calibration itself (the angular ledger and Lemma~\ref{lem:migr}) in Lean.
@@ -790,8 +840,8 @@ balls, with the leg-triangle weights written in closed form ($1/H_1=(b-l)/b$, $\
 \subsection*{Acknowledgements}
 The mathematics, code and Lean formalisation in this paper were developed largely by the AI system Claude
 (Claude Opus 5.5, Anthropic), working under the author's direction. The proof of Theorem~\ref{thm:A} received two
-independent reviews, and those of Theorems~\ref{thm:T}, \ref{thm:P} and~\ref{thm:Tp} one each, all by Gemini 4 Neon;
-their corrections were incorporated.
+independent reviews, and those of Theorems~\ref{thm:T}, \ref{thm:P}, \ref{thm:Tp} and~\ref{thm:Tpp} and
+Proposition~\ref{prop:Ssharp} one each, all by Gemini 4 Neon; their corrections were incorporated.
 
 %======================================================================
 \appendix
@@ -823,6 +873,10 @@ All code is in the accompanying repository.
   derivation of the constraints, and the convex case, are written proofs.
 \item \textbf{Theorem~\ref{thm:Tp}}: \texttt{region\_nc\_cert.py} (exact rationals, 162 boxes, 6\,min) and
   \texttt{region\_d\_cert.py} (ball arithmetic, 201 boxes, 1\,min). Not in Lean.
+\item \textbf{Theorem~\ref{thm:Tpp}}: \texttt{asym\_cert.py} (both certificates on 2031 three-dimensional boxes,
+  89\,min). Not in Lean.
+\item \textbf{Proposition~\ref{prop:Ssharp}}: \texttt{phase2\_sharp\_cert.py} (ball arithmetic, 214 boxes, under
+  1\,s); the gain lemma is in Lean (\texttt{Sharpness.lean}).
 \item \textbf{Theorem~\ref{thm:P}}: \texttt{phase2\_escape\_cert.py} (Proposition~\ref{prop:Pescape}, ball arithmetic,
   218 boxes, under 1\,s) and \texttt{phase2\_fivepoint.py} (exact rationals, 57 cells). In Lean,
   \texttt{LIF.P.five\_point\_exclusion\_P\_angles} proves the five-point exclusion on the region from the defining
