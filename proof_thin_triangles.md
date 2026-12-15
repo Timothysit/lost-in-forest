@@ -1423,3 +1423,24 @@ class-(b) escape path has length ≥ ζ.
   with 1–2 test rotations certifies only ≈ h₂ (1.73); the binding rotation aligns the curve with the long diagonal and
   depends on the curve's own direction, so a fine rotation grid is needed and the tree grows quickly. Better ingredient:
   the order-free bound len ≥ ½ per(conv) = ½∫₀^π w(θ)dθ, exact for segments, combined with the disjunctions on w.
+
+*Approach (1): the hull's width function (scripts/polygons/para_width_lp.py).* For K = S ∩ S₂ a curve fits K at
+rotation ρ iff w(90° + ρ) < 1 and w(90° + θ + ρ) < h₂ (two independent translations), so escape is a condition on the
+width function w of the hull C alone: with U = {ρ : w(90° + ρ) < 1}, escape ⇔ w ≥ h₂ on U + θ. And an open curve has
+length ≥ per(C) − diam(C) (close it with its end chord). For a given U these constraints are linear in the support
+function, so min (per − w(d)) is an LP (support function on a 1° grid; d scanned). Window position is irrelevant
+(rotating C shifts U).
+- A sharper bound than in Cor. G′ is not available from the band alone: bounding the sheared extent of a thin curve
+  gives exactly Corollary G′.
+- **Results (floating point, single-interval U of half-width hw):**
+  (60°, 2.0): 2.327 (hw → 0), increasing in hw, infeasible beyond 24° — **all > ζ = 2.278**;
+  (50°, 2.8): 2.664 and up — **all > ζ**;
+  (40°, 2.4): 2.231 at hw → 0 — **below ζ, so the bound fails there**.
+  Two-component U (tiny at 0 plus an interval elsewhere) only raises the bound or makes it infeasible (60°, 2.0).
+  Control (70°, 1.2), where E = 1.856 (the diagonal): the bound falls to 1.94 at hw = 30° and must reach the
+  diagonal near the segment's window 32.6°; nothing exceeds the true value. Half the perimeter alone is too weak
+  (2.03 for (60°, 2.0)).
+- **What a proof still needs:** (i) all sets U, not only intervals (a branch and bound over grid directions with LP
+  bounds; each node needs a scan over the diameter direction d); (ii) rigour for the discretisation (polygon perimeter
+  vs per(C), constraints only at grid directions — both go the safe way up to a factor 1 + O(Δ²)); (iii) exact or
+  interval arithmetic for the LP certificates. The margin is 0.049 for (60°, 2.0) and 0.386 for (50°, 2.8).
