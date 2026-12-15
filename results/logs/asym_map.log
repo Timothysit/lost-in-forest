@@ -1,0 +1,2493 @@
+b 3.00-3.10 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.00-3.10 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.00-3.10 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.000-0.050: fail (D G1 cell 0) NC 2.3872
+b 3.00-3.10 l 0.50-0.60 u 0.050-0.100: fail (D G1 cell 0) NC 2.3872
+b 3.00-3.10 l 0.50-0.60 u 0.100-0.150: fail (D G1 cell 0) NC 2.3872
+b 3.00-3.10 l 0.50-0.60 u 0.150-0.200: fail (D G1 cell 0) NC 2.3872
+b 3.00-3.10 l 0.50-0.60 u 0.200-0.250: fail (D G1 cell 0) NC 2.3872
+b 3.00-3.10 l 0.50-0.60 u 0.250-0.300: fail (D G1 cell 0) NC 2.3872
+b 3.00-3.10 l 0.50-0.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.3870
+b 3.00-3.10 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.3860
+b 3.00-3.10 l 0.50-0.60 u 0.400-0.450: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.450-0.500: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.500-0.550: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.550-0.600: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.00-3.10 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.000-0.050: fail (D G1 cell 0) NC 2.4815
+b 3.00-3.10 l 0.60-0.70 u 0.050-0.100: fail (D G1 cell 0) NC 2.4815
+b 3.00-3.10 l 0.60-0.70 u 0.100-0.150: fail (D G1 cell 0) NC 2.4815
+b 3.00-3.10 l 0.60-0.70 u 0.150-0.200: fail (D G1 cell 0) NC 2.4815
+b 3.00-3.10 l 0.60-0.70 u 0.200-0.250: fail (D G1 cell 0) NC 2.4815
+b 3.00-3.10 l 0.60-0.70 u 0.250-0.300: fail (D G1 cell 0) NC 2.4814
+b 3.00-3.10 l 0.60-0.70 u 0.300-0.350: fail (D G1 cell 0) NC 2.4802
+b 3.00-3.10 l 0.60-0.70 u 0.350-0.400: fail (D G1 cell 0) NC 2.4777
+b 3.00-3.10 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.4732
+b 3.00-3.10 l 0.60-0.70 u 0.450-0.500: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.500-0.550: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.550-0.600: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.00-3.10 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.000-0.050: fail (D G1 cell 0) NC 2.5759
+b 3.00-3.10 l 0.70-0.80 u 0.050-0.100: fail (D G1 cell 0) NC 2.5759
+b 3.00-3.10 l 0.70-0.80 u 0.100-0.150: fail (D G1 cell 0) NC 2.5759
+b 3.00-3.10 l 0.70-0.80 u 0.150-0.200: fail (D G1 cell 0) NC 2.5759
+b 3.00-3.10 l 0.70-0.80 u 0.200-0.250: fail (D G1 cell 0) NC 2.5758
+b 3.00-3.10 l 0.70-0.80 u 0.250-0.300: fail (D G1 cell 0) NC 2.5744
+b 3.00-3.10 l 0.70-0.80 u 0.300-0.350: fail (D G1 cell 0) NC 2.5715
+b 3.00-3.10 l 0.70-0.80 u 0.350-0.400: fail (D G1 cell 0) NC 2.5663
+b 3.00-3.10 l 0.70-0.80 u 0.400-0.450: fail (D G1 cell 0) NC 2.5585
+b 3.00-3.10 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.5478
+b 3.00-3.10 l 0.70-0.80 u 0.500-0.550: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.550-0.600: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.00-3.10 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.000-0.050: fail (D P1 cell 0) NC 2.6703
+b 3.00-3.10 l 0.80-0.90 u 0.050-0.100: fail (D G1 cell 0) NC 2.6703
+b 3.00-3.10 l 0.80-0.90 u 0.100-0.150: fail (D G1 cell 0) NC 2.6703
+b 3.00-3.10 l 0.80-0.90 u 0.150-0.200: fail (D G1 cell 0) NC 2.6701
+b 3.00-3.10 l 0.80-0.90 u 0.200-0.250: fail (D G1 cell 0) NC 2.6687
+b 3.00-3.10 l 0.80-0.90 u 0.250-0.300: fail (D G1 cell 0) NC 2.6654
+b 3.00-3.10 l 0.80-0.90 u 0.300-0.350: fail (D G1 cell 0) NC 2.6595
+b 3.00-3.10 l 0.80-0.90 u 0.350-0.400: fail (D G1 cell 0) NC 2.6506
+b 3.00-3.10 l 0.80-0.90 u 0.400-0.450: fail (D G1 cell 0) NC 2.6382
+b 3.00-3.10 l 0.80-0.90 u 0.450-0.500: fail (D G1 cell 0) NC 2.6220
+b 3.00-3.10 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.6023
+b 3.00-3.10 l 0.80-0.90 u 0.550-0.600: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.00-3.10 l 0.90-1.00 u 0.000-0.050: fail (D TR1 rest cell 5) NC 2.7490
+b 3.00-3.10 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7473
+b 3.00-3.10 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7440
+b 3.00-3.10 l 0.90-1.00 u 0.150-0.200: fail (D G1 cell 0) NC 2.7390
+b 3.00-3.10 l 0.90-1.00 u 0.200-0.250: fail (D G1 cell 0) NC 2.7236
+b 3.00-3.10 l 0.90-1.00 u 0.250-0.300: fail (D G1 cell 0) NC 2.7077
+b 3.00-3.10 l 0.90-1.00 u 0.300-0.350: fail (D G1 cell 0) NC 2.6918
+b 3.00-3.10 l 0.90-1.00 u 0.350-0.400: fail (D G1 cell 0) NC 2.6759
+b 3.00-3.10 l 0.90-1.00 u 0.400-0.450: fail (D G1 cell 0) NC 2.6599
+b 3.00-3.10 l 0.90-1.00 u 0.450-0.500: fail (D G1 cell 0) NC 2.6440
+b 3.00-3.10 l 0.90-1.00 u 0.500-0.550: fail (D G1 cell 0) NC 2.6278
+b 3.00-3.10 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.6101
+b 3.00-3.10 l 0.90-1.00 u 0.600-0.650: fail (elementary L)
+b 3.00-3.10 l 0.90-1.00 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 0.90-1.00 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 0.90-1.00 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 0.90-1.00 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 0.90-1.00 u 0.850-0.900: fail (elementary L)
+b 3.00-3.10 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.7859
+b 3.00-3.10 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.7841
+b 3.00-3.10 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.7738
+b 3.00-3.10 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.7587
+b 3.00-3.10 l 1.00-1.10 u 0.200-0.250: fail (D G1 cell 0) NC 2.7434
+b 3.00-3.10 l 1.00-1.10 u 0.250-0.300: fail (D G1 cell 0) NC 2.7280
+b 3.00-3.10 l 1.00-1.10 u 0.300-0.350: fail (D G1 cell 0) NC 2.7125
+b 3.00-3.10 l 1.00-1.10 u 0.350-0.400: fail (D G1 cell 0) NC 2.6970
+b 3.00-3.10 l 1.00-1.10 u 0.400-0.450: fail (D G1 cell 0) NC 2.6806
+b 3.00-3.10 l 1.00-1.10 u 0.450-0.500: fail (D G1 cell 0) NC 2.6638
+b 3.00-3.10 l 1.00-1.10 u 0.500-0.550: fail (D G1 cell 0) NC 2.6468
+b 3.00-3.10 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.6286
+b 3.00-3.10 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.6101
+b 3.00-3.10 l 1.00-1.10 u 0.650-0.700: fail (elementary L)
+b 3.00-3.10 l 1.00-1.10 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 1.00-1.10 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 1.00-1.10 u 0.800-0.850: fail (elementary L)
+b 3.00-3.10 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.8208
+b 3.00-3.10 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.8066
+b 3.00-3.10 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.7922
+b 3.00-3.10 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.7776
+b 3.00-3.10 l 1.10-1.20 u 0.200-0.250: fail (D G1 cell 0) NC 2.7627
+b 3.00-3.10 l 1.10-1.20 u 0.250-0.300: fail (D G1 cell 0) NC 2.7472
+b 3.00-3.10 l 1.10-1.20 u 0.300-0.350: fail (D G1 cell 0) NC 2.7313
+b 3.00-3.10 l 1.10-1.20 u 0.350-0.400: fail (D G1 cell 0) NC 2.7152
+b 3.00-3.10 l 1.10-1.20 u 0.400-0.450: fail (D G1 cell 0) NC 2.6989
+b 3.00-3.10 l 1.10-1.20 u 0.450-0.500: fail (D G1 cell 0) NC 2.6823
+b 3.00-3.10 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.6653
+b 3.00-3.10 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.6471
+b 3.00-3.10 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.6286
+b 3.00-3.10 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.6101
+b 3.00-3.10 l 1.10-1.20 u 0.700-0.750: fail (elementary L)
+b 3.00-3.10 l 1.10-1.20 u 0.750-0.800: fail (elementary L)
+b 3.00-3.10 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 2.8364
+b 3.00-3.10 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 2.8227
+b 3.00-3.10 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 2.8086
+b 3.00-3.10 l 1.20-1.30 u 0.150-0.200: fail (D G1 cell 0) NC 2.7941
+b 3.00-3.10 l 1.20-1.30 u 0.200-0.250: fail (D G1 cell 0) NC 2.7793
+b 3.00-3.10 l 1.20-1.30 u 0.250-0.300: fail (D G1 cell 0) NC 2.7641
+b 3.00-3.10 l 1.20-1.30 u 0.300-0.350: fail (D G1 cell 0) NC 2.7487
+b 3.00-3.10 l 1.20-1.30 u 0.350-0.400: fail (D G1 cell 0) NC 2.7330
+b 3.00-3.10 l 1.20-1.30 u 0.400-0.450: fail (D G1 cell 0) NC 2.7170
+b 3.00-3.10 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 2.7007
+b 3.00-3.10 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 2.6833
+b 3.00-3.10 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 2.6653
+b 3.00-3.10 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.6471
+b 3.00-3.10 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.6286
+b 3.00-3.10 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.6101
+b 3.00-3.10 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 2.8507
+b 3.00-3.10 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 2.8375
+b 3.00-3.10 l 1.30-1.40 u 0.100-0.150: fail (D G1 cell 0) NC 2.8239
+b 3.00-3.10 l 1.30-1.40 u 0.150-0.200: fail (D G1 cell 0) NC 2.8099
+b 3.00-3.10 l 1.30-1.40 u 0.200-0.250: fail (D G1 cell 0) NC 2.7955
+b 3.00-3.10 l 1.30-1.40 u 0.250-0.300: fail (D G1 cell 0) NC 2.7808
+b 3.00-3.10 l 1.30-1.40 u 0.300-0.350: fail (D G1 cell 0) NC 2.7657
+b 3.00-3.10 l 1.30-1.40 u 0.350-0.400: fail (D G1 cell 0) NC 2.7504
+b 3.00-3.10 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 2.7348
+b 3.00-3.10 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 2.7185
+b 3.00-3.10 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 2.7010
+b 3.00-3.10 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 2.6833
+b 3.00-3.10 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 2.6653
+b 3.00-3.10 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.6471
+b 3.10-3.20 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.10-3.20 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.10-3.20 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.000-0.050: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.050-0.100: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.100-0.150: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.150-0.200: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.200-0.250: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.250-0.300: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.3928
+b 3.10-3.20 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.3927
+b 3.10-3.20 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.3916
+b 3.10-3.20 l 0.50-0.60 u 0.450-0.500: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.500-0.550: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.550-0.600: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.600-0.650: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.10-3.20 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.000-0.050: fail (D G1 cell 0) NC 2.4872
+b 3.10-3.20 l 0.60-0.70 u 0.050-0.100: fail (D G1 cell 0) NC 2.4872
+b 3.10-3.20 l 0.60-0.70 u 0.100-0.150: fail (D G1 cell 0) NC 2.4872
+b 3.10-3.20 l 0.60-0.70 u 0.150-0.200: fail (D G1 cell 0) NC 2.4872
+b 3.10-3.20 l 0.60-0.70 u 0.200-0.250: fail (D G1 cell 0) NC 2.4872
+b 3.10-3.20 l 0.60-0.70 u 0.250-0.300: fail (D G1 cell 0) NC 2.4872
+b 3.10-3.20 l 0.60-0.70 u 0.300-0.350: fail (D G1 cell 0) NC 2.4870
+b 3.10-3.20 l 0.60-0.70 u 0.350-0.400: fail (D G1 cell 0) NC 2.4858
+b 3.10-3.20 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.4833
+b 3.10-3.20 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.4788
+b 3.10-3.20 l 0.60-0.70 u 0.500-0.550: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.550-0.600: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.600-0.650: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.10-3.20 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.000-0.050: fail (D P1 cell 0) NC 2.5815
+b 3.10-3.20 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.5815
+b 3.10-3.20 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.5815
+b 3.10-3.20 l 0.70-0.80 u 0.150-0.200: fail (D G1 cell 0) NC 2.5815
+b 3.10-3.20 l 0.70-0.80 u 0.200-0.250: fail (D G1 cell 0) NC 2.5815
+b 3.10-3.20 l 0.70-0.80 u 0.250-0.300: fail (D G1 cell 0) NC 2.5814
+b 3.10-3.20 l 0.70-0.80 u 0.300-0.350: fail (D G1 cell 0) NC 2.5801
+b 3.10-3.20 l 0.70-0.80 u 0.350-0.400: fail (D G1 cell 0) NC 2.5771
+b 3.10-3.20 l 0.70-0.80 u 0.400-0.450: fail (D G1 cell 0) NC 2.5719
+b 3.10-3.20 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.5640
+b 3.10-3.20 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.5532
+b 3.10-3.20 l 0.70-0.80 u 0.550-0.600: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.600-0.650: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.10-3.20 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.6759
+b 3.10-3.20 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.6759
+b 3.10-3.20 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.6759
+b 3.10-3.20 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.6759
+b 3.10-3.20 l 0.80-0.90 u 0.200-0.250: fail (D G1 cell 0) NC 2.6757
+b 3.10-3.20 l 0.80-0.90 u 0.250-0.300: fail (D G1 cell 0) NC 2.6743
+b 3.10-3.20 l 0.80-0.90 u 0.300-0.350: fail (D G1 cell 0) NC 2.6710
+b 3.10-3.20 l 0.80-0.90 u 0.350-0.400: fail (D G1 cell 0) NC 2.6650
+b 3.10-3.20 l 0.80-0.90 u 0.400-0.450: fail (D G1 cell 0) NC 2.6561
+b 3.10-3.20 l 0.80-0.90 u 0.450-0.500: fail (D G1 cell 0) NC 2.6438
+b 3.10-3.20 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.6277
+b 3.10-3.20 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.6075
+b 3.10-3.20 l 0.80-0.90 u 0.600-0.650: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.10-3.20 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.7703
+b 3.10-3.20 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7703
+b 3.10-3.20 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7703
+b 3.10-3.20 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.7701
+b 3.10-3.20 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.7685
+b 3.10-3.20 l 0.90-1.00 u 0.250-0.300: fail (D G1 cell 0) NC 2.7648
+b 3.10-3.20 l 0.90-1.00 u 0.300-0.350: fail (D G1 cell 0) NC 2.7582
+b 3.10-3.20 l 0.90-1.00 u 0.350-0.400: fail (D G1 cell 0) NC 2.7431
+b 3.10-3.20 l 0.90-1.00 u 0.400-0.450: fail (D G1 cell 0) NC 2.7262
+b 3.10-3.20 l 0.90-1.00 u 0.450-0.500: fail (D G1 cell 0) NC 2.7094
+b 3.10-3.20 l 0.90-1.00 u 0.500-0.550: fail (D G1 cell 0) NC 2.6923
+b 3.10-3.20 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.6659
+b 3.10-3.20 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.6321
+b 3.10-3.20 l 0.90-1.00 u 0.650-0.700: fail (elementary L)
+b 3.10-3.20 l 0.90-1.00 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 0.90-1.00 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 0.90-1.00 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 0.90-1.00 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 0.90-1.00 u 0.900-0.950: fail (elementary L)
+b 3.10-3.20 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8407
+b 3.10-3.20 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8389
+b 3.10-3.20 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8354
+b 3.10-3.20 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8303
+b 3.10-3.20 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8144
+b 3.10-3.20 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.7980
+b 3.10-3.20 l 1.00-1.10 u 0.300-0.350: fail (D G1 cell 0) NC 2.7815
+b 3.10-3.20 l 1.00-1.10 u 0.350-0.400: fail (D G1 cell 0) NC 2.7651
+b 3.10-3.20 l 1.00-1.10 u 0.400-0.450: fail (D G1 cell 0) NC 2.7486
+b 3.10-3.20 l 1.00-1.10 u 0.450-0.500: fail (D G1 cell 0) NC 2.7321
+b 3.10-3.20 l 1.00-1.10 u 0.500-0.550: fail (D G1 cell 0) NC 2.7154
+b 3.10-3.20 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.6971
+b 3.10-3.20 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.6708
+b 3.10-3.20 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.6321
+b 3.10-3.20 l 1.00-1.10 u 0.700-0.750: fail (elementary L)
+b 3.10-3.20 l 1.00-1.10 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 1.00-1.10 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 1.00-1.10 u 0.850-0.900: fail (elementary L)
+b 3.10-3.20 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.8788
+b 3.10-3.20 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.8769
+b 3.10-3.20 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.8662
+b 3.10-3.20 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.8506
+b 3.10-3.20 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.8348
+b 3.10-3.20 l 1.10-1.20 u 0.250-0.300: fail (D G1 cell 0) NC 2.8189
+b 3.10-3.20 l 1.10-1.20 u 0.300-0.350: fail (D G1 cell 0) NC 2.8029
+b 3.10-3.20 l 1.10-1.20 u 0.350-0.400: fail (D G1 cell 0) NC 2.7869
+b 3.10-3.20 l 1.10-1.20 u 0.400-0.450: fail (D G1 cell 0) NC 2.7700
+b 3.10-3.20 l 1.10-1.20 u 0.450-0.500: fail (D G1 cell 0) NC 2.7526
+b 3.10-3.20 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.7350
+b 3.10-3.20 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.7163
+b 3.10-3.20 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.6971
+b 3.10-3.20 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.6708
+b 3.10-3.20 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.6321
+b 3.10-3.20 l 1.10-1.20 u 0.750-0.800: fail (elementary L)
+b 3.10-3.20 l 1.10-1.20 u 0.800-0.850: fail (elementary L)
+b 3.10-3.20 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 2.9148
+b 3.10-3.20 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 2.9002
+b 3.10-3.20 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 2.8853
+b 3.10-3.20 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 2.8702
+b 3.10-3.20 l 1.20-1.30 u 0.200-0.250: fail (D G1 cell 0) NC 2.8548
+b 3.10-3.20 l 1.20-1.30 u 0.250-0.300: fail (D G1 cell 0) NC 2.8387
+b 3.10-3.20 l 1.20-1.30 u 0.300-0.350: fail (D G1 cell 0) NC 2.8224
+b 3.10-3.20 l 1.20-1.30 u 0.350-0.400: fail (D G1 cell 0) NC 2.8058
+b 3.10-3.20 l 1.20-1.30 u 0.400-0.450: fail (D G1 cell 0) NC 2.7889
+b 3.10-3.20 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 2.7718
+b 3.10-3.20 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 2.7541
+b 3.10-3.20 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 2.7353
+b 3.10-3.20 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.7163
+b 3.10-3.20 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.6971
+b 3.10-3.20 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.6708
+b 3.10-3.20 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.6321
+b 3.10-3.20 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 2.9309
+b 3.10-3.20 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 2.9167
+b 3.10-3.20 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 2.9022
+b 3.10-3.20 l 1.30-1.40 u 0.150-0.200: fail (D G1 cell 0) NC 2.8872
+b 3.10-3.20 l 1.30-1.40 u 0.200-0.250: fail (D G1 cell 0) NC 2.8719
+b 3.10-3.20 l 1.30-1.40 u 0.250-0.300: fail (D G1 cell 0) NC 2.8563
+b 3.10-3.20 l 1.30-1.40 u 0.300-0.350: fail (D G1 cell 0) NC 2.8403
+b 3.10-3.20 l 1.30-1.40 u 0.350-0.400: fail (D G1 cell 0) NC 2.8241
+b 3.10-3.20 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 2.8075
+b 3.10-3.20 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 2.7907
+b 3.10-3.20 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 2.7727
+b 3.10-3.20 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 2.7541
+b 3.10-3.20 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 2.7353
+b 3.10-3.20 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.7163
+b 3.10-3.20 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.6971
+b 3.10-3.20 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 2.9457
+b 3.10-3.20 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 2.9321
+b 3.10-3.20 l 1.40-1.50 u 0.100-0.150: fail (D G1 cell 0) NC 2.9180
+b 3.10-3.20 l 1.40-1.50 u 0.150-0.200: fail (D G1 cell 0) NC 2.9035
+b 3.10-3.20 l 1.40-1.50 u 0.200-0.250: fail (D G1 cell 0) NC 2.8887
+b 3.10-3.20 l 1.40-1.50 u 0.250-0.300: fail (D G1 cell 0) NC 2.8735
+b 3.10-3.20 l 1.40-1.50 u 0.300-0.350: fail (D G1 cell 0) NC 2.8579
+b 3.10-3.20 l 1.40-1.50 u 0.350-0.400: fail (D G1 cell 0) NC 2.8421
+b 3.10-3.20 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 2.8259
+b 3.10-3.20 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 2.8092
+b 3.10-3.20 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 2.7911
+b 3.10-3.20 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 2.7727
+b 3.10-3.20 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 2.7541
+b 3.10-3.20 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 2.7353
+b 3.20-3.30 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.20-3.30 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.20-3.30 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.000-0.050: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.050-0.100: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.100-0.150: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.150-0.200: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.200-0.250: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.250-0.300: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.3984
+b 3.20-3.30 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.3983
+b 3.20-3.30 l 0.50-0.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.3973
+b 3.20-3.30 l 0.50-0.60 u 0.500-0.550: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.550-0.600: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.600-0.650: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.650-0.700: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.20-3.30 l 0.50-0.60 u 1.150-1.200: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.000-0.050: fail (D P1 cell 0) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.050-0.100: PASS (D frame plain) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.100-0.150: PASS (D frame plain) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.150-0.200: fail (D G1 cell 0) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.200-0.250: fail (D G1 cell 0) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.250-0.300: fail (D G1 cell 0) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.300-0.350: fail (D G1 cell 0) NC 2.4928
+b 3.20-3.30 l 0.60-0.70 u 0.350-0.400: fail (D G1 cell 0) NC 2.4927
+b 3.20-3.30 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.4915
+b 3.20-3.30 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.4889
+b 3.20-3.30 l 0.60-0.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.4843
+b 3.20-3.30 l 0.60-0.70 u 0.550-0.600: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.600-0.650: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.650-0.700: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.20-3.30 l 0.60-0.70 u 1.100-1.150: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.000-0.050: PASS (D frame plain) NC 2.5872
+b 3.20-3.30 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.5872
+b 3.20-3.30 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.5872
+b 3.20-3.30 l 0.70-0.80 u 0.150-0.200: PASS (D frame plain) NC 2.5872
+b 3.20-3.30 l 0.70-0.80 u 0.200-0.250: fail (D G1 cell 0) NC 2.5872
+b 3.20-3.30 l 0.70-0.80 u 0.250-0.300: fail (D G1 cell 0) NC 2.5872
+b 3.20-3.30 l 0.70-0.80 u 0.300-0.350: fail (D G1 cell 0) NC 2.5870
+b 3.20-3.30 l 0.70-0.80 u 0.350-0.400: fail (D G1 cell 0) NC 2.5857
+b 3.20-3.30 l 0.70-0.80 u 0.400-0.450: fail (D G1 cell 0) NC 2.5827
+b 3.20-3.30 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.5774
+b 3.20-3.30 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.5695
+b 3.20-3.30 l 0.70-0.80 u 0.550-0.600: fail (D G1 cell 0) NC 2.5586
+b 3.20-3.30 l 0.70-0.80 u 0.600-0.650: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.650-0.700: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.20-3.30 l 0.70-0.80 u 1.050-1.100: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.6815
+b 3.20-3.30 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.6815
+b 3.20-3.30 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.6815
+b 3.20-3.30 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.6815
+b 3.20-3.30 l 0.80-0.90 u 0.200-0.250: PASS (D frame plain) NC 2.6815
+b 3.20-3.30 l 0.80-0.90 u 0.250-0.300: fail (D G1 cell 0) NC 2.6814
+b 3.20-3.30 l 0.80-0.90 u 0.300-0.350: fail (D G1 cell 0) NC 2.6799
+b 3.20-3.30 l 0.80-0.90 u 0.350-0.400: fail (D G1 cell 0) NC 2.6766
+b 3.20-3.30 l 0.80-0.90 u 0.400-0.450: fail (D G1 cell 0) NC 2.6706
+b 3.20-3.30 l 0.80-0.90 u 0.450-0.500: fail (D G1 cell 0) NC 2.6616
+b 3.20-3.30 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.6492
+b 3.20-3.30 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.6330
+b 3.20-3.30 l 0.80-0.90 u 0.600-0.650: fail (D G1 cell 0) NC 2.6126
+b 3.20-3.30 l 0.80-0.90 u 0.650-0.700: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 0.80-0.90 u 1.000-1.050: fail (elementary L)
+b 3.20-3.30 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.7759
+b 3.20-3.30 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7759
+b 3.20-3.30 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7759
+b 3.20-3.30 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.7759
+b 3.20-3.30 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.7757
+b 3.20-3.30 l 0.90-1.00 u 0.250-0.300: PASS (D frame plain) NC 2.7742
+b 3.20-3.30 l 0.90-1.00 u 0.300-0.350: fail (D G1 cell 0) NC 2.7704
+b 3.20-3.30 l 0.90-1.00 u 0.350-0.400: fail (D G1 cell 0) NC 2.7637
+b 3.20-3.30 l 0.90-1.00 u 0.400-0.450: fail (D G1 cell 0) NC 2.7537
+b 3.20-3.30 l 0.90-1.00 u 0.450-0.500: fail (D G1 cell 0) NC 2.7398
+b 3.20-3.30 l 0.90-1.00 u 0.500-0.550: fail (D G1 cell 0) NC 2.7217
+b 3.20-3.30 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.6989
+b 3.20-3.30 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.6709
+b 3.20-3.30 l 0.90-1.00 u 0.650-0.700: fail (D G1 cell 0) NC 2.6373
+b 3.20-3.30 l 0.90-1.00 u 0.700-0.750: fail (elementary L)
+b 3.20-3.30 l 0.90-1.00 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 0.90-1.00 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 0.90-1.00 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 0.90-1.00 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 0.90-1.00 u 0.950-1.000: fail (elementary L)
+b 3.20-3.30 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8703
+b 3.20-3.30 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8703
+b 3.20-3.30 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8703
+b 3.20-3.30 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8701
+b 3.20-3.30 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8684
+b 3.20-3.30 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.8613
+b 3.20-3.30 l 1.00-1.10 u 0.300-0.350: PASS (D frame plain) NC 2.8490
+b 3.20-3.30 l 1.00-1.10 u 0.350-0.400: fail (D G1 cell 0) NC 2.8315
+b 3.20-3.30 l 1.00-1.10 u 0.400-0.450: fail (D G1 cell 0) NC 2.8141
+b 3.20-3.30 l 1.00-1.10 u 0.450-0.500: fail (D G1 cell 0) NC 2.7968
+b 3.20-3.30 l 1.00-1.10 u 0.500-0.550: fail (D G1 cell 0) NC 2.7792
+b 3.20-3.30 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.7541
+b 3.20-3.30 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.7170
+b 3.20-3.30 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.6772
+b 3.20-3.30 l 1.00-1.10 u 0.700-0.750: fail (D G1 cell 0) NC 2.6378
+b 3.20-3.30 l 1.00-1.10 u 0.750-0.800: fail (elementary L)
+b 3.20-3.30 l 1.00-1.10 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 1.00-1.10 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 1.00-1.10 u 0.900-0.950: fail (elementary L)
+b 3.20-3.30 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.9323
+b 3.20-3.30 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.9304
+b 3.20-3.30 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.9269
+b 3.20-3.30 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.9216
+b 3.20-3.30 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.9052
+b 3.20-3.30 l 1.10-1.20 u 0.250-0.300: PASS (D frame plain) NC 2.8883
+b 3.20-3.30 l 1.10-1.20 u 0.300-0.350: fail (D G1 cell 0) NC 2.8713
+b 3.20-3.30 l 1.10-1.20 u 0.350-0.400: fail (D G1 cell 0) NC 2.8543
+b 3.20-3.30 l 1.10-1.20 u 0.400-0.450: fail (D G1 cell 0) NC 2.8372
+b 3.20-3.30 l 1.10-1.20 u 0.450-0.500: fail (D G1 cell 0) NC 2.8202
+b 3.20-3.30 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.8030
+b 3.20-3.30 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.7841
+b 3.20-3.30 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.7569
+b 3.20-3.30 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.7170
+b 3.20-3.30 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.6772
+b 3.20-3.30 l 1.10-1.20 u 0.750-0.800: fail (D G1 cell 0) NC 2.6378
+b 3.20-3.30 l 1.10-1.20 u 0.800-0.850: fail (elementary L)
+b 3.20-3.30 l 1.10-1.20 u 0.850-0.900: fail (elementary L)
+b 3.20-3.30 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 2.9716
+b 3.20-3.30 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 2.9697
+b 3.20-3.30 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 2.9587
+b 3.20-3.30 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 2.9426
+b 3.20-3.30 l 1.20-1.30 u 0.200-0.250: PASS (D frame plain) NC 2.9263
+b 3.20-3.30 l 1.20-1.30 u 0.250-0.300: fail (D G1 cell 0) NC 2.9098
+b 3.20-3.30 l 1.20-1.30 u 0.300-0.350: fail (D G1 cell 0) NC 2.8933
+b 3.20-3.30 l 1.20-1.30 u 0.350-0.400: fail (D G1 cell 0) NC 2.8768
+b 3.20-3.30 l 1.20-1.30 u 0.400-0.450: fail (D G1 cell 0) NC 2.8593
+b 3.20-3.30 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 2.8414
+b 3.20-3.30 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 2.8232
+b 3.20-3.30 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 2.8039
+b 3.20-3.30 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.7841
+b 3.20-3.30 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.7569
+b 3.20-3.30 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.7170
+b 3.20-3.30 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.6772
+b 3.20-3.30 l 1.20-1.30 u 0.800-0.850: fail (D G1 cell 0) NC 2.6378
+b 3.20-3.30 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 3.0088
+b 3.20-3.30 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 2.9938
+b 3.20-3.30 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 2.9784
+b 3.20-3.30 l 1.30-1.40 u 0.150-0.200: PASS (D frame plain) NC 2.9628
+b 3.20-3.30 l 1.30-1.40 u 0.200-0.250: fail (D G1 cell 0) NC 2.9469
+b 3.20-3.30 l 1.30-1.40 u 0.250-0.300: fail (D G1 cell 0) NC 2.9303
+b 3.20-3.30 l 1.30-1.40 u 0.300-0.350: fail (D G1 cell 0) NC 2.9134
+b 3.20-3.30 l 1.30-1.40 u 0.350-0.400: fail (D G1 cell 0) NC 2.8963
+b 3.20-3.30 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 2.8788
+b 3.20-3.30 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 2.8612
+b 3.20-3.30 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 2.8430
+b 3.20-3.30 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 2.8235
+b 3.20-3.30 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 2.8039
+b 3.20-3.30 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.7841
+b 3.20-3.30 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.7569
+b 3.20-3.30 l 1.30-1.40 u 0.750-0.800: fail (D G1 cell 0) NC 2.7170
+b 3.20-3.30 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 3.0254
+b 3.20-3.30 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 3.0108
+b 3.20-3.30 l 1.40-1.50 u 0.100-0.150: PASS (D frame plain) NC 2.9958
+b 3.20-3.30 l 1.40-1.50 u 0.150-0.200: fail (D G1 cell 0) NC 2.9804
+b 3.20-3.30 l 1.40-1.50 u 0.200-0.250: fail (D G1 cell 0) NC 2.9646
+b 3.20-3.30 l 1.40-1.50 u 0.250-0.300: fail (D G1 cell 0) NC 2.9484
+b 3.20-3.30 l 1.40-1.50 u 0.300-0.350: fail (D G1 cell 0) NC 2.9319
+b 3.20-3.30 l 1.40-1.50 u 0.350-0.400: fail (D G1 cell 0) NC 2.9152
+b 3.20-3.30 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 2.8981
+b 3.20-3.30 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 2.8808
+b 3.20-3.30 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 2.8622
+b 3.20-3.30 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 2.8430
+b 3.20-3.30 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 2.8235
+b 3.20-3.30 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 2.8039
+b 3.20-3.30 l 1.40-1.50 u 0.700-0.750: fail (D G1 cell 0) NC 2.7841
+b 3.20-3.30 l 1.50-1.60 u 0.000-0.050: PASS (D frame plain) NC 3.0407
+b 3.20-3.30 l 1.50-1.60 u 0.050-0.100: PASS (D frame plain) NC 3.0266
+b 3.20-3.30 l 1.50-1.60 u 0.100-0.150: fail (D G1 cell 0) NC 3.0121
+b 3.20-3.30 l 1.50-1.60 u 0.150-0.200: fail (D G1 cell 0) NC 2.9972
+b 3.20-3.30 l 1.50-1.60 u 0.200-0.250: fail (D G1 cell 0) NC 2.9819
+b 3.20-3.30 l 1.50-1.60 u 0.250-0.300: fail (D G1 cell 0) NC 2.9662
+b 3.20-3.30 l 1.50-1.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.9501
+b 3.20-3.30 l 1.50-1.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.9338
+b 3.20-3.30 l 1.50-1.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.9171
+b 3.20-3.30 l 1.50-1.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.8998
+b 3.20-3.30 l 1.50-1.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.8811
+b 3.20-3.30 l 1.50-1.60 u 0.550-0.600: fail (D G1 cell 0) NC 2.8622
+b 3.20-3.30 l 1.50-1.60 u 0.600-0.650: fail (D G1 cell 0) NC 2.8430
+b 3.20-3.30 l 1.50-1.60 u 0.650-0.700: fail (D G1 cell 0) NC 2.8235
+b 3.30-3.40 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.30-3.40 l 0.30-0.40 u 1.300-1.350: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.30-3.40 l 0.40-0.50 u 1.250-1.300: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.000-0.050: PASS (D frame plain) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.050-0.100: PASS (D frame plain) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.100-0.150: PASS (D frame plain) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.150-0.200: fail (D G1 cell 0) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.200-0.250: fail (D G1 cell 0) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.250-0.300: fail (D G1 cell 0) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.4041
+b 3.30-3.40 l 0.50-0.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.4039
+b 3.30-3.40 l 0.50-0.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.4029
+b 3.30-3.40 l 0.50-0.60 u 0.550-0.600: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.600-0.650: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.650-0.700: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 1.150-1.200: fail (elementary L)
+b 3.30-3.40 l 0.50-0.60 u 1.200-1.250: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.000-0.050: PASS (D frame plain) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.050-0.100: PASS (D frame plain) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.100-0.150: PASS (D frame plain) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.150-0.200: PASS (D frame plain) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.200-0.250: fail (D G1 cell 0) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.250-0.300: fail (D G1 cell 0) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.300-0.350: fail (D G1 cell 0) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.350-0.400: fail (D G1 cell 0) NC 2.4984
+b 3.30-3.40 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.4983
+b 3.30-3.40 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.4971
+b 3.30-3.40 l 0.60-0.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.4945
+b 3.30-3.40 l 0.60-0.70 u 0.550-0.600: fail (D G1 cell 0) NC 2.4899
+b 3.30-3.40 l 0.60-0.70 u 0.600-0.650: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.650-0.700: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.700-0.750: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 1.100-1.150: fail (elementary L)
+b 3.30-3.40 l 0.60-0.70 u 1.150-1.200: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.000-0.050: PASS (D frame plain) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.150-0.200: PASS (D frame plain) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.200-0.250: PASS (D frame plain) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.250-0.300: fail (D G1 cell 0) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.300-0.350: fail (D G1 cell 0) NC 2.5928
+b 3.30-3.40 l 0.70-0.80 u 0.350-0.400: fail (D G1 cell 0) NC 2.5926
+b 3.30-3.40 l 0.70-0.80 u 0.400-0.450: fail (D G1 cell 0) NC 2.5913
+b 3.30-3.40 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.5883
+b 3.30-3.40 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.5830
+b 3.30-3.40 l 0.70-0.80 u 0.550-0.600: fail (D G1 cell 0) NC 2.5750
+b 3.30-3.40 l 0.70-0.80 u 0.600-0.650: fail (D G1 cell 0) NC 2.5640
+b 3.30-3.40 l 0.70-0.80 u 0.650-0.700: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.700-0.750: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 1.050-1.100: fail (elementary L)
+b 3.30-3.40 l 0.70-0.80 u 1.100-1.150: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.6872
+b 3.30-3.40 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.6872
+b 3.30-3.40 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.6872
+b 3.30-3.40 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.6872
+b 3.30-3.40 l 0.80-0.90 u 0.200-0.250: PASS (D frame plain) NC 2.6872
+b 3.30-3.40 l 0.80-0.90 u 0.250-0.300: PASS (D frame plain) NC 2.6872
+b 3.30-3.40 l 0.80-0.90 u 0.300-0.350: fail (D G1 cell 0) NC 2.6870
+b 3.30-3.40 l 0.80-0.90 u 0.350-0.400: fail (D G1 cell 0) NC 2.6855
+b 3.30-3.40 l 0.80-0.90 u 0.400-0.450: fail (D G1 cell 0) NC 2.6822
+b 3.30-3.40 l 0.80-0.90 u 0.450-0.500: fail (D G1 cell 0) NC 2.6761
+b 3.30-3.40 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.6671
+b 3.30-3.40 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.6546
+b 3.30-3.40 l 0.80-0.90 u 0.600-0.650: fail (D G1 cell 0) NC 2.6383
+b 3.30-3.40 l 0.80-0.90 u 0.650-0.700: fail (D G1 cell 0) NC 2.6178
+b 3.30-3.40 l 0.80-0.90 u 0.700-0.750: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 0.80-0.90 u 1.050-1.100: fail (elementary L)
+b 3.30-3.40 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.7815
+b 3.30-3.40 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7815
+b 3.30-3.40 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7815
+b 3.30-3.40 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.7815
+b 3.30-3.40 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.7815
+b 3.30-3.40 l 0.90-1.00 u 0.250-0.300: PASS (D frame plain) NC 2.7814
+b 3.30-3.40 l 0.90-1.00 u 0.300-0.350: PASS (D frame plain) NC 2.7798
+b 3.30-3.40 l 0.90-1.00 u 0.350-0.400: fail (D G1 cell 0) NC 2.7760
+b 3.30-3.40 l 0.90-1.00 u 0.400-0.450: fail (D G1 cell 0) NC 2.7693
+b 3.30-3.40 l 0.90-1.00 u 0.450-0.500: fail (D G1 cell 0) NC 2.7592
+b 3.30-3.40 l 0.90-1.00 u 0.500-0.550: fail (D G1 cell 0) NC 2.7452
+b 3.30-3.40 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.7270
+b 3.30-3.40 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.7040
+b 3.30-3.40 l 0.90-1.00 u 0.650-0.700: fail (D G1 cell 0) NC 2.6758
+b 3.30-3.40 l 0.90-1.00 u 0.700-0.750: fail (D G1 cell 0) NC 2.6420
+b 3.30-3.40 l 0.90-1.00 u 0.750-0.800: fail (elementary L)
+b 3.30-3.40 l 0.90-1.00 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 0.90-1.00 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 0.90-1.00 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 0.90-1.00 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 0.90-1.00 u 1.000-1.050: fail (elementary L)
+b 3.30-3.40 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8759
+b 3.30-3.40 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8759
+b 3.30-3.40 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8759
+b 3.30-3.40 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8759
+b 3.30-3.40 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8757
+b 3.30-3.40 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.8740
+b 3.30-3.40 l 1.00-1.10 u 0.300-0.350: PASS (D frame plain) NC 2.8699
+b 3.30-3.40 l 1.00-1.10 u 0.350-0.400: PASS (D frame plain) NC 2.8624
+b 3.30-3.40 l 1.00-1.10 u 0.400-0.450: fail (D G1 cell 0) NC 2.8512
+b 3.30-3.40 l 1.00-1.10 u 0.450-0.500: fail (D G1 cell 0) NC 2.8358
+b 3.30-3.40 l 1.00-1.10 u 0.500-0.550: fail (D G1 cell 0) NC 2.8157
+b 3.30-3.40 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.7902
+b 3.30-3.40 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.7591
+b 3.30-3.40 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.7218
+b 3.30-3.40 l 1.00-1.10 u 0.700-0.750: fail (D G1 cell 0) NC 2.6819
+b 3.30-3.40 l 1.00-1.10 u 0.750-0.800: fail (D G1 cell 0) NC 2.6425
+b 3.30-3.40 l 1.00-1.10 u 0.800-0.850: fail (elementary L)
+b 3.30-3.40 l 1.00-1.10 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 1.00-1.10 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 1.00-1.10 u 0.950-1.000: fail (elementary L)
+b 3.30-3.40 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.9703
+b 3.30-3.40 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.9703
+b 3.30-3.40 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.9703
+b 3.30-3.40 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.9687
+b 3.30-3.40 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.9607
+b 3.30-3.40 l 1.10-1.20 u 0.250-0.300: PASS (D frame plain) NC 2.9507
+b 3.30-3.40 l 1.10-1.20 u 0.300-0.350: PASS (D frame plain) NC 2.9380
+b 3.30-3.40 l 1.10-1.20 u 0.350-0.400: fail (D G1 cell 0) NC 2.9200
+b 3.30-3.40 l 1.10-1.20 u 0.400-0.450: fail (D G1 cell 0) NC 2.9021
+b 3.30-3.40 l 1.10-1.20 u 0.450-0.500: fail (D G1 cell 0) NC 2.8842
+b 3.30-3.40 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.8660
+b 3.30-3.40 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.8412
+b 3.30-3.40 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.8024
+b 3.30-3.40 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.7619
+b 3.30-3.40 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.7218
+b 3.30-3.40 l 1.10-1.20 u 0.750-0.800: fail (D G1 cell 0) NC 2.6819
+b 3.30-3.40 l 1.10-1.20 u 0.800-0.850: fail (D G1 cell 0) NC 2.6425
+b 3.30-3.40 l 1.10-1.20 u 0.850-0.900: fail (elementary L)
+b 3.30-3.40 l 1.10-1.20 u 0.900-0.950: fail (elementary L)
+b 3.30-3.40 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 3.0239
+b 3.30-3.40 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 3.0220
+b 3.30-3.40 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 3.0184
+b 3.30-3.40 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 3.0129
+b 3.30-3.40 l 1.20-1.30 u 0.200-0.250: PASS (D frame plain) NC 2.9959
+b 3.30-3.40 l 1.20-1.30 u 0.250-0.300: PASS (D frame plain) NC 2.9785
+b 3.30-3.40 l 1.20-1.30 u 0.300-0.350: fail (D G1 cell 0) NC 2.9610
+b 3.30-3.40 l 1.20-1.30 u 0.350-0.400: fail (D G1 cell 0) NC 2.9434
+b 3.30-3.40 l 1.20-1.30 u 0.400-0.450: fail (D G1 cell 0) NC 2.9259
+b 3.30-3.40 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 2.9084
+b 3.30-3.40 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 2.8906
+b 3.30-3.40 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 2.8711
+b 3.30-3.40 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.8432
+b 3.30-3.40 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.8024
+b 3.30-3.40 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.7619
+b 3.30-3.40 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.7218
+b 3.30-3.40 l 1.20-1.30 u 0.800-0.850: fail (D G1 cell 0) NC 2.6819
+b 3.30-3.40 l 1.20-1.30 u 0.850-0.900: fail (D G1 cell 0) NC 2.6425
+b 3.30-3.40 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 3.0645
+b 3.30-3.40 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 3.0625
+b 3.30-3.40 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 3.0512
+b 3.30-3.40 l 1.30-1.40 u 0.150-0.200: PASS (D frame plain) NC 3.0345
+b 3.30-3.40 l 1.30-1.40 u 0.200-0.250: PASS (D frame plain) NC 3.0177
+b 3.30-3.40 l 1.30-1.40 u 0.250-0.300: fail (D G1 cell 0) NC 3.0008
+b 3.30-3.40 l 1.30-1.40 u 0.300-0.350: fail (D G1 cell 0) NC 2.9837
+b 3.30-3.40 l 1.30-1.40 u 0.350-0.400: fail (D G1 cell 0) NC 2.9667
+b 3.30-3.40 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 2.9487
+b 3.30-3.40 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 2.9302
+b 3.30-3.40 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 2.9114
+b 3.30-3.40 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 2.8915
+b 3.30-3.40 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 2.8711
+b 3.30-3.40 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.8432
+b 3.30-3.40 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.8024
+b 3.30-3.40 l 1.30-1.40 u 0.750-0.800: fail (D G1 cell 0) NC 2.7619
+b 3.30-3.40 l 1.30-1.40 u 0.800-0.850: fail (D G1 cell 0) NC 2.7218
+b 3.30-3.40 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 3.1029
+b 3.30-3.40 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 3.0873
+b 3.30-3.40 l 1.40-1.50 u 0.100-0.150: PASS (D frame plain) NC 3.0715
+b 3.30-3.40 l 1.40-1.50 u 0.150-0.200: PASS (D frame plain) NC 3.0554
+b 3.30-3.40 l 1.40-1.50 u 0.200-0.250: fail (D G1 cell 0) NC 3.0390
+b 3.30-3.40 l 1.40-1.50 u 0.250-0.300: fail (D G1 cell 0) NC 3.0219
+b 3.30-3.40 l 1.40-1.50 u 0.300-0.350: fail (D G1 cell 0) NC 3.0045
+b 3.30-3.40 l 1.40-1.50 u 0.350-0.400: fail (D G1 cell 0) NC 2.9868
+b 3.30-3.40 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 2.9688
+b 3.30-3.40 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 2.9506
+b 3.30-3.40 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 2.9318
+b 3.30-3.40 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 2.9118
+b 3.30-3.40 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 2.8915
+b 3.30-3.40 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 2.8711
+b 3.30-3.40 l 1.40-1.50 u 0.700-0.750: fail (D G1 cell 0) NC 2.8432
+b 3.30-3.40 l 1.40-1.50 u 0.750-0.800: fail (D G1 cell 0) NC 2.8024
+b 3.30-3.40 l 1.50-1.60 u 0.000-0.050: PASS (D frame plain) NC 3.1200
+b 3.30-3.40 l 1.50-1.60 u 0.050-0.100: PASS (D frame plain) NC 3.1049
+b 3.30-3.40 l 1.50-1.60 u 0.100-0.150: PASS (D frame plain) NC 3.0894
+b 3.30-3.40 l 1.50-1.60 u 0.150-0.200: fail (D G1 cell 0) NC 3.0735
+b 3.30-3.40 l 1.50-1.60 u 0.200-0.250: fail (D G1 cell 0) NC 3.0572
+b 3.30-3.40 l 1.50-1.60 u 0.250-0.300: fail (D G1 cell 0) NC 3.0406
+b 3.30-3.40 l 1.50-1.60 u 0.300-0.350: fail (D G1 cell 0) NC 3.0236
+b 3.30-3.40 l 1.50-1.60 u 0.350-0.400: fail (D G1 cell 0) NC 3.0063
+b 3.30-3.40 l 1.50-1.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.9887
+b 3.30-3.40 l 1.50-1.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.9708
+b 3.30-3.40 l 1.50-1.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.9516
+b 3.30-3.40 l 1.50-1.60 u 0.550-0.600: fail (D G1 cell 0) NC 2.9318
+b 3.30-3.40 l 1.50-1.60 u 0.600-0.650: fail (D G1 cell 0) NC 2.9118
+b 3.30-3.40 l 1.50-1.60 u 0.650-0.700: fail (D G1 cell 0) NC 2.8915
+b 3.30-3.40 l 1.50-1.60 u 0.700-0.750: fail (D G1 cell 0) NC 2.8711
+b 3.30-3.40 l 1.60-1.70 u 0.000-0.050: PASS (D frame plain) NC 3.1357
+b 3.30-3.40 l 1.60-1.70 u 0.050-0.100: PASS (D frame plain) NC 3.1212
+b 3.30-3.40 l 1.60-1.70 u 0.100-0.150: fail (D G1 cell 0) NC 3.1063
+b 3.30-3.40 l 1.60-1.70 u 0.150-0.200: fail (D G1 cell 0) NC 3.0909
+b 3.30-3.40 l 1.60-1.70 u 0.200-0.250: fail (D G1 cell 0) NC 3.0751
+b 3.30-3.40 l 1.60-1.70 u 0.250-0.300: fail (D G1 cell 0) NC 3.0589
+b 3.30-3.40 l 1.60-1.70 u 0.300-0.350: fail (D G1 cell 0) NC 3.0423
+b 3.30-3.40 l 1.60-1.70 u 0.350-0.400: fail (D G1 cell 0) NC 3.0254
+b 3.30-3.40 l 1.60-1.70 u 0.400-0.450: fail (D G1 cell 0) NC 3.0083
+b 3.30-3.40 l 1.60-1.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.9904
+b 3.30-3.40 l 1.60-1.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.9711
+b 3.30-3.40 l 1.60-1.70 u 0.550-0.600: fail (D G1 cell 0) NC 2.9516
+b 3.30-3.40 l 1.60-1.70 u 0.600-0.650: fail (D G1 cell 0) NC 2.9318
+b 3.30-3.40 l 1.60-1.70 u 0.650-0.700: fail (D G1 cell 0) NC 2.9118
+b 3.40-3.50 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.300-1.350: fail (elementary L)
+b 3.40-3.50 l 0.30-0.40 u 1.350-1.400: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.250-1.300: fail (elementary L)
+b 3.40-3.50 l 0.40-0.50 u 1.300-1.350: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.000-0.050: PASS (D frame plain) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.050-0.100: PASS (D frame plain) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.100-0.150: PASS (D frame plain) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.150-0.200: PASS (D frame plain) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.200-0.250: PASS (D frame plain) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.250-0.300: fail (D G1 cell 0) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.4097
+b 3.40-3.50 l 0.50-0.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.4096
+b 3.40-3.50 l 0.50-0.60 u 0.550-0.600: fail (D G1 cell 0) NC 2.4085
+b 3.40-3.50 l 0.50-0.60 u 0.600-0.650: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.650-0.700: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 1.150-1.200: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 1.200-1.250: fail (elementary L)
+b 3.40-3.50 l 0.50-0.60 u 1.250-1.300: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.000-0.050: PASS (D frame plain) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.050-0.100: PASS (D frame plain) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.100-0.150: PASS (D frame plain) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.150-0.200: PASS (D frame plain) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.200-0.250: PASS (D frame plain) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.250-0.300: PASS (D frame plain) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.300-0.350: fail (D G1 cell 0) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.350-0.400: fail (D G1 cell 0) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.5041
+b 3.40-3.50 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.5039
+b 3.40-3.50 l 0.60-0.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.5027
+b 3.40-3.50 l 0.60-0.70 u 0.550-0.600: fail (D G1 cell 0) NC 2.5001
+b 3.40-3.50 l 0.60-0.70 u 0.600-0.650: fail (D G1 cell 0) NC 2.4954
+b 3.40-3.50 l 0.60-0.70 u 0.650-0.700: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.700-0.750: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 1.100-1.150: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 1.150-1.200: fail (elementary L)
+b 3.40-3.50 l 0.60-0.70 u 1.200-1.250: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 0.000-0.050: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.150-0.200: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.200-0.250: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.250-0.300: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.300-0.350: PASS (D frame plain) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.350-0.400: fail (D G1 cell 0) NC 2.5984
+b 3.40-3.50 l 0.70-0.80 u 0.400-0.450: fail (D G1 cell 0) NC 2.5983
+b 3.40-3.50 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.5969
+b 3.40-3.50 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.5939
+b 3.40-3.50 l 0.70-0.80 u 0.550-0.600: fail (D G1 cell 0) NC 2.5886
+b 3.40-3.50 l 0.70-0.80 u 0.600-0.650: fail (D G1 cell 0) NC 2.5805
+b 3.40-3.50 l 0.70-0.80 u 0.650-0.700: fail (D G1 cell 0) NC 2.5694
+b 3.40-3.50 l 0.70-0.80 u 0.700-0.750: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 0.750-0.800: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 1.100-1.150: fail (elementary L)
+b 3.40-3.50 l 0.70-0.80 u 1.150-1.200: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.200-0.250: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.250-0.300: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.300-0.350: PASS (D frame plain) NC 2.6928
+b 3.40-3.50 l 0.80-0.90 u 0.350-0.400: PASS (D frame plain) NC 2.6926
+b 3.40-3.50 l 0.80-0.90 u 0.400-0.450: fail (D G1 cell 0) NC 2.6912
+b 3.40-3.50 l 0.80-0.90 u 0.450-0.500: fail (D G1 cell 0) NC 2.6878
+b 3.40-3.50 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.6817
+b 3.40-3.50 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.6726
+b 3.40-3.50 l 0.80-0.90 u 0.600-0.650: fail (D G1 cell 0) NC 2.6600
+b 3.40-3.50 l 0.80-0.90 u 0.650-0.700: fail (D G1 cell 0) NC 2.6436
+b 3.40-3.50 l 0.80-0.90 u 0.700-0.750: fail (D G1 cell 0) NC 2.6229
+b 3.40-3.50 l 0.80-0.90 u 0.750-0.800: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 0.80-0.90 u 1.100-1.150: fail (elementary L)
+b 3.40-3.50 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.7872
+b 3.40-3.50 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7872
+b 3.40-3.50 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7872
+b 3.40-3.50 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.7872
+b 3.40-3.50 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.7872
+b 3.40-3.50 l 0.90-1.00 u 0.250-0.300: PASS (D frame plain) NC 2.7872
+b 3.40-3.50 l 0.90-1.00 u 0.300-0.350: PASS (D frame plain) NC 2.7870
+b 3.40-3.50 l 0.90-1.00 u 0.350-0.400: PASS (D frame plain) NC 2.7854
+b 3.40-3.50 l 0.90-1.00 u 0.400-0.450: PASS (D frame plain) NC 2.7816
+b 3.40-3.50 l 0.90-1.00 u 0.450-0.500: fail (D G1 cell 0) NC 2.7748
+b 3.40-3.50 l 0.90-1.00 u 0.500-0.550: fail (D G1 cell 0) NC 2.7647
+b 3.40-3.50 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.7506
+b 3.40-3.50 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.7323
+b 3.40-3.50 l 0.90-1.00 u 0.650-0.700: fail (D G1 cell 0) NC 2.7091
+b 3.40-3.50 l 0.90-1.00 u 0.700-0.750: fail (D G1 cell 0) NC 2.6808
+b 3.40-3.50 l 0.90-1.00 u 0.750-0.800: fail (D G1 cell 0) NC 2.6468
+b 3.40-3.50 l 0.90-1.00 u 0.800-0.850: fail (elementary L)
+b 3.40-3.50 l 0.90-1.00 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 0.90-1.00 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 0.90-1.00 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 0.90-1.00 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 0.90-1.00 u 1.050-1.100: fail (elementary L)
+b 3.40-3.50 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8815
+b 3.40-3.50 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8815
+b 3.40-3.50 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8815
+b 3.40-3.50 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8815
+b 3.40-3.50 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8815
+b 3.40-3.50 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.8813
+b 3.40-3.50 l 1.00-1.10 u 0.300-0.350: PASS (D frame plain) NC 2.8796
+b 3.40-3.50 l 1.00-1.10 u 0.350-0.400: PASS (D frame plain) NC 2.8755
+b 3.40-3.50 l 1.00-1.10 u 0.400-0.450: PASS (D frame plain) NC 2.8680
+b 3.40-3.50 l 1.00-1.10 u 0.450-0.500: fail (D G1 cell 0) NC 2.8567
+b 3.40-3.50 l 1.00-1.10 u 0.500-0.550: fail (D G1 cell 0) NC 2.8412
+b 3.40-3.50 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.8209
+b 3.40-3.50 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.7954
+b 3.40-3.50 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.7641
+b 3.40-3.50 l 1.00-1.10 u 0.700-0.750: fail (D G1 cell 0) NC 2.7265
+b 3.40-3.50 l 1.00-1.10 u 0.750-0.800: fail (D G1 cell 0) NC 2.6867
+b 3.40-3.50 l 1.00-1.10 u 0.800-0.850: fail (D G1 cell 0) NC 2.6472
+b 3.40-3.50 l 1.00-1.10 u 0.850-0.900: fail (elementary L)
+b 3.40-3.50 l 1.00-1.10 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 1.00-1.10 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 1.00-1.10 u 1.000-1.050: fail (elementary L)
+b 3.40-3.50 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.9759
+b 3.40-3.50 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.9759
+b 3.40-3.50 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.9759
+b 3.40-3.50 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.9759
+b 3.40-3.50 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.9757
+b 3.40-3.50 l 1.10-1.20 u 0.250-0.300: PASS (D frame plain) NC 2.9739
+b 3.40-3.50 l 1.10-1.20 u 0.300-0.350: PASS (D frame plain) NC 2.9693
+b 3.40-3.50 l 1.10-1.20 u 0.350-0.400: PASS (D frame plain) NC 2.9611
+b 3.40-3.50 l 1.10-1.20 u 0.400-0.450: fail (D G1 cell 0) NC 2.9473
+b 3.40-3.50 l 1.10-1.20 u 0.450-0.500: fail (D G1 cell 0) NC 2.9277
+b 3.40-3.50 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.9057
+b 3.40-3.50 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.8813
+b 3.40-3.50 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.8473
+b 3.40-3.50 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.8073
+b 3.40-3.50 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.7667
+b 3.40-3.50 l 1.10-1.20 u 0.750-0.800: fail (D G1 cell 0) NC 2.7265
+b 3.40-3.50 l 1.10-1.20 u 0.800-0.850: fail (D G1 cell 0) NC 2.6867
+b 3.40-3.50 l 1.10-1.20 u 0.850-0.900: fail (D G1 cell 0) NC 2.6472
+b 3.40-3.50 l 1.10-1.20 u 0.900-0.950: fail (elementary L)
+b 3.40-3.50 l 1.10-1.20 u 0.950-1.000: fail (elementary L)
+b 3.40-3.50 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 3.0703
+b 3.40-3.50 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 3.0692
+b 3.40-3.50 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 3.0648
+b 3.40-3.50 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 3.0586
+b 3.40-3.50 l 1.20-1.30 u 0.200-0.250: PASS (D frame plain) NC 3.0504
+b 3.40-3.50 l 1.20-1.30 u 0.250-0.300: PASS (D frame plain) NC 3.0402
+b 3.40-3.50 l 1.20-1.30 u 0.300-0.350: PASS (D frame plain) NC 3.0270
+b 3.40-3.50 l 1.20-1.30 u 0.350-0.400: fail (D G1 cell 0) NC 3.0085
+b 3.40-3.50 l 1.20-1.30 u 0.400-0.450: fail (D G1 cell 0) NC 2.9900
+b 3.40-3.50 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 2.9716
+b 3.40-3.50 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 2.9529
+b 3.40-3.50 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 2.9273
+b 3.40-3.50 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.8892
+b 3.40-3.50 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.8481
+b 3.40-3.50 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.8073
+b 3.40-3.50 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.7667
+b 3.40-3.50 l 1.20-1.30 u 0.800-0.850: fail (D G1 cell 0) NC 2.7265
+b 3.40-3.50 l 1.20-1.30 u 0.850-0.900: fail (D G1 cell 0) NC 2.6867
+b 3.40-3.50 l 1.20-1.30 u 0.900-0.950: fail (D G1 cell 0) NC 2.6472
+b 3.40-3.50 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 3.1156
+b 3.40-3.50 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 3.1136
+b 3.40-3.50 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 3.1098
+b 3.40-3.50 l 1.30-1.40 u 0.150-0.200: PASS (D frame plain) NC 3.1042
+b 3.40-3.50 l 1.30-1.40 u 0.200-0.250: PASS (D frame plain) NC 3.0867
+b 3.40-3.50 l 1.30-1.40 u 0.250-0.300: PASS (D frame plain) NC 3.0688
+b 3.40-3.50 l 1.30-1.40 u 0.300-0.350: fail (D G1 cell 0) NC 3.0507
+b 3.40-3.50 l 1.30-1.40 u 0.350-0.400: fail (D G1 cell 0) NC 3.0326
+b 3.40-3.50 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 3.0146
+b 3.40-3.50 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 2.9965
+b 3.40-3.50 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 2.9781
+b 3.40-3.50 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 2.9581
+b 3.40-3.50 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 2.9306
+b 3.40-3.50 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.8892
+b 3.40-3.50 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.8481
+b 3.40-3.50 l 1.30-1.40 u 0.750-0.800: fail (D G1 cell 0) NC 2.8073
+b 3.40-3.50 l 1.30-1.40 u 0.800-0.850: fail (D G1 cell 0) NC 2.7667
+b 3.40-3.50 l 1.30-1.40 u 0.850-0.900: fail (D G1 cell 0) NC 2.7265
+b 3.40-3.50 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 3.1574
+b 3.40-3.50 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 3.1553
+b 3.40-3.50 l 1.40-1.50 u 0.100-0.150: PASS (D frame plain) NC 3.1436
+b 3.40-3.50 l 1.40-1.50 u 0.150-0.200: PASS (D frame plain) NC 3.1265
+b 3.40-3.50 l 1.40-1.50 u 0.200-0.250: PASS (D frame plain) NC 3.1092
+b 3.40-3.50 l 1.40-1.50 u 0.250-0.300: fail (D G1 cell 0) NC 3.0917
+b 3.40-3.50 l 1.40-1.50 u 0.300-0.350: fail (D G1 cell 0) NC 3.0742
+b 3.40-3.50 l 1.40-1.50 u 0.350-0.400: fail (D G1 cell 0) NC 3.0566
+b 3.40-3.50 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 3.0381
+b 3.40-3.50 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 3.0190
+b 3.40-3.50 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 2.9997
+b 3.40-3.50 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 2.9791
+b 3.40-3.50 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 2.9581
+b 3.40-3.50 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 2.9306
+b 3.40-3.50 l 1.40-1.50 u 0.700-0.750: fail (D G1 cell 0) NC 2.8892
+b 3.40-3.50 l 1.40-1.50 u 0.750-0.800: fail (D G1 cell 0) NC 2.8481
+b 3.40-3.50 l 1.40-1.50 u 0.800-0.850: fail (D G1 cell 0) NC 2.8073
+b 3.40-3.50 l 1.50-1.60 u 0.000-0.050: PASS (D frame plain) NC 3.1969
+b 3.40-3.50 l 1.50-1.60 u 0.050-0.100: PASS (D frame plain) NC 3.1809
+b 3.40-3.50 l 1.50-1.60 u 0.100-0.150: PASS (D frame plain) NC 3.1645
+b 3.40-3.50 l 1.50-1.60 u 0.150-0.200: PASS (D frame plain) NC 3.1480
+b 3.40-3.50 l 1.50-1.60 u 0.200-0.250: fail (D G1 cell 0) NC 3.1311
+b 3.40-3.50 l 1.50-1.60 u 0.250-0.300: fail (D G1 cell 0) NC 3.1134
+b 3.40-3.50 l 1.50-1.60 u 0.300-0.350: fail (D G1 cell 0) NC 3.0955
+b 3.40-3.50 l 1.50-1.60 u 0.350-0.400: fail (D G1 cell 0) NC 3.0773
+b 3.40-3.50 l 1.50-1.60 u 0.400-0.450: fail (D G1 cell 0) NC 3.0588
+b 3.40-3.50 l 1.50-1.60 u 0.450-0.500: fail (D G1 cell 0) NC 3.0400
+b 3.40-3.50 l 1.50-1.60 u 0.500-0.550: fail (D G1 cell 0) NC 3.0206
+b 3.40-3.50 l 1.50-1.60 u 0.550-0.600: fail (D G1 cell 0) NC 3.0000
+b 3.40-3.50 l 1.50-1.60 u 0.600-0.650: fail (D G1 cell 0) NC 2.9791
+b 3.40-3.50 l 1.50-1.60 u 0.650-0.700: fail (D G1 cell 0) NC 2.9581
+b 3.40-3.50 l 1.50-1.60 u 0.700-0.750: fail (D G1 cell 0) NC 2.9306
+b 3.40-3.50 l 1.50-1.60 u 0.750-0.800: fail (D G1 cell 0) NC 2.8892
+b 3.40-3.50 l 1.60-1.70 u 0.000-0.050: PASS (D frame plain) NC 3.2145
+b 3.40-3.50 l 1.60-1.70 u 0.050-0.100: PASS (D frame plain) NC 3.1990
+b 3.40-3.50 l 1.60-1.70 u 0.100-0.150: PASS (D frame plain) NC 3.1830
+b 3.40-3.50 l 1.60-1.70 u 0.150-0.200: fail (D G1 cell 0) NC 3.1666
+b 3.40-3.50 l 1.60-1.70 u 0.200-0.250: fail (D G1 cell 0) NC 3.1499
+b 3.40-3.50 l 1.60-1.70 u 0.250-0.300: fail (D G1 cell 0) NC 3.1327
+b 3.40-3.50 l 1.60-1.70 u 0.300-0.350: fail (D G1 cell 0) NC 3.1152
+b 3.40-3.50 l 1.60-1.70 u 0.350-0.400: fail (D G1 cell 0) NC 3.0974
+b 3.40-3.50 l 1.60-1.70 u 0.400-0.450: fail (D G1 cell 0) NC 3.0792
+b 3.40-3.50 l 1.60-1.70 u 0.450-0.500: fail (D G1 cell 0) NC 3.0608
+b 3.40-3.50 l 1.60-1.70 u 0.500-0.550: fail (D G1 cell 0) NC 3.0410
+b 3.40-3.50 l 1.60-1.70 u 0.550-0.600: fail (D G1 cell 0) NC 3.0206
+b 3.40-3.50 l 1.60-1.70 u 0.600-0.650: fail (D G1 cell 0) NC 3.0000
+b 3.40-3.50 l 1.60-1.70 u 0.650-0.700: fail (D G1 cell 0) NC 2.9791
+b 3.40-3.50 l 1.60-1.70 u 0.700-0.750: fail (D G1 cell 0) NC 2.9581
+b 3.40-3.50 l 1.70-1.80 u 0.000-0.050: PASS (D frame plain) NC 3.2308
+b 3.40-3.50 l 1.70-1.80 u 0.050-0.100: PASS (D frame plain) NC 3.2158
+b 3.40-3.50 l 1.70-1.80 u 0.100-0.150: fail (D G1 cell 0) NC 3.2004
+b 3.40-3.50 l 1.70-1.80 u 0.150-0.200: fail (D G1 cell 0) NC 3.1845
+b 3.40-3.50 l 1.70-1.80 u 0.200-0.250: fail (D G1 cell 0) NC 3.1682
+b 3.40-3.50 l 1.70-1.80 u 0.250-0.300: fail (D G1 cell 0) NC 3.1516
+b 3.40-3.50 l 1.70-1.80 u 0.300-0.350: fail (D G1 cell 0) NC 3.1345
+b 3.40-3.50 l 1.70-1.80 u 0.350-0.400: fail (D G1 cell 0) NC 3.1171
+b 3.40-3.50 l 1.70-1.80 u 0.400-0.450: fail (D G1 cell 0) NC 3.0994
+b 3.40-3.50 l 1.70-1.80 u 0.450-0.500: fail (D G1 cell 0) NC 3.0810
+b 3.40-3.50 l 1.70-1.80 u 0.500-0.550: fail (D G1 cell 0) NC 3.0612
+b 3.40-3.50 l 1.70-1.80 u 0.550-0.600: fail (D G1 cell 0) NC 3.0410
+b 3.40-3.50 l 1.70-1.80 u 0.600-0.650: fail (D G1 cell 0) NC 3.0206
+b 3.40-3.50 l 1.70-1.80 u 0.650-0.700: fail (D G1 cell 0) NC 3.0000
+b 3.50-3.60 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.300-1.350: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.350-1.400: fail (elementary L)
+b 3.50-3.60 l 0.30-0.40 u 1.400-1.450: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.250-1.300: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.300-1.350: fail (elementary L)
+b 3.50-3.60 l 0.40-0.50 u 1.350-1.400: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.000-0.050: PASS (D frame plain) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.050-0.100: PASS (D frame plain) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.100-0.150: PASS (D frame plain) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.150-0.200: PASS (D frame plain) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.200-0.250: PASS (D frame plain) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.250-0.300: PASS (D frame plain) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.300-0.350: fail (D G1 cell 0) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.4153
+b 3.50-3.60 l 0.50-0.60 u 0.550-0.600: fail (D G1 cell 0) NC 2.4152
+b 3.50-3.60 l 0.50-0.60 u 0.600-0.650: fail (D G1 cell 0) NC 2.4141
+b 3.50-3.60 l 0.50-0.60 u 0.650-0.700: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.150-1.200: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.200-1.250: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.250-1.300: fail (elementary L)
+b 3.50-3.60 l 0.50-0.60 u 1.300-1.350: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 0.000-0.050: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.050-0.100: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.100-0.150: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.150-0.200: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.200-0.250: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.250-0.300: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.300-0.350: PASS (D frame plain) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.350-0.400: fail (D G1 cell 0) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.5097
+b 3.50-3.60 l 0.60-0.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.5095
+b 3.50-3.60 l 0.60-0.70 u 0.550-0.600: fail (D G1 cell 0) NC 2.5083
+b 3.50-3.60 l 0.60-0.70 u 0.600-0.650: fail (D G1 cell 0) NC 2.5057
+b 3.50-3.60 l 0.60-0.70 u 0.650-0.700: fail (D G1 cell 0) NC 2.5010
+b 3.50-3.60 l 0.60-0.70 u 0.700-0.750: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 1.150-1.200: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 1.200-1.250: fail (elementary L)
+b 3.50-3.60 l 0.60-0.70 u 1.250-1.300: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 0.000-0.050: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.150-0.200: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.200-0.250: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.250-0.300: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.300-0.350: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.350-0.400: PASS (D frame plain) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.400-0.450: fail (D G1 cell 0) NC 2.6041
+b 3.50-3.60 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.6039
+b 3.50-3.60 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.6026
+b 3.50-3.60 l 0.70-0.80 u 0.550-0.600: fail (D G1 cell 0) NC 2.5995
+b 3.50-3.60 l 0.70-0.80 u 0.600-0.650: fail (D G1 cell 0) NC 2.5941
+b 3.50-3.60 l 0.70-0.80 u 0.650-0.700: fail (D G1 cell 0) NC 2.5860
+b 3.50-3.60 l 0.70-0.80 u 0.700-0.750: fail (D G1 cell 0) NC 2.5748
+b 3.50-3.60 l 0.70-0.80 u 0.750-0.800: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 1.150-1.200: fail (elementary L)
+b 3.50-3.60 l 0.70-0.80 u 1.200-1.250: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.200-0.250: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.250-0.300: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.300-0.350: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.350-0.400: PASS (D frame plain) NC 2.6984
+b 3.50-3.60 l 0.80-0.90 u 0.400-0.450: PASS (D frame plain) NC 2.6983
+b 3.50-3.60 l 0.80-0.90 u 0.450-0.500: fail (D G1 cell 0) NC 2.6968
+b 3.50-3.60 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.6934
+b 3.50-3.60 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.6873
+b 3.50-3.60 l 0.80-0.90 u 0.600-0.650: fail (D G1 cell 0) NC 2.6781
+b 3.50-3.60 l 0.80-0.90 u 0.650-0.700: fail (D G1 cell 0) NC 2.6654
+b 3.50-3.60 l 0.80-0.90 u 0.700-0.750: fail (D G1 cell 0) NC 2.6489
+b 3.50-3.60 l 0.80-0.90 u 0.750-0.800: fail (D G1 cell 0) NC 2.6280
+b 3.50-3.60 l 0.80-0.90 u 0.800-0.850: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 0.80-0.90 u 1.150-1.200: fail (elementary L)
+b 3.50-3.60 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.250-0.300: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.300-0.350: PASS (D frame plain) NC 2.7928
+b 3.50-3.60 l 0.90-1.00 u 0.350-0.400: PASS (D frame plain) NC 2.7926
+b 3.50-3.60 l 0.90-1.00 u 0.400-0.450: PASS (D frame plain) NC 2.7910
+b 3.50-3.60 l 0.90-1.00 u 0.450-0.500: PASS (D frame plain) NC 2.7872
+b 3.50-3.60 l 0.90-1.00 u 0.500-0.550: fail (D G1 cell 0) NC 2.7804
+b 3.50-3.60 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.7701
+b 3.50-3.60 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.7560
+b 3.50-3.60 l 0.90-1.00 u 0.650-0.700: fail (D G1 cell 0) NC 2.7376
+b 3.50-3.60 l 0.90-1.00 u 0.700-0.750: fail (D G1 cell 0) NC 2.7143
+b 3.50-3.60 l 0.90-1.00 u 0.750-0.800: fail (D G1 cell 0) NC 2.6858
+b 3.50-3.60 l 0.90-1.00 u 0.800-0.850: fail (D G1 cell 0) NC 2.6515
+b 3.50-3.60 l 0.90-1.00 u 0.850-0.900: fail (elementary L)
+b 3.50-3.60 l 0.90-1.00 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 0.90-1.00 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 0.90-1.00 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 0.90-1.00 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 0.90-1.00 u 1.100-1.150: fail (elementary L)
+b 3.50-3.60 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8872
+b 3.50-3.60 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8872
+b 3.50-3.60 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8872
+b 3.50-3.60 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8872
+b 3.50-3.60 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8872
+b 3.50-3.60 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.8872
+b 3.50-3.60 l 1.00-1.10 u 0.300-0.350: PASS (D frame plain) NC 2.8870
+b 3.50-3.60 l 1.00-1.10 u 0.350-0.400: PASS (D frame plain) NC 2.8853
+b 3.50-3.60 l 1.00-1.10 u 0.400-0.450: PASS (D frame plain) NC 2.8811
+b 3.50-3.60 l 1.00-1.10 u 0.450-0.500: PASS (D frame plain) NC 2.8735
+b 3.50-3.60 l 1.00-1.10 u 0.500-0.550: fail (D G1 cell 0) NC 2.8622
+b 3.50-3.60 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.8466
+b 3.50-3.60 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.8262
+b 3.50-3.60 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.8005
+b 3.50-3.60 l 1.00-1.10 u 0.700-0.750: fail (D G1 cell 0) NC 2.7690
+b 3.50-3.60 l 1.00-1.10 u 0.750-0.800: fail (D G1 cell 0) NC 2.7313
+b 3.50-3.60 l 1.00-1.10 u 0.800-0.850: fail (D G1 cell 0) NC 2.6914
+b 3.50-3.60 l 1.00-1.10 u 0.850-0.900: fail (D G1 cell 0) NC 2.6519
+b 3.50-3.60 l 1.00-1.10 u 0.900-0.950: fail (elementary L)
+b 3.50-3.60 l 1.00-1.10 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 1.00-1.10 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 1.00-1.10 u 1.050-1.100: fail (elementary L)
+b 3.50-3.60 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.9815
+b 3.50-3.60 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.9815
+b 3.50-3.60 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.9815
+b 3.50-3.60 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.9815
+b 3.50-3.60 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.9815
+b 3.50-3.60 l 1.10-1.20 u 0.250-0.300: PASS (D frame plain) NC 2.9813
+b 3.50-3.60 l 1.10-1.20 u 0.300-0.350: PASS (D frame plain) NC 2.9795
+b 3.50-3.60 l 1.10-1.20 u 0.350-0.400: PASS (D frame plain) NC 2.9749
+b 3.50-3.60 l 1.10-1.20 u 0.400-0.450: PASS (D frame plain) NC 2.9667
+b 3.50-3.60 l 1.10-1.20 u 0.450-0.500: fail (D G1 cell 0) NC 2.9543
+b 3.50-3.60 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.9372
+b 3.50-3.60 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.9149
+b 3.50-3.60 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.8868
+b 3.50-3.60 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.8523
+b 3.50-3.60 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.8121
+b 3.50-3.60 l 1.10-1.20 u 0.750-0.800: fail (D G1 cell 0) NC 2.7716
+b 3.50-3.60 l 1.10-1.20 u 0.800-0.850: fail (D G1 cell 0) NC 2.7313
+b 3.50-3.60 l 1.10-1.20 u 0.850-0.900: fail (D G1 cell 0) NC 2.6914
+b 3.50-3.60 l 1.10-1.20 u 0.900-0.950: fail (D G1 cell 0) NC 2.6519
+b 3.50-3.60 l 1.10-1.20 u 0.950-1.000: fail (elementary L)
+b 3.50-3.60 l 1.10-1.20 u 1.000-1.050: fail (elementary L)
+b 3.50-3.60 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 3.0759
+b 3.50-3.60 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 3.0759
+b 3.50-3.60 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 3.0759
+b 3.50-3.60 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 3.0759
+b 3.50-3.60 l 1.20-1.30 u 0.200-0.250: PASS (D frame plain) NC 3.0757
+b 3.50-3.60 l 1.20-1.30 u 0.250-0.300: PASS (D frame plain) NC 3.0738
+b 3.50-3.60 l 1.20-1.30 u 0.300-0.350: PASS (D frame plain) NC 3.0679
+b 3.50-3.60 l 1.20-1.30 u 0.350-0.400: PASS (D frame plain) NC 3.0521
+b 3.50-3.60 l 1.20-1.30 u 0.400-0.450: fail (D G1 cell 0) NC 3.0340
+b 3.50-3.60 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 3.0138
+b 3.50-3.60 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 2.9912
+b 3.50-3.60 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 2.9661
+b 3.50-3.60 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.9334
+b 3.50-3.60 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.8942
+b 3.50-3.60 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.8530
+b 3.50-3.60 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.8121
+b 3.50-3.60 l 1.20-1.30 u 0.800-0.850: fail (D G1 cell 0) NC 2.7716
+b 3.50-3.60 l 1.20-1.30 u 0.850-0.900: fail (D G1 cell 0) NC 2.7313
+b 3.50-3.60 l 1.20-1.30 u 0.900-0.950: fail (D G1 cell 0) NC 2.6914
+b 3.50-3.60 l 1.20-1.30 u 0.950-1.000: fail (D G1 cell 0) NC 2.6519
+b 3.50-3.60 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 3.1622
+b 3.50-3.60 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 3.1595
+b 3.50-3.60 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 3.1550
+b 3.50-3.60 l 1.30-1.40 u 0.150-0.200: PASS (D frame plain) NC 3.1486
+b 3.50-3.60 l 1.30-1.40 u 0.200-0.250: PASS (D frame plain) NC 3.1401
+b 3.50-3.60 l 1.30-1.40 u 0.250-0.300: PASS (D frame plain) NC 3.1296
+b 3.50-3.60 l 1.30-1.40 u 0.300-0.350: PASS (D frame plain) NC 3.1161
+b 3.50-3.60 l 1.30-1.40 u 0.350-0.400: fail (D G1 cell 0) NC 3.0970
+b 3.50-3.60 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 3.0780
+b 3.50-3.60 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 3.0590
+b 3.50-3.60 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 3.0397
+b 3.50-3.60 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 3.0134
+b 3.50-3.60 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 2.9768
+b 3.50-3.60 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.9356
+b 3.50-3.60 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.8942
+b 3.50-3.60 l 1.30-1.40 u 0.750-0.800: fail (D G1 cell 0) NC 2.8530
+b 3.50-3.60 l 1.30-1.40 u 0.800-0.850: fail (D G1 cell 0) NC 2.8121
+b 3.50-3.60 l 1.30-1.40 u 0.850-0.900: fail (D G1 cell 0) NC 2.7716
+b 3.50-3.60 l 1.30-1.40 u 0.900-0.950: fail (D G1 cell 0) NC 2.7313
+b 3.50-3.60 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 3.2072
+b 3.50-3.60 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 3.2052
+b 3.50-3.60 l 1.40-1.50 u 0.100-0.150: PASS (D frame plain) NC 3.2013
+b 3.50-3.60 l 1.40-1.50 u 0.150-0.200: PASS (D frame plain) NC 3.1955
+b 3.50-3.60 l 1.40-1.50 u 0.200-0.250: PASS (D frame plain) NC 3.1775
+b 3.50-3.60 l 1.40-1.50 u 0.250-0.300: PASS (D frame plain) NC 3.1590
+b 3.50-3.60 l 1.40-1.50 u 0.300-0.350: fail (D G1 cell 0) NC 3.1405
+b 3.50-3.60 l 1.40-1.50 u 0.350-0.400: fail (D G1 cell 0) NC 3.1218
+b 3.50-3.60 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 3.1032
+b 3.50-3.60 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 3.0846
+b 3.50-3.60 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 3.0657
+b 3.50-3.60 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 3.0451
+b 3.50-3.60 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 3.0192
+b 3.50-3.60 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 2.9773
+b 3.50-3.60 l 1.40-1.50 u 0.700-0.750: fail (D G1 cell 0) NC 2.9356
+b 3.50-3.60 l 1.40-1.50 u 0.750-0.800: fail (D G1 cell 0) NC 2.8942
+b 3.50-3.60 l 1.40-1.50 u 0.800-0.850: fail (D G1 cell 0) NC 2.8530
+b 3.50-3.60 l 1.40-1.50 u 0.850-0.900: fail (D G1 cell 0) NC 2.8121
+b 3.50-3.60 l 1.50-1.60 u 0.000-0.050: PASS (D frame plain) NC 3.2502
+b 3.50-3.60 l 1.50-1.60 u 0.050-0.100: PASS (D frame plain) NC 3.2482
+b 3.50-3.60 l 1.50-1.60 u 0.100-0.150: PASS (D frame plain) NC 3.2361
+b 3.50-3.60 l 1.50-1.60 u 0.150-0.200: PASS (D frame plain) NC 3.2184
+b 3.50-3.60 l 1.50-1.60 u 0.200-0.250: PASS (D frame plain) NC 3.2006
+b 3.50-3.60 l 1.50-1.60 u 0.250-0.300: fail (D G1 cell 0) NC 3.1826
+b 3.50-3.60 l 1.50-1.60 u 0.300-0.350: fail (D G1 cell 0) NC 3.1646
+b 3.50-3.60 l 1.50-1.60 u 0.350-0.400: fail (D G1 cell 0) NC 3.1465
+b 3.50-3.60 l 1.50-1.60 u 0.400-0.450: fail (D G1 cell 0) NC 3.1274
+b 3.50-3.60 l 1.50-1.60 u 0.450-0.500: fail (D G1 cell 0) NC 3.1078
+b 3.50-3.60 l 1.50-1.60 u 0.500-0.550: fail (D G1 cell 0) NC 3.0879
+b 3.50-3.60 l 1.50-1.60 u 0.550-0.600: fail (D G1 cell 0) NC 3.0667
+b 3.50-3.60 l 1.50-1.60 u 0.600-0.650: fail (D G1 cell 0) NC 3.0451
+b 3.50-3.60 l 1.50-1.60 u 0.650-0.700: fail (D G1 cell 0) NC 3.0192
+b 3.50-3.60 l 1.50-1.60 u 0.700-0.750: fail (D G1 cell 0) NC 2.9773
+b 3.50-3.60 l 1.50-1.60 u 0.750-0.800: fail (D G1 cell 0) NC 2.9356
+b 3.50-3.60 l 1.50-1.60 u 0.800-0.850: fail (D G1 cell 0) NC 2.8942
+b 3.50-3.60 l 1.60-1.70 u 0.000-0.050: PASS (D frame plain) NC 3.2909
+b 3.50-3.60 l 1.60-1.70 u 0.050-0.100: PASS (D frame plain) NC 3.2744
+b 3.50-3.60 l 1.60-1.70 u 0.100-0.150: PASS (D frame plain) NC 3.2576
+b 3.50-3.60 l 1.60-1.70 u 0.150-0.200: PASS (D frame plain) NC 3.2406
+b 3.50-3.60 l 1.60-1.70 u 0.200-0.250: fail (D G1 cell 0) NC 3.2231
+b 3.50-3.60 l 1.60-1.70 u 0.250-0.300: fail (D G1 cell 0) NC 3.2050
+b 3.50-3.60 l 1.60-1.70 u 0.300-0.350: fail (D G1 cell 0) NC 3.1866
+b 3.50-3.60 l 1.60-1.70 u 0.350-0.400: fail (D G1 cell 0) NC 3.1678
+b 3.50-3.60 l 1.60-1.70 u 0.400-0.450: fail (D G1 cell 0) NC 3.1487
+b 3.50-3.60 l 1.60-1.70 u 0.450-0.500: fail (D G1 cell 0) NC 3.1294
+b 3.50-3.60 l 1.60-1.70 u 0.500-0.550: fail (D G1 cell 0) NC 3.1095
+b 3.50-3.60 l 1.60-1.70 u 0.550-0.600: fail (D G1 cell 0) NC 3.0882
+b 3.50-3.60 l 1.60-1.70 u 0.600-0.650: fail (D G1 cell 0) NC 3.0667
+b 3.50-3.60 l 1.60-1.70 u 0.650-0.700: fail (D G1 cell 0) NC 3.0451
+b 3.50-3.60 l 1.60-1.70 u 0.700-0.750: fail (D G1 cell 0) NC 3.0192
+b 3.50-3.60 l 1.60-1.70 u 0.750-0.800: fail (D G1 cell 0) NC 2.9773
+b 3.50-3.60 l 1.70-1.80 u 0.000-0.050: PASS (D frame plain) NC 3.3091
+b 3.50-3.60 l 1.70-1.80 u 0.050-0.100: PASS (D frame plain) NC 3.2931
+b 3.50-3.60 l 1.70-1.80 u 0.100-0.150: PASS (D frame plain) NC 3.2767
+b 3.50-3.60 l 1.70-1.80 u 0.150-0.200: fail (D G1 cell 0) NC 3.2598
+b 3.50-3.60 l 1.70-1.80 u 0.200-0.250: fail (D G1 cell 0) NC 3.2425
+b 3.50-3.60 l 1.70-1.80 u 0.250-0.300: fail (D G1 cell 0) NC 3.2248
+b 3.50-3.60 l 1.70-1.80 u 0.300-0.350: fail (D G1 cell 0) NC 3.2068
+b 3.50-3.60 l 1.70-1.80 u 0.350-0.400: fail (D G1 cell 0) NC 3.1885
+b 3.50-3.60 l 1.70-1.80 u 0.400-0.450: fail (D G1 cell 0) NC 3.1698
+b 3.50-3.60 l 1.70-1.80 u 0.450-0.500: fail (D G1 cell 0) NC 3.1508
+b 3.50-3.60 l 1.70-1.80 u 0.500-0.550: fail (D G1 cell 0) NC 3.1305
+b 3.50-3.60 l 1.70-1.80 u 0.550-0.600: fail (D G1 cell 0) NC 3.1095
+b 3.50-3.60 l 1.70-1.80 u 0.600-0.650: fail (D G1 cell 0) NC 3.0882
+b 3.50-3.60 l 1.70-1.80 u 0.650-0.700: fail (D G1 cell 0) NC 3.0667
+b 3.50-3.60 l 1.70-1.80 u 0.700-0.750: fail (D G1 cell 0) NC 3.0451
+b 3.50-3.60 l 1.80-1.90 u 0.000-0.050: PASS (D frame plain) NC 3.3258
+b 3.50-3.60 l 1.80-1.90 u 0.050-0.100: PASS (D frame plain) NC 3.3104
+b 3.50-3.60 l 1.80-1.90 u 0.100-0.150: fail (D G1 cell 0) NC 3.2945
+b 3.50-3.60 l 1.80-1.90 u 0.150-0.200: fail (D G1 cell 0) NC 3.2782
+b 3.50-3.60 l 1.80-1.90 u 0.200-0.250: fail (D G1 cell 0) NC 3.2614
+b 3.50-3.60 l 1.80-1.90 u 0.250-0.300: fail (D G1 cell 0) NC 3.2443
+b 3.50-3.60 l 1.80-1.90 u 0.300-0.350: fail (D G1 cell 0) NC 3.2267
+b 3.50-3.60 l 1.80-1.90 u 0.350-0.400: fail (D G1 cell 0) NC 3.2088
+b 3.50-3.60 l 1.80-1.90 u 0.400-0.450: fail (D G1 cell 0) NC 3.1906
+b 3.50-3.60 l 1.80-1.90 u 0.450-0.500: fail (D G1 cell 0) NC 3.1716
+b 3.50-3.60 l 1.80-1.90 u 0.500-0.550: fail (D G1 cell 0) NC 3.1512
+b 3.50-3.60 l 1.80-1.90 u 0.550-0.600: fail (D G1 cell 0) NC 3.1305
+b 3.50-3.60 l 1.80-1.90 u 0.600-0.650: fail (D G1 cell 0) NC 3.1095
+b 3.50-3.60 l 1.80-1.90 u 0.650-0.700: fail (D G1 cell 0) NC 3.0882
+b 3.60-3.70 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.300-1.350: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.350-1.400: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.400-1.450: fail (elementary L)
+b 3.60-3.70 l 0.30-0.40 u 1.450-1.500: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.250-1.300: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.300-1.350: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.350-1.400: fail (elementary L)
+b 3.60-3.70 l 0.40-0.50 u 1.400-1.450: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 0.000-0.050: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.050-0.100: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.100-0.150: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.150-0.200: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.200-0.250: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.250-0.300: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.300-0.350: PASS (D frame plain) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.350-0.400: fail (D G1 cell 0) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.550-0.600: fail (D G1 cell 0) NC 2.4210
+b 3.60-3.70 l 0.50-0.60 u 0.600-0.650: fail (D G1 cell 0) NC 2.4208
+b 3.60-3.70 l 0.50-0.60 u 0.650-0.700: fail (D G1 cell 0) NC 2.4197
+b 3.60-3.70 l 0.50-0.60 u 0.700-0.750: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.200-1.250: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.250-1.300: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.300-1.350: fail (elementary L)
+b 3.60-3.70 l 0.50-0.60 u 1.350-1.400: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 0.000-0.050: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.050-0.100: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.100-0.150: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.150-0.200: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.200-0.250: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.250-0.300: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.300-0.350: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.350-0.400: PASS (D frame plain) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.400-0.450: fail (D G1 cell 0) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.5153
+b 3.60-3.70 l 0.60-0.70 u 0.550-0.600: fail (D G1 cell 0) NC 2.5152
+b 3.60-3.70 l 0.60-0.70 u 0.600-0.650: fail (D G1 cell 0) NC 2.5140
+b 3.60-3.70 l 0.60-0.70 u 0.650-0.700: fail (D G1 cell 0) NC 2.5113
+b 3.60-3.70 l 0.60-0.70 u 0.700-0.750: fail (D G1 cell 0) NC 2.5065
+b 3.60-3.70 l 0.60-0.70 u 0.750-0.800: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.200-1.250: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.250-1.300: fail (elementary L)
+b 3.60-3.70 l 0.60-0.70 u 1.300-1.350: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 0.000-0.050: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.150-0.200: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.200-0.250: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.250-0.300: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.300-0.350: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.350-0.400: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.400-0.450: PASS (D frame plain) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.450-0.500: fail (D G1 cell 0) NC 2.6097
+b 3.60-3.70 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.6095
+b 3.60-3.70 l 0.70-0.80 u 0.550-0.600: fail (D G1 cell 0) NC 2.6082
+b 3.60-3.70 l 0.70-0.80 u 0.600-0.650: fail (D G1 cell 0) NC 2.6051
+b 3.60-3.70 l 0.70-0.80 u 0.650-0.700: fail (D G1 cell 0) NC 2.5997
+b 3.60-3.70 l 0.70-0.80 u 0.700-0.750: fail (D G1 cell 0) NC 2.5915
+b 3.60-3.70 l 0.70-0.80 u 0.750-0.800: fail (D G1 cell 0) NC 2.5802
+b 3.60-3.70 l 0.70-0.80 u 0.800-0.850: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 1.200-1.250: fail (elementary L)
+b 3.60-3.70 l 0.70-0.80 u 1.250-1.300: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.200-0.250: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.250-0.300: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.300-0.350: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.350-0.400: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.400-0.450: PASS (D frame plain) NC 2.7041
+b 3.60-3.70 l 0.80-0.90 u 0.450-0.500: PASS (D frame plain) NC 2.7039
+b 3.60-3.70 l 0.80-0.90 u 0.500-0.550: fail (D G1 cell 0) NC 2.7024
+b 3.60-3.70 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.6990
+b 3.60-3.70 l 0.80-0.90 u 0.600-0.650: fail (D G1 cell 0) NC 2.6928
+b 3.60-3.70 l 0.80-0.90 u 0.650-0.700: fail (D G1 cell 0) NC 2.6836
+b 3.60-3.70 l 0.80-0.90 u 0.700-0.750: fail (D G1 cell 0) NC 2.6708
+b 3.60-3.70 l 0.80-0.90 u 0.750-0.800: fail (D G1 cell 0) NC 2.6542
+b 3.60-3.70 l 0.80-0.90 u 0.800-0.850: fail (D G1 cell 0) NC 2.6332
+b 3.60-3.70 l 0.80-0.90 u 0.850-0.900: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 0.80-0.90 u 1.200-1.250: fail (elementary L)
+b 3.60-3.70 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.250-0.300: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.300-0.350: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.350-0.400: PASS (D frame plain) NC 2.7984
+b 3.60-3.70 l 0.90-1.00 u 0.400-0.450: PASS (D frame plain) NC 2.7982
+b 3.60-3.70 l 0.90-1.00 u 0.450-0.500: PASS (D frame plain) NC 2.7966
+b 3.60-3.70 l 0.90-1.00 u 0.500-0.550: PASS (D frame plain) NC 2.7928
+b 3.60-3.70 l 0.90-1.00 u 0.550-0.600: fail (D G1 cell 0) NC 2.7859
+b 3.60-3.70 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.7756
+b 3.60-3.70 l 0.90-1.00 u 0.650-0.700: fail (D G1 cell 0) NC 2.7614
+b 3.60-3.70 l 0.90-1.00 u 0.700-0.750: fail (D G1 cell 0) NC 2.7429
+b 3.60-3.70 l 0.90-1.00 u 0.750-0.800: fail (D G1 cell 0) NC 2.7194
+b 3.60-3.70 l 0.90-1.00 u 0.800-0.850: fail (D G1 cell 0) NC 2.6907
+b 3.60-3.70 l 0.90-1.00 u 0.850-0.900: fail (D G1 cell 0) NC 2.6563
+b 3.60-3.70 l 0.90-1.00 u 0.900-0.950: fail (elementary L)
+b 3.60-3.70 l 0.90-1.00 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 0.90-1.00 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 0.90-1.00 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 0.90-1.00 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 0.90-1.00 u 1.150-1.200: fail (elementary L)
+b 3.60-3.70 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.300-0.350: PASS (D frame plain) NC 2.8928
+b 3.60-3.70 l 1.00-1.10 u 0.350-0.400: PASS (D frame plain) NC 2.8926
+b 3.60-3.70 l 1.00-1.10 u 0.400-0.450: PASS (D frame plain) NC 2.8909
+b 3.60-3.70 l 1.00-1.10 u 0.450-0.500: PASS (D frame plain) NC 2.8867
+b 3.60-3.70 l 1.00-1.10 u 0.500-0.550: PASS (D frame plain) NC 2.8791
+b 3.60-3.70 l 1.00-1.10 u 0.550-0.600: fail (D G1 cell 0) NC 2.8677
+b 3.60-3.70 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.8520
+b 3.60-3.70 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.8315
+b 3.60-3.70 l 1.00-1.10 u 0.700-0.750: fail (D G1 cell 0) NC 2.8057
+b 3.60-3.70 l 1.00-1.10 u 0.750-0.800: fail (D G1 cell 0) NC 2.7740
+b 3.60-3.70 l 1.00-1.10 u 0.800-0.850: fail (D G1 cell 0) NC 2.7361
+b 3.60-3.70 l 1.00-1.10 u 0.850-0.900: fail (D G1 cell 0) NC 2.6962
+b 3.60-3.70 l 1.00-1.10 u 0.900-0.950: fail (D G1 cell 0) NC 2.6566
+b 3.60-3.70 l 1.00-1.10 u 0.950-1.000: fail (elementary L)
+b 3.60-3.70 l 1.00-1.10 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 1.00-1.10 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 1.00-1.10 u 1.100-1.150: fail (elementary L)
+b 3.60-3.70 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.9872
+b 3.60-3.70 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.9872
+b 3.60-3.70 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.9872
+b 3.60-3.70 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.9872
+b 3.60-3.70 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.9872
+b 3.60-3.70 l 1.10-1.20 u 0.250-0.300: PASS (D frame plain) NC 2.9872
+b 3.60-3.70 l 1.10-1.20 u 0.300-0.350: PASS (D frame plain) NC 2.9870
+b 3.60-3.70 l 1.10-1.20 u 0.350-0.400: PASS (D frame plain) NC 2.9851
+b 3.60-3.70 l 1.10-1.20 u 0.400-0.450: PASS (D frame plain) NC 2.9805
+b 3.60-3.70 l 1.10-1.20 u 0.450-0.500: PASS (D frame plain) NC 2.9722
+b 3.60-3.70 l 1.10-1.20 u 0.500-0.550: fail (D G1 cell 0) NC 2.9598
+b 3.60-3.70 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.9426
+b 3.60-3.70 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.9202
+b 3.60-3.70 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.8919
+b 3.60-3.70 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.8573
+b 3.60-3.70 l 1.10-1.20 u 0.750-0.800: fail (D G1 cell 0) NC 2.8170
+b 3.60-3.70 l 1.10-1.20 u 0.800-0.850: fail (D G1 cell 0) NC 2.7764
+b 3.60-3.70 l 1.10-1.20 u 0.850-0.900: fail (D G1 cell 0) NC 2.7361
+b 3.60-3.70 l 1.10-1.20 u 0.900-0.950: fail (D G1 cell 0) NC 2.6962
+b 3.60-3.70 l 1.10-1.20 u 0.950-1.000: fail (D G1 cell 0) NC 2.6566
+b 3.60-3.70 l 1.10-1.20 u 1.000-1.050: fail (elementary L)
+b 3.60-3.70 l 1.10-1.20 u 1.050-1.100: fail (elementary L)
+b 3.60-3.70 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 3.0815
+b 3.60-3.70 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 3.0815
+b 3.60-3.70 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 3.0815
+b 3.60-3.70 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 3.0815
+b 3.60-3.70 l 1.20-1.30 u 0.200-0.250: PASS (D frame plain) NC 3.0815
+b 3.60-3.70 l 1.20-1.30 u 0.250-0.300: PASS (D frame plain) NC 3.0813
+b 3.60-3.70 l 1.20-1.30 u 0.300-0.350: PASS (D frame plain) NC 3.0794
+b 3.60-3.70 l 1.20-1.30 u 0.350-0.400: PASS (D frame plain) NC 3.0744
+b 3.60-3.70 l 1.20-1.30 u 0.400-0.450: PASS (D frame plain) NC 3.0654
+b 3.60-3.70 l 1.20-1.30 u 0.450-0.500: fail (D G1 cell 0) NC 3.0471
+b 3.60-3.70 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 3.0256
+b 3.60-3.70 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 3.0016
+b 3.60-3.70 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 2.9730
+b 3.60-3.70 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.9382
+b 3.60-3.70 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.8991
+b 3.60-3.70 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.8579
+b 3.60-3.70 l 1.20-1.30 u 0.800-0.850: fail (D G1 cell 0) NC 2.8170
+b 3.60-3.70 l 1.20-1.30 u 0.850-0.900: fail (D G1 cell 0) NC 2.7764
+b 3.60-3.70 l 1.20-1.30 u 0.900-0.950: fail (D G1 cell 0) NC 2.7361
+b 3.60-3.70 l 1.20-1.30 u 0.950-1.000: fail (D G1 cell 0) NC 2.6962
+b 3.60-3.70 l 1.20-1.30 u 1.000-1.050: fail (D G1 cell 0) NC 2.6566
+b 3.60-3.70 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 3.1759
+b 3.60-3.70 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 3.1759
+b 3.60-3.70 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 3.1759
+b 3.60-3.70 l 1.30-1.40 u 0.150-0.200: PASS (D frame plain) NC 3.1759
+b 3.60-3.70 l 1.30-1.40 u 0.200-0.250: PASS (D frame plain) NC 3.1757
+b 3.60-3.70 l 1.30-1.40 u 0.250-0.300: PASS (D frame plain) NC 3.1690
+b 3.60-3.70 l 1.30-1.40 u 0.300-0.350: PASS (D frame plain) NC 3.1556
+b 3.60-3.70 l 1.30-1.40 u 0.350-0.400: PASS (D frame plain) NC 3.1393
+b 3.60-3.70 l 1.30-1.40 u 0.400-0.450: fail (D G1 cell 0) NC 3.1207
+b 3.60-3.70 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 3.0999
+b 3.60-3.70 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 3.0767
+b 3.60-3.70 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 3.0508
+b 3.60-3.70 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 3.0191
+b 3.60-3.70 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 2.9818
+b 3.60-3.70 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.9405
+b 3.60-3.70 l 1.30-1.40 u 0.750-0.800: fail (D G1 cell 0) NC 2.8991
+b 3.60-3.70 l 1.30-1.40 u 0.800-0.850: fail (D G1 cell 0) NC 2.8579
+b 3.60-3.70 l 1.30-1.40 u 0.850-0.900: fail (D G1 cell 0) NC 2.8170
+b 3.60-3.70 l 1.30-1.40 u 0.900-0.950: fail (D G1 cell 0) NC 2.7764
+b 3.60-3.70 l 1.30-1.40 u 0.950-1.000: fail (D G1 cell 0) NC 2.7361
+b 3.60-3.70 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 3.2525
+b 3.60-3.70 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 3.2498
+b 3.60-3.70 l 1.40-1.50 u 0.100-0.150: PASS (D frame plain) NC 3.2451
+b 3.60-3.70 l 1.40-1.50 u 0.150-0.200: PASS (D frame plain) NC 3.2385
+b 3.60-3.70 l 1.40-1.50 u 0.200-0.250: PASS (D frame plain) NC 3.2299
+b 3.60-3.70 l 1.40-1.50 u 0.250-0.300: PASS (D frame plain) NC 3.2190
+b 3.60-3.70 l 1.40-1.50 u 0.300-0.350: PASS (D frame plain) NC 3.2051
+b 3.60-3.70 l 1.40-1.50 u 0.350-0.400: fail (D G1 cell 0) NC 3.1855
+b 3.60-3.70 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 3.1659
+b 3.60-3.70 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 3.1464
+b 3.60-3.70 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 3.1266
+b 3.60-3.70 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 3.0995
+b 3.60-3.70 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 3.0645
+b 3.60-3.70 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 3.0242
+b 3.60-3.70 l 1.40-1.50 u 0.700-0.750: fail (D G1 cell 0) NC 2.9822
+b 3.60-3.70 l 1.40-1.50 u 0.750-0.800: fail (D G1 cell 0) NC 2.9405
+b 3.60-3.70 l 1.40-1.50 u 0.800-0.850: fail (D G1 cell 0) NC 2.8991
+b 3.60-3.70 l 1.40-1.50 u 0.850-0.900: fail (D G1 cell 0) NC 2.8579
+b 3.60-3.70 l 1.40-1.50 u 0.900-0.950: fail (D G1 cell 0) NC 2.8170
+b 3.60-3.70 l 1.50-1.60 u 0.000-0.050: PASS (D frame plain) NC 3.2988
+b 3.60-3.70 l 1.50-1.60 u 0.050-0.100: PASS (D frame plain) NC 3.2968
+b 3.60-3.70 l 1.50-1.60 u 0.100-0.150: PASS (D frame plain) NC 3.2928
+b 3.60-3.70 l 1.50-1.60 u 0.150-0.200: PASS (D frame plain) NC 3.2868
+b 3.60-3.70 l 1.50-1.60 u 0.200-0.250: PASS (D frame plain) NC 3.2683
+b 3.60-3.70 l 1.50-1.60 u 0.250-0.300: PASS (D frame plain) NC 3.2493
+b 3.60-3.70 l 1.50-1.60 u 0.300-0.350: fail (D G1 cell 0) NC 3.2302
+b 3.60-3.70 l 1.50-1.60 u 0.350-0.400: fail (D G1 cell 0) NC 3.2110
+b 3.60-3.70 l 1.50-1.60 u 0.400-0.450: fail (D G1 cell 0) NC 3.1919
+b 3.60-3.70 l 1.50-1.60 u 0.450-0.500: fail (D G1 cell 0) NC 3.1728
+b 3.60-3.70 l 1.50-1.60 u 0.500-0.550: fail (D G1 cell 0) NC 3.1533
+b 3.60-3.70 l 1.50-1.60 u 0.550-0.600: fail (D G1 cell 0) NC 3.1321
+b 3.60-3.70 l 1.50-1.60 u 0.600-0.650: fail (D G1 cell 0) NC 3.1085
+b 3.60-3.70 l 1.50-1.60 u 0.650-0.700: fail (D G1 cell 0) NC 3.0663
+b 3.60-3.70 l 1.50-1.60 u 0.700-0.750: fail (D G1 cell 0) NC 3.0242
+b 3.60-3.70 l 1.50-1.60 u 0.750-0.800: fail (D G1 cell 0) NC 2.9822
+b 3.60-3.70 l 1.50-1.60 u 0.800-0.850: fail (D G1 cell 0) NC 2.9405
+b 3.60-3.70 l 1.50-1.60 u 0.850-0.900: fail (D G1 cell 0) NC 2.8991
+b 3.60-3.70 l 1.60-1.70 u 0.000-0.050: PASS (D frame plain) NC 3.3431
+b 3.60-3.70 l 1.60-1.70 u 0.050-0.100: PASS (D frame plain) NC 3.3410
+b 3.60-3.70 l 1.60-1.70 u 0.100-0.150: PASS (D frame plain) NC 3.3285
+b 3.60-3.70 l 1.60-1.70 u 0.150-0.200: PASS (D frame plain) NC 3.3104
+b 3.60-3.70 l 1.60-1.70 u 0.200-0.250: PASS (D frame plain) NC 3.2921
+b 3.60-3.70 l 1.60-1.70 u 0.250-0.300: fail (D G1 cell 0) NC 3.2736
+b 3.60-3.70 l 1.60-1.70 u 0.300-0.350: fail (D G1 cell 0) NC 3.2550
+b 3.60-3.70 l 1.60-1.70 u 0.350-0.400: fail (D G1 cell 0) NC 3.2364
+b 3.60-3.70 l 1.60-1.70 u 0.400-0.450: fail (D G1 cell 0) NC 3.2168
+b 3.60-3.70 l 1.60-1.70 u 0.450-0.500: fail (D G1 cell 0) NC 3.1965
+b 3.60-3.70 l 1.60-1.70 u 0.500-0.550: fail (D G1 cell 0) NC 3.1761
+b 3.60-3.70 l 1.60-1.70 u 0.550-0.600: fail (D G1 cell 0) NC 3.1544
+b 3.60-3.70 l 1.60-1.70 u 0.600-0.650: fail (D G1 cell 0) NC 3.1321
+b 3.60-3.70 l 1.60-1.70 u 0.650-0.700: fail (D G1 cell 0) NC 3.1087
+b 3.60-3.70 l 1.60-1.70 u 0.700-0.750: fail (D G1 cell 0) NC 3.0663
+b 3.60-3.70 l 1.60-1.70 u 0.750-0.800: fail (D G1 cell 0) NC 3.0242
+b 3.60-3.70 l 1.60-1.70 u 0.800-0.850: fail (D G1 cell 0) NC 2.9822
+b 3.60-3.70 l 1.70-1.80 u 0.000-0.050: PASS (D frame plain) NC 3.3849
+b 3.60-3.70 l 1.70-1.80 u 0.050-0.100: PASS (D frame plain) NC 3.3680
+b 3.60-3.70 l 1.70-1.80 u 0.100-0.150: PASS (D frame plain) NC 3.3507
+b 3.60-3.70 l 1.70-1.80 u 0.150-0.200: PASS (D frame plain) NC 3.3332
+b 3.60-3.70 l 1.70-1.80 u 0.200-0.250: fail (D G1 cell 0) NC 3.3152
+b 3.60-3.70 l 1.70-1.80 u 0.250-0.300: fail (D G1 cell 0) NC 3.2966
+b 3.60-3.70 l 1.70-1.80 u 0.300-0.350: fail (D G1 cell 0) NC 3.2776
+b 3.60-3.70 l 1.70-1.80 u 0.350-0.400: fail (D G1 cell 0) NC 3.2583
+b 3.60-3.70 l 1.70-1.80 u 0.400-0.450: fail (D G1 cell 0) NC 3.2387
+b 3.60-3.70 l 1.70-1.80 u 0.450-0.500: fail (D G1 cell 0) NC 3.2188
+b 3.60-3.70 l 1.70-1.80 u 0.500-0.550: fail (D G1 cell 0) NC 3.1983
+b 3.60-3.70 l 1.70-1.80 u 0.550-0.600: fail (D G1 cell 0) NC 3.1765
+b 3.60-3.70 l 1.70-1.80 u 0.600-0.650: fail (D G1 cell 0) NC 3.1544
+b 3.60-3.70 l 1.70-1.80 u 0.650-0.700: fail (D G1 cell 0) NC 3.1321
+b 3.60-3.70 l 1.70-1.80 u 0.700-0.750: fail (D G1 cell 0) NC 3.1087
+b 3.60-3.70 l 1.70-1.80 u 0.750-0.800: fail (D G1 cell 0) NC 3.0663
+b 3.60-3.70 l 1.80-1.90 u 0.000-0.050: PASS (D frame plain) NC 3.4036
+b 3.60-3.70 l 1.80-1.90 u 0.050-0.100: PASS (D frame plain) NC 3.3872
+b 3.60-3.70 l 1.80-1.90 u 0.100-0.150: PASS (D frame plain) NC 3.3703
+b 3.60-3.70 l 1.80-1.90 u 0.150-0.200: fail (D G1 cell 0) NC 3.3529
+b 3.60-3.70 l 1.80-1.90 u 0.200-0.250: fail (D G1 cell 0) NC 3.3351
+b 3.60-3.70 l 1.80-1.90 u 0.250-0.300: fail (D G1 cell 0) NC 3.3170
+b 3.60-3.70 l 1.80-1.90 u 0.300-0.350: fail (D G1 cell 0) NC 3.2984
+b 3.60-3.70 l 1.80-1.90 u 0.350-0.400: fail (D G1 cell 0) NC 3.2796
+b 3.60-3.70 l 1.80-1.90 u 0.400-0.450: fail (D G1 cell 0) NC 3.2604
+b 3.60-3.70 l 1.80-1.90 u 0.450-0.500: fail (D G1 cell 0) NC 3.2409
+b 3.60-3.70 l 1.80-1.90 u 0.500-0.550: fail (D G1 cell 0) NC 3.2199
+b 3.60-3.70 l 1.80-1.90 u 0.550-0.600: fail (D G1 cell 0) NC 3.1983
+b 3.60-3.70 l 1.80-1.90 u 0.600-0.650: fail (D G1 cell 0) NC 3.1765
+b 3.60-3.70 l 1.80-1.90 u 0.650-0.700: fail (D G1 cell 0) NC 3.1544
+b 3.60-3.70 l 1.80-1.90 u 0.700-0.750: fail (D G1 cell 0) NC 3.1321
+b 3.60-3.70 l 1.90-2.00 u 0.000-0.050: PASS (D frame plain) NC 3.4208
+b 3.60-3.70 l 1.90-2.00 u 0.050-0.100: PASS (D frame plain) NC 3.4050
+b 3.60-3.70 l 1.90-2.00 u 0.100-0.150: fail (D G1 cell 0) NC 3.3886
+b 3.60-3.70 l 1.90-2.00 u 0.150-0.200: fail (D G1 cell 0) NC 3.3718
+b 3.60-3.70 l 1.90-2.00 u 0.200-0.250: fail (D G1 cell 0) NC 3.3546
+b 3.60-3.70 l 1.90-2.00 u 0.250-0.300: fail (D G1 cell 0) NC 3.3369
+b 3.60-3.70 l 1.90-2.00 u 0.300-0.350: fail (D G1 cell 0) NC 3.3189
+b 3.60-3.70 l 1.90-2.00 u 0.350-0.400: fail (D G1 cell 0) NC 3.3005
+b 3.60-3.70 l 1.90-2.00 u 0.400-0.450: fail (D G1 cell 0) NC 3.2817
+b 3.60-3.70 l 1.90-2.00 u 0.450-0.500: fail (D G1 cell 0) NC 3.2623
+b 3.60-3.70 l 1.90-2.00 u 0.500-0.550: fail (D G1 cell 0) NC 3.2412
+b 3.60-3.70 l 1.90-2.00 u 0.550-0.600: fail (D G1 cell 0) NC 3.2199
+b 3.60-3.70 l 1.90-2.00 u 0.600-0.650: fail (D G1 cell 0) NC 3.1983
+b 3.60-3.70 l 1.90-2.00 u 0.650-0.700: fail (D G1 cell 0) NC 3.1765
+b 3.70-3.80 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.300-1.350: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.350-1.400: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.400-1.450: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.450-1.500: fail (elementary L)
+b 3.70-3.80 l 0.30-0.40 u 1.500-1.550: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.250-1.300: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.300-1.350: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.350-1.400: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.400-1.450: fail (elementary L)
+b 3.70-3.80 l 0.40-0.50 u 1.450-1.500: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 0.000-0.050: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.050-0.100: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.100-0.150: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.150-0.200: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.200-0.250: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.250-0.300: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.300-0.350: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.350-0.400: PASS (D frame plain) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.400-0.450: fail (D G1 cell 0) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.450-0.500: fail (D G1 cell 0) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.500-0.550: fail (D G1 cell 0) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.550-0.600: fail (D G1 cell 0) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.600-0.650: fail (D G1 cell 0) NC 2.4266
+b 3.70-3.80 l 0.50-0.60 u 0.650-0.700: fail (D G1 cell 0) NC 2.4265
+b 3.70-3.80 l 0.50-0.60 u 0.700-0.750: fail (D G1 cell 0) NC 2.4254
+b 3.70-3.80 l 0.50-0.60 u 0.750-0.800: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 0.800-0.850: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 0.850-0.900: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 0.900-0.950: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.250-1.300: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.300-1.350: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.350-1.400: fail (elementary L)
+b 3.70-3.80 l 0.50-0.60 u 1.400-1.450: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 0.000-0.050: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.050-0.100: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.100-0.150: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.150-0.200: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.200-0.250: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.250-0.300: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.300-0.350: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.350-0.400: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.400-0.450: PASS (D frame plain) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.450-0.500: fail (D G1 cell 0) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.500-0.550: fail (D G1 cell 0) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.550-0.600: fail (D G1 cell 0) NC 2.5210
+b 3.70-3.80 l 0.60-0.70 u 0.600-0.650: fail (D G1 cell 0) NC 2.5208
+b 3.70-3.80 l 0.60-0.70 u 0.650-0.700: fail (D G1 cell 0) NC 2.5196
+b 3.70-3.80 l 0.60-0.70 u 0.700-0.750: fail (D G1 cell 0) NC 2.5169
+b 3.70-3.80 l 0.60-0.70 u 0.750-0.800: fail (D G1 cell 0) NC 2.5121
+b 3.70-3.80 l 0.60-0.70 u 0.800-0.850: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 0.850-0.900: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 0.900-0.950: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.250-1.300: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.300-1.350: fail (elementary L)
+b 3.70-3.80 l 0.60-0.70 u 1.350-1.400: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 0.000-0.050: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.050-0.100: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.100-0.150: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.150-0.200: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.200-0.250: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.250-0.300: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.300-0.350: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.350-0.400: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.400-0.450: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.450-0.500: PASS (D frame plain) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.500-0.550: fail (D G1 cell 0) NC 2.6153
+b 3.70-3.80 l 0.70-0.80 u 0.550-0.600: fail (D G1 cell 0) NC 2.6152
+b 3.70-3.80 l 0.70-0.80 u 0.600-0.650: fail (D G1 cell 0) NC 2.6138
+b 3.70-3.80 l 0.70-0.80 u 0.650-0.700: fail (D G1 cell 0) NC 2.6107
+b 3.70-3.80 l 0.70-0.80 u 0.700-0.750: fail (D G1 cell 0) NC 2.6052
+b 3.70-3.80 l 0.70-0.80 u 0.750-0.800: fail (D G1 cell 0) NC 2.5970
+b 3.70-3.80 l 0.70-0.80 u 0.800-0.850: fail (D G1 cell 0) NC 2.5856
+b 3.70-3.80 l 0.70-0.80 u 0.850-0.900: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 0.900-0.950: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.250-1.300: fail (elementary L)
+b 3.70-3.80 l 0.70-0.80 u 1.300-1.350: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 0.000-0.050: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.050-0.100: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.100-0.150: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.150-0.200: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.200-0.250: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.250-0.300: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.300-0.350: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.350-0.400: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.400-0.450: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.450-0.500: PASS (D frame plain) NC 2.7097
+b 3.70-3.80 l 0.80-0.90 u 0.500-0.550: PASS (D frame plain) NC 2.7095
+b 3.70-3.80 l 0.80-0.90 u 0.550-0.600: fail (D G1 cell 0) NC 2.7080
+b 3.70-3.80 l 0.80-0.90 u 0.600-0.650: fail (D G1 cell 0) NC 2.7046
+b 3.70-3.80 l 0.80-0.90 u 0.650-0.700: fail (D G1 cell 0) NC 2.6984
+b 3.70-3.80 l 0.80-0.90 u 0.700-0.750: fail (D G1 cell 0) NC 2.6891
+b 3.70-3.80 l 0.80-0.90 u 0.750-0.800: fail (D G1 cell 0) NC 2.6762
+b 3.70-3.80 l 0.80-0.90 u 0.800-0.850: fail (D G1 cell 0) NC 2.6595
+b 3.70-3.80 l 0.80-0.90 u 0.850-0.900: fail (D G1 cell 0) NC 2.6383
+b 3.70-3.80 l 0.80-0.90 u 0.900-0.950: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 0.80-0.90 u 1.250-1.300: fail (elementary L)
+b 3.70-3.80 l 0.90-1.00 u 0.000-0.050: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.050-0.100: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.100-0.150: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.150-0.200: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.200-0.250: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.250-0.300: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.300-0.350: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.350-0.400: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.400-0.450: PASS (D frame plain) NC 2.8041
+b 3.70-3.80 l 0.90-1.00 u 0.450-0.500: PASS (D frame plain) NC 2.8039
+b 3.70-3.80 l 0.90-1.00 u 0.500-0.550: PASS (D frame plain) NC 2.8023
+b 3.70-3.80 l 0.90-1.00 u 0.550-0.600: PASS (D frame plain) NC 2.7984
+b 3.70-3.80 l 0.90-1.00 u 0.600-0.650: fail (D G1 cell 0) NC 2.7915
+b 3.70-3.80 l 0.90-1.00 u 0.650-0.700: fail (D G1 cell 0) NC 2.7811
+b 3.70-3.80 l 0.90-1.00 u 0.700-0.750: fail (D G1 cell 0) NC 2.7668
+b 3.70-3.80 l 0.90-1.00 u 0.750-0.800: fail (D G1 cell 0) NC 2.7481
+b 3.70-3.80 l 0.90-1.00 u 0.800-0.850: fail (D G1 cell 0) NC 2.7246
+b 3.70-3.80 l 0.90-1.00 u 0.850-0.900: fail (D G1 cell 0) NC 2.6957
+b 3.70-3.80 l 0.90-1.00 u 0.900-0.950: fail (D G1 cell 0) NC 2.6611
+b 3.70-3.80 l 0.90-1.00 u 0.950-1.000: fail (elementary L)
+b 3.70-3.80 l 0.90-1.00 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 0.90-1.00 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 0.90-1.00 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 0.90-1.00 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 0.90-1.00 u 1.200-1.250: fail (elementary L)
+b 3.70-3.80 l 1.00-1.10 u 0.000-0.050: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.050-0.100: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.100-0.150: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.150-0.200: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.200-0.250: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.250-0.300: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.300-0.350: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.350-0.400: PASS (D frame plain) NC 2.8984
+b 3.70-3.80 l 1.00-1.10 u 0.400-0.450: PASS (D frame plain) NC 2.8982
+b 3.70-3.80 l 1.00-1.10 u 0.450-0.500: PASS (D frame plain) NC 2.8965
+b 3.70-3.80 l 1.00-1.10 u 0.500-0.550: PASS (D frame plain) NC 2.8923
+b 3.70-3.80 l 1.00-1.10 u 0.550-0.600: PASS (D frame plain) NC 2.8846
+b 3.70-3.80 l 1.00-1.10 u 0.600-0.650: fail (D G1 cell 0) NC 2.8732
+b 3.70-3.80 l 1.00-1.10 u 0.650-0.700: fail (D G1 cell 0) NC 2.8574
+b 3.70-3.80 l 1.00-1.10 u 0.700-0.750: fail (D G1 cell 0) NC 2.8368
+b 3.70-3.80 l 1.00-1.10 u 0.750-0.800: fail (D G1 cell 0) NC 2.8108
+b 3.70-3.80 l 1.00-1.10 u 0.800-0.850: fail (D G1 cell 0) NC 2.7790
+b 3.70-3.80 l 1.00-1.10 u 0.850-0.900: fail (D G1 cell 0) NC 2.7409
+b 3.70-3.80 l 1.00-1.10 u 0.900-0.950: fail (D G1 cell 0) NC 2.7009
+b 3.70-3.80 l 1.00-1.10 u 0.950-1.000: fail (D G1 cell 0) NC 2.6613
+b 3.70-3.80 l 1.00-1.10 u 1.000-1.050: fail (elementary L)
+b 3.70-3.80 l 1.00-1.10 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 1.00-1.10 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 1.00-1.10 u 1.150-1.200: fail (elementary L)
+b 3.70-3.80 l 1.10-1.20 u 0.000-0.050: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.050-0.100: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.100-0.150: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.150-0.200: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.200-0.250: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.250-0.300: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.300-0.350: PASS (D frame plain) NC 2.9928
+b 3.70-3.80 l 1.10-1.20 u 0.350-0.400: PASS (D frame plain) NC 2.9926
+b 3.70-3.80 l 1.10-1.20 u 0.400-0.450: PASS (D frame plain) NC 2.9908
+b 3.70-3.80 l 1.10-1.20 u 0.450-0.500: PASS (D frame plain) NC 2.9861
+b 3.70-3.80 l 1.10-1.20 u 0.500-0.550: PASS (D frame plain) NC 2.9778
+b 3.70-3.80 l 1.10-1.20 u 0.550-0.600: fail (D G1 cell 0) NC 2.9653
+b 3.70-3.80 l 1.10-1.20 u 0.600-0.650: fail (D G1 cell 0) NC 2.9480
+b 3.70-3.80 l 1.10-1.20 u 0.650-0.700: fail (D G1 cell 0) NC 2.9255
+b 3.70-3.80 l 1.10-1.20 u 0.700-0.750: fail (D G1 cell 0) NC 2.8971
+b 3.70-3.80 l 1.10-1.20 u 0.750-0.800: fail (D G1 cell 0) NC 2.8621
+b 3.70-3.80 l 1.10-1.20 u 0.800-0.850: fail (D G1 cell 0) NC 2.8219
+b 3.70-3.80 l 1.10-1.20 u 0.850-0.900: fail (D G1 cell 0) NC 2.7812
+b 3.70-3.80 l 1.10-1.20 u 0.900-0.950: fail (D G1 cell 0) NC 2.7409
+b 3.70-3.80 l 1.10-1.20 u 0.950-1.000: fail (D G1 cell 0) NC 2.7009
+b 3.70-3.80 l 1.10-1.20 u 1.000-1.050: fail (D G1 cell 0) NC 2.6613
+b 3.70-3.80 l 1.10-1.20 u 1.050-1.100: fail (elementary L)
+b 3.70-3.80 l 1.10-1.20 u 1.100-1.150: fail (elementary L)
+b 3.70-3.80 l 1.20-1.30 u 0.000-0.050: PASS (D frame plain) NC 3.0872
+b 3.70-3.80 l 1.20-1.30 u 0.050-0.100: PASS (D frame plain) NC 3.0872
+b 3.70-3.80 l 1.20-1.30 u 0.100-0.150: PASS (D frame plain) NC 3.0872
+b 3.70-3.80 l 1.20-1.30 u 0.150-0.200: PASS (D frame plain) NC 3.0872
+b 3.70-3.80 l 1.20-1.30 u 0.200-0.250: PASS (D frame plain) NC 3.0872
+b 3.70-3.80 l 1.20-1.30 u 0.250-0.300: PASS (D frame plain) NC 3.0872
+b 3.70-3.80 l 1.20-1.30 u 0.300-0.350: PASS (D frame plain) NC 3.0869
+b 3.70-3.80 l 1.20-1.30 u 0.350-0.400: PASS (D frame plain) NC 3.0850
+b 3.70-3.80 l 1.20-1.30 u 0.400-0.450: PASS (D frame plain) NC 3.0800
+b 3.70-3.80 l 1.20-1.30 u 0.450-0.500: PASS (D frame plain) NC 3.0709
+b 3.70-3.80 l 1.20-1.30 u 0.500-0.550: fail (D G1 cell 0) NC 3.0568
+b 3.70-3.80 l 1.20-1.30 u 0.550-0.600: fail (D G1 cell 0) NC 3.0341
+b 3.70-3.80 l 1.20-1.30 u 0.600-0.650: fail (D G1 cell 0) NC 3.0085
+b 3.70-3.80 l 1.20-1.30 u 0.650-0.700: fail (D G1 cell 0) NC 2.9778
+b 3.70-3.80 l 1.20-1.30 u 0.700-0.750: fail (D G1 cell 0) NC 2.9430
+b 3.70-3.80 l 1.20-1.30 u 0.750-0.800: fail (D G1 cell 0) NC 2.9040
+b 3.70-3.80 l 1.20-1.30 u 0.800-0.850: fail (D G1 cell 0) NC 2.8628
+b 3.70-3.80 l 1.20-1.30 u 0.850-0.900: fail (D G1 cell 0) NC 2.8219
+b 3.70-3.80 l 1.20-1.30 u 0.900-0.950: fail (D G1 cell 0) NC 2.7812
+b 3.70-3.80 l 1.20-1.30 u 0.950-1.000: fail (D G1 cell 0) NC 2.7409
+b 3.70-3.80 l 1.20-1.30 u 1.000-1.050: fail (D G1 cell 0) NC 2.7009
+b 3.70-3.80 l 1.20-1.30 u 1.050-1.100: fail (D G1 cell 0) NC 2.6613
+b 3.70-3.80 l 1.30-1.40 u 0.000-0.050: PASS (D frame plain) NC 3.1815
+b 3.70-3.80 l 1.30-1.40 u 0.050-0.100: PASS (D frame plain) NC 3.1815
+b 3.70-3.80 l 1.30-1.40 u 0.100-0.150: PASS (D frame plain) NC 3.1815
+b 3.70-3.80 l 1.30-1.40 u 0.150-0.200: PASS (D frame plain) NC 3.1815
+b 3.70-3.80 l 1.30-1.40 u 0.200-0.250: PASS (D frame plain) NC 3.1815
+b 3.70-3.80 l 1.30-1.40 u 0.250-0.300: PASS (D frame plain) NC 3.1813
+b 3.70-3.80 l 1.30-1.40 u 0.300-0.350: PASS (D frame plain) NC 3.1793
+b 3.70-3.80 l 1.30-1.40 u 0.350-0.400: PASS (D frame plain) NC 3.1693
+b 3.70-3.80 l 1.30-1.40 u 0.400-0.450: PASS (D frame plain) NC 3.1515
+b 3.70-3.80 l 1.30-1.40 u 0.450-0.500: fail (D G1 cell 0) NC 3.1317
+b 3.70-3.80 l 1.30-1.40 u 0.500-0.550: fail (D G1 cell 0) NC 3.1096
+b 3.70-3.80 l 1.30-1.40 u 0.550-0.600: fail (D G1 cell 0) NC 3.0850
+b 3.70-3.80 l 1.30-1.40 u 0.600-0.650: fail (D G1 cell 0) NC 3.0569
+b 3.70-3.80 l 1.30-1.40 u 0.650-0.700: fail (D G1 cell 0) NC 3.0240
+b 3.70-3.80 l 1.30-1.40 u 0.700-0.750: fail (D G1 cell 0) NC 2.9867
+b 3.70-3.80 l 1.30-1.40 u 0.750-0.800: fail (D G1 cell 0) NC 2.9455
+b 3.70-3.80 l 1.30-1.40 u 0.800-0.850: fail (D G1 cell 0) NC 2.9040
+b 3.70-3.80 l 1.30-1.40 u 0.850-0.900: fail (D G1 cell 0) NC 2.8628
+b 3.70-3.80 l 1.30-1.40 u 0.900-0.950: fail (D G1 cell 0) NC 2.8219
+b 3.70-3.80 l 1.30-1.40 u 0.950-1.000: fail (D G1 cell 0) NC 2.7812
+b 3.70-3.80 l 1.30-1.40 u 1.000-1.050: fail (D G1 cell 0) NC 2.7409
+b 3.70-3.80 l 1.40-1.50 u 0.000-0.050: PASS (D frame plain) NC 3.2759
+b 3.70-3.80 l 1.40-1.50 u 0.050-0.100: PASS (D frame plain) NC 3.2759
+b 3.70-3.80 l 1.40-1.50 u 0.100-0.150: PASS (D frame plain) NC 3.2759
+b 3.70-3.80 l 1.40-1.50 u 0.150-0.200: PASS (D frame plain) NC 3.2759
+b 3.70-3.80 l 1.40-1.50 u 0.200-0.250: PASS (D frame plain) NC 3.2685
+b 3.70-3.80 l 1.40-1.50 u 0.250-0.300: PASS (D frame plain) NC 3.2570
+b 3.70-3.80 l 1.40-1.50 u 0.300-0.350: PASS (D frame plain) NC 3.2432
+b 3.70-3.80 l 1.40-1.50 u 0.350-0.400: PASS (D frame plain) NC 3.2265
+b 3.70-3.80 l 1.40-1.50 u 0.400-0.450: fail (D G1 cell 0) NC 3.2074
+b 3.70-3.80 l 1.40-1.50 u 0.450-0.500: fail (D G1 cell 0) NC 3.1860
+b 3.70-3.80 l 1.40-1.50 u 0.500-0.550: fail (D G1 cell 0) NC 3.1621
+b 3.70-3.80 l 1.40-1.50 u 0.550-0.600: fail (D G1 cell 0) NC 3.1356
+b 3.70-3.80 l 1.40-1.50 u 0.600-0.650: fail (D G1 cell 0) NC 3.1049
+b 3.70-3.80 l 1.40-1.50 u 0.650-0.700: fail (D G1 cell 0) NC 3.0694
+b 3.70-3.80 l 1.40-1.50 u 0.700-0.750: fail (D G1 cell 0) NC 3.0292
+b 3.70-3.80 l 1.40-1.50 u 0.750-0.800: fail (D G1 cell 0) NC 2.9872
+b 3.70-3.80 l 1.40-1.50 u 0.800-0.850: fail (D G1 cell 0) NC 2.9455
+b 3.70-3.80 l 1.40-1.50 u 0.850-0.900: fail (D G1 cell 0) NC 2.9040
+b 3.70-3.80 l 1.40-1.50 u 0.900-0.950: fail (D G1 cell 0) NC 2.8628
+b 3.70-3.80 l 1.40-1.50 u 0.950-1.000: fail (D G1 cell 0) NC 2.8219
+b 3.70-3.80 l 1.50-1.60 u 0.000-0.050: PASS (D frame plain) NC 3.3429
+b 3.70-3.80 l 1.50-1.60 u 0.050-0.100: PASS (D frame plain) NC 3.3400
+b 3.70-3.80 l 1.50-1.60 u 0.100-0.150: PASS (D frame plain) NC 3.3353
+b 3.70-3.80 l 1.50-1.60 u 0.150-0.200: PASS (D frame plain) NC 3.3285
+b 3.70-3.80 l 1.50-1.60 u 0.200-0.250: PASS (D frame plain) NC 3.3196
+b 3.70-3.80 l 1.50-1.60 u 0.250-0.300: PASS (D frame plain) NC 3.3084
+b 3.70-3.80 l 1.50-1.60 u 0.300-0.350: PASS (D frame plain) NC 3.2941
+b 3.70-3.80 l 1.50-1.60 u 0.350-0.400: fail (D G1 cell 0) NC 3.2740
+b 3.70-3.80 l 1.50-1.60 u 0.400-0.450: fail (D G1 cell 0) NC 3.2538
+b 3.70-3.80 l 1.50-1.60 u 0.450-0.500: fail (D G1 cell 0) NC 3.2338
+b 3.70-3.80 l 1.50-1.60 u 0.500-0.550: fail (D G1 cell 0) NC 3.2134
+b 3.70-3.80 l 1.50-1.60 u 0.550-0.600: fail (D G1 cell 0) NC 3.1856
+b 3.70-3.80 l 1.50-1.60 u 0.600-0.650: fail (D G1 cell 0) NC 3.1521
+b 3.70-3.80 l 1.50-1.60 u 0.650-0.700: fail (D G1 cell 0) NC 3.1136
+b 3.70-3.80 l 1.50-1.60 u 0.700-0.750: fail (D G1 cell 0) NC 3.0714
+b 3.70-3.80 l 1.50-1.60 u 0.750-0.800: fail (D G1 cell 0) NC 3.0292
+b 3.70-3.80 l 1.50-1.60 u 0.800-0.850: fail (D G1 cell 0) NC 2.9872
+b 3.70-3.80 l 1.50-1.60 u 0.850-0.900: fail (D G1 cell 0) NC 2.9455
+b 3.70-3.80 l 1.50-1.60 u 0.900-0.950: fail (D G1 cell 0) NC 2.9040
+b 3.70-3.80 l 1.60-1.70 u 0.000-0.050: PASS (D frame plain) NC 3.3905
+b 3.70-3.80 l 1.60-1.70 u 0.050-0.100: PASS (D frame plain) NC 3.3883
+b 3.70-3.80 l 1.60-1.70 u 0.100-0.150: PASS (D frame plain) NC 3.3842
+b 3.70-3.80 l 1.60-1.70 u 0.150-0.200: PASS (D frame plain) NC 3.3781
+b 3.70-3.80 l 1.60-1.70 u 0.200-0.250: PASS (D frame plain) NC 3.3591
+b 3.70-3.80 l 1.60-1.70 u 0.250-0.300: PASS (D frame plain) NC 3.3395
+b 3.70-3.80 l 1.60-1.70 u 0.300-0.350: fail (D G1 cell 0) NC 3.3199
+b 3.70-3.80 l 1.60-1.70 u 0.350-0.400: fail (D G1 cell 0) NC 3.3002
+b 3.70-3.80 l 1.60-1.70 u 0.400-0.450: fail (D G1 cell 0) NC 3.2806
+b 3.70-3.80 l 1.60-1.70 u 0.450-0.500: fail (D G1 cell 0) NC 3.2609
+b 3.70-3.80 l 1.60-1.70 u 0.500-0.550: fail (D G1 cell 0) NC 3.2409
+b 3.70-3.80 l 1.60-1.70 u 0.550-0.600: fail (D G1 cell 0) NC 3.2191
+b 3.70-3.80 l 1.60-1.70 u 0.600-0.650: fail (D G1 cell 0) NC 3.1960
+b 3.70-3.80 l 1.60-1.70 u 0.650-0.700: fail (D G1 cell 0) NC 3.1564
+b 3.70-3.80 l 1.60-1.70 u 0.700-0.750: fail (D G1 cell 0) NC 3.1138
+b 3.70-3.80 l 1.60-1.70 u 0.750-0.800: fail (D G1 cell 0) NC 3.0714
+b 3.70-3.80 l 1.60-1.70 u 0.800-0.850: fail (D G1 cell 0) NC 3.0292
+b 3.70-3.80 l 1.60-1.70 u 0.850-0.900: fail (D G1 cell 0) NC 2.9872
+b 3.70-3.80 l 1.70-1.80 u 0.000-0.050: PASS (D frame plain) NC 3.4360
+b 3.70-3.80 l 1.70-1.80 u 0.050-0.100: PASS (D frame plain) NC 3.4338
+b 3.70-3.80 l 1.70-1.80 u 0.100-0.150: PASS (D frame plain) NC 3.4210
+b 3.70-3.80 l 1.70-1.80 u 0.150-0.200: PASS (D frame plain) NC 3.4024
+b 3.70-3.80 l 1.70-1.80 u 0.200-0.250: PASS (D frame plain) NC 3.3835
+b 3.70-3.80 l 1.70-1.80 u 0.250-0.300: fail (D G1 cell 0) NC 3.3645
+b 3.70-3.80 l 1.70-1.80 u 0.300-0.350: fail (D G1 cell 0) NC 3.3454
+b 3.70-3.80 l 1.70-1.80 u 0.350-0.400: fail (D G1 cell 0) NC 3.3263
+b 3.70-3.80 l 1.70-1.80 u 0.400-0.450: fail (D G1 cell 0) NC 3.3061
+b 3.70-3.80 l 1.70-1.80 u 0.450-0.500: fail (D G1 cell 0) NC 3.2853
+b 3.70-3.80 l 1.70-1.80 u 0.500-0.550: fail (D G1 cell 0) NC 3.2643
+b 3.70-3.80 l 1.70-1.80 u 0.550-0.600: fail (D G1 cell 0) NC 3.2420
+b 3.70-3.80 l 1.70-1.80 u 0.600-0.650: fail (D G1 cell 0) NC 3.2191
+b 3.70-3.80 l 1.70-1.80 u 0.650-0.700: fail (D G1 cell 0) NC 3.1960
+b 3.70-3.80 l 1.70-1.80 u 0.700-0.750: fail (D G1 cell 0) NC 3.1564
+b 3.70-3.80 l 1.70-1.80 u 0.750-0.800: fail (D G1 cell 0) NC 3.1138
+b 3.70-3.80 l 1.70-1.80 u 0.800-0.850: fail (D G1 cell 0) NC 3.0714
+b 3.70-3.80 l 1.80-1.90 u 0.000-0.050: PASS (D frame plain) NC 3.4790
+b 3.70-3.80 l 1.80-1.90 u 0.050-0.100: PASS (D frame plain) NC 3.4615
+b 3.70-3.80 l 1.80-1.90 u 0.100-0.150: PASS (D frame plain) NC 3.4438
+b 3.70-3.80 l 1.80-1.90 u 0.150-0.200: PASS (D frame plain) NC 3.4258
+b 3.70-3.80 l 1.80-1.90 u 0.200-0.250: fail (D G1 cell 0) NC 3.4073
+b 3.70-3.80 l 1.80-1.90 u 0.250-0.300: fail (D G1 cell 0) NC 3.3882
+b 3.70-3.80 l 1.80-1.90 u 0.300-0.350: fail (D G1 cell 0) NC 3.3686
+b 3.70-3.80 l 1.80-1.90 u 0.350-0.400: fail (D G1 cell 0) NC 3.3488
+b 3.70-3.80 l 1.80-1.90 u 0.400-0.450: fail (D G1 cell 0) NC 3.3287
+b 3.70-3.80 l 1.80-1.90 u 0.450-0.500: fail (D G1 cell 0) NC 3.3082
+b 3.70-3.80 l 1.80-1.90 u 0.500-0.550: fail (D G1 cell 0) NC 3.2872
+b 3.70-3.80 l 1.80-1.90 u 0.550-0.600: fail (D G1 cell 0) NC 3.2647
+b 3.70-3.80 l 1.80-1.90 u 0.600-0.650: fail (D G1 cell 0) NC 3.2420
+b 3.70-3.80 l 1.80-1.90 u 0.650-0.700: fail (D G1 cell 0) NC 3.2191
+b 3.70-3.80 l 1.80-1.90 u 0.700-0.750: fail (D G1 cell 0) NC 3.1960
+b 3.70-3.80 l 1.80-1.90 u 0.750-0.800: fail (D G1 cell 0) NC 3.1564
+b 3.70-3.80 l 1.90-2.00 u 0.000-0.050: PASS (D frame plain) NC 3.4982
+b 3.70-3.80 l 1.90-2.00 u 0.050-0.100: PASS (D frame plain) NC 3.4813
+b 3.70-3.80 l 1.90-2.00 u 0.100-0.150: PASS (D frame plain) NC 3.4639
+b 3.70-3.80 l 1.90-2.00 u 0.150-0.200: fail (D G1 cell 0) NC 3.4461
+b 3.70-3.80 l 1.90-2.00 u 0.200-0.250: fail (D G1 cell 0) NC 3.4278
+b 3.70-3.80 l 1.90-2.00 u 0.250-0.300: fail (D G1 cell 0) NC 3.4091
+b 3.70-3.80 l 1.90-2.00 u 0.300-0.350: fail (D G1 cell 0) NC 3.3901
+b 3.70-3.80 l 1.90-2.00 u 0.350-0.400: fail (D G1 cell 0) NC 3.3707
+b 3.70-3.80 l 1.90-2.00 u 0.400-0.450: fail (D G1 cell 0) NC 3.3509
+b 3.70-3.80 l 1.90-2.00 u 0.450-0.500: fail (D G1 cell 0) NC 3.3309
+b 3.70-3.80 l 1.90-2.00 u 0.500-0.550: fail (D G1 cell 0) NC 3.3094
+b 3.70-3.80 l 1.90-2.00 u 0.550-0.600: fail (D G1 cell 0) NC 3.2872
+b 3.70-3.80 l 1.90-2.00 u 0.600-0.650: fail (D G1 cell 0) NC 3.2647
+b 3.70-3.80 l 1.90-2.00 u 0.650-0.700: fail (D G1 cell 0) NC 3.2420
+b 3.70-3.80 l 1.90-2.00 u 0.700-0.750: fail (D G1 cell 0) NC 3.2191
+b 3.70-3.80 l 2.00-2.10 u 0.000-0.050: PASS (D frame plain) NC 3.5158
+b 3.70-3.80 l 2.00-2.10 u 0.050-0.100: PASS (D frame plain) NC 3.4996
+b 3.70-3.80 l 2.00-2.10 u 0.100-0.150: fail (D G1 cell 0) NC 3.4828
+b 3.70-3.80 l 2.00-2.10 u 0.150-0.200: fail (D G1 cell 0) NC 3.4655
+b 3.70-3.80 l 2.00-2.10 u 0.200-0.250: fail (D G1 cell 0) NC 3.4478
+b 3.70-3.80 l 2.00-2.10 u 0.250-0.300: fail (D G1 cell 0) NC 3.4296
+b 3.70-3.80 l 2.00-2.10 u 0.300-0.350: fail (D G1 cell 0) NC 3.4111
+b 3.70-3.80 l 2.00-2.10 u 0.350-0.400: fail (D G1 cell 0) NC 3.3922
+b 3.70-3.80 l 2.00-2.10 u 0.400-0.450: fail (D G1 cell 0) NC 3.3729
+b 3.70-3.80 l 2.00-2.10 u 0.450-0.500: fail (D G1 cell 0) NC 3.3529
+b 3.70-3.80 l 2.00-2.10 u 0.500-0.550: fail (D G1 cell 0) NC 3.3313
+b 3.70-3.80 l 2.00-2.10 u 0.550-0.600: fail (D G1 cell 0) NC 3.3094
+b 3.70-3.80 l 2.00-2.10 u 0.600-0.650: fail (D G1 cell 0) NC 3.2872
+b 3.70-3.80 l 2.00-2.10 u 0.650-0.700: fail (D G1 cell 0) NC 3.2647
+b 3.80-3.90 l 0.30-0.40 u 0.000-0.050: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.050-0.100: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.100-0.150: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.150-0.200: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.200-0.250: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.250-0.300: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.300-0.350: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.350-0.400: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.400-0.450: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.450-0.500: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.500-0.550: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.550-0.600: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.600-0.650: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.650-0.700: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.700-0.750: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.750-0.800: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.800-0.850: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.850-0.900: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.900-0.950: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 0.950-1.000: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.000-1.050: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.050-1.100: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.100-1.150: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.150-1.200: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.200-1.250: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.250-1.300: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.300-1.350: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.350-1.400: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.400-1.450: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.450-1.500: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.500-1.550: fail (elementary L)
+b 3.80-3.90 l 0.30-0.40 u 1.550-1.600: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.000-0.050: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.050-0.100: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.100-0.150: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.150-0.200: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.200-0.250: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.250-0.300: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.300-0.350: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.350-0.400: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.400-0.450: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.450-0.500: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.500-0.550: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.550-0.600: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.600-0.650: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.650-0.700: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.700-0.750: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.750-0.800: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.800-0.850: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.850-0.900: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.900-0.950: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 0.950-1.000: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.000-1.050: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.050-1.100: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.100-1.150: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.150-1.200: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.200-1.250: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.250-1.300: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.300-1.350: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.350-1.400: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.400-1.450: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.450-1.500: fail (elementary L)
+b 3.80-3.90 l 0.40-0.50 u 1.500-1.550: fail (elementary L)
+b 3.80-3.90 l 0.50-0.60 u 0.000-0.050: PASS (D frame plain) NC 2.4322
+b 3.80-3.90 l 0.50-0.60 u 0.050-0.100: PASS (D frame plain) NC 2.4322

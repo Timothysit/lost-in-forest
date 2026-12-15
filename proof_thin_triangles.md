@@ -989,6 +989,35 @@ certificate and the three negative controls were re-run and match the logs. Find
 - For b ≥ 3.833, Corollary G covers every top length 0 ≤ l ≤ b (the base with the top midpoint is admissible), not
   only 0.3 ≤ l ≤ b − 1.6.
 
+**Theorem T″ (non-isosceles trapezoids, a three-parameter family) [C; not yet independently reviewed].** Let K be a
+trapezoid of minimum width 1 with base b, top length l and leg runs x₁, x_r (x₁ + l + x_r = b), labelled so that
+x₁ ≥ x_r. If
+
+  3 ≤ b ≤ 3.8,  l ≥ 0.3,  x_r ≥ 0.8,  l + x_r ≥ 1.7,
+
+then E(K) = ζ, and Zalgaller's curve is a shortest escape path. (x₁ < x_r is the mirror image.)
+
+*Proof.* The proof of Theorem T, with both certificates run over 3-D boxes in (b, l, u), u = x₁ − (b − l)/2 ≥ 0, so
+x₁ = (b − l)/2 + u and x_r = (b − l)/2 − u (scripts/polygons/asym_cert.py, mode `cert`; results/logs/asym_cert.log).
+Per box, all exact or in ball arithmetic:
+- *Elementary parts:* x₁, x_r > 0 (acute base angles); b₀² > 1 + max(x₁, x_r)² (minimum width 1); Lemma L's bound
+  b + min(0, 1 − x₁) + min(0, 1 − x_r) > ζ, evaluated branchwise as min(b, (b + l)/2 + 1 ∓ u, 2 + l) so that the
+  relation x₁ + x_r = b − l is kept.
+- *Non-convex paths:* Lemma NC with box-extreme rational coefficients (G1′ uses x₁^max, x_r^max; G2′ uses (b − l)^max,
+  x₁^min, x_r^min), all 840 orders.
+- *Convex paths:* lemma_d_cert.py with b, l, x₁, x_r and b − l as independent arb balls, in either frame (one frame
+  per trapezoid suffices, §13 round-3 note).
+Result: 2031 boxes (initial 0.1 × 0.1 × 0.05, split adaptively down to 0.0125), no failures; worst non-convex bound
+2.2800 > ζ = 2.27829; 89 min. Coverage: the initial grid covers R″, and a box is discarded only if no point of it
+satisfies the four inequalities (the test checks each inequality at the box's most favourable corner). □
+
+*Scope.* The region is chosen from a coarse map (results/logs/asym_map.log, asym_remap.log): with x₁ ≥ x_r, the convex
+ledger fails first, along x_r ≈ 0.75 and along a second edge in the (b, l, u) map; the non-convex certificate never
+binds. A control box just past x_r = 0.8 fails (ledger, cell G1); a box just past l + x_r = 1.7 still passes, so that
+edge is conservative and the true reach of the method is somewhat larger. For x₁ = x_r the conditions are those of
+Theorem T′ except near b = 3, l = 0.3 (T′ covers that corner).
+
+
 ## 14. Past the corner boundary: the truncated caliper and its candidate calibration [N]
 
 Isosceles triangles T(g, g) of height 1 with g slightly above ψ = 27.555° (scripts/exploration/truncated_*.py,
