@@ -1472,3 +1472,22 @@ rectangle with the right width, so Corollaries G and G′ do not apply.
 - Negative control: K(70°, 1.2), where E = 1.856 < ζ, leaves 21 unpruned leaves (not certified). K(40°, 2.4) is not
   closed by this method (leaf bound 2.227 < ζ), consistent with the LP scan.
 - Not yet: other parallelograms or a region of them (box certificates in (θ, L)), Lean, independent review.
+
+**Theorem Q′ (a region of parallelograms) [C; not yet independently reviewed].** Let K be a parallelogram of minimum
+width 1 with slant θ and base length L (h₂ = L sin θ ≥ 1). If 45° ≤ θ ≤ 72.5° and L ≥ L_low(θ), where
+L_low = 2.6 on [45°, 47.5°), 2.4 on [47.5°, 55°), 2.2 on [55°, 67.5°), 2.0 on [67.5°, 72.5°],
+then E(K) = ζ. (For L ≥ √(ζ² − 1) + cot θ this is Corollary G′; the new part is the band between L_low and that line,
+about 0.4–0.6 wide in L.)
+
+*Proof.* As Theorem Q, on boxes θ ∈ [t₀, t₁] (inside one 5° grid cell, width 0.25°), L ∈ [L₀, L₁] (width 0.1). The only
+change: for ρ ∈ U the condition W(90° + ρ + θ) ≥ h₂ is replaced by the implied constraint
+a(x₀) W_j + b(x₁) W_{j+1} ≥ L₀ sin t₀, where x = θ − mΔ is the offset inside the cell, a(x) = sin(Δ − x)/sin Δ,
+b(x) = sin x / sin Δ (W sublinear and ≥ 0; a decreasing, b increasing; sin increasing on the box). [C]
+scripts/polygons/para_region_cert.py (mode `region`, then `topup`): 510 boxes from L_low(θ) up to the Cor. G′ line at
+each cell's larger θ, plus 7 top-up boxes closing the gaps (≤ 0.0044) up to the Cor. G′ line at the cell's smaller θ;
+no failures (results/logs/para_region_cert.log). □
+- *How the region was chosen:* a sample map (results/logs/para_region_map.log; 187 small boxes over θ = 40°–80°,
+  L = 1.6–3.6): 129 certified, 46 of them outside Cor. G′. The method also certifies sample points at θ = 40°–42.5°
+  (L ≥ 2.6–2.8) and θ = 75°–80° (L ≥ 2.2) not included in Q′.
+- Below L_low the method fails (e.g. (60°, 2.0) certifies only as a point, margin 4.5·10⁻⁴); short parallelograms have
+  E < ζ (the diagonal). Consistent with the conjecture E = min(ζw, diam K) on this family, which is not proved.
