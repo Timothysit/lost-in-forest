@@ -14,7 +14,7 @@ Tim (2026-12-13)
 
 ## Which forests have been solved?
 
-![Which forest shapes have a known shortest escape walk: solved before, solved in this work, and still open](assets/solved_shapes.svg)
+![Which forest shapes have a known shortest escape walk: solved before, solved in this work, and still open](assets/solved_forests.svg)
 
 ## Status
 

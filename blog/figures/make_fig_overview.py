@@ -144,7 +144,7 @@ import html as _html
 import re as _re
 import textwrap as _tw
 
-README_SVG = Path(__file__).resolve().parents[2] / "assets/solved_shapes.svg"
+README_SVG = Path(__file__).resolve().parents[2] / "assets/solved_forests.svg"
 COL = {"var(--forest)": "#DCEBD9", "var(--edge)": "#4E7D4A", "var(--escape)": "#1F6FB2"}
 HEAD = {"known": "#4E7D4A", "new": "#1F6FB2", "open": "#8A8C82"}
 
