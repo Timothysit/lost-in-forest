@@ -65,7 +65,8 @@ def bnb(P, target=ZETA, order=None, maxnodes=200000, verbose=True):
         if bnd >= target: continue
         if depth == len(order):
             worst_leaf = min(worst_leaf, bnd)
-            if verbose: print("  UNPRUNED LEAF", bnd, sorted(r for r, v in state.items() if v)); continue
+            if verbose: print("  UNPRUNED LEAF", bnd, sorted(r for r, v in state.items() if v))
+            continue
         if nodes > maxnodes: return False, nodes, "node limit"
         r = order[depth]
         for v in (False, True):

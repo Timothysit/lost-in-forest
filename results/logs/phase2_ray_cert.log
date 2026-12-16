@@ -2,3 +2,4 @@ g* = 29.624567 deg; range [29.6346, 29.6746]; 30 boxes; failures 0; smallest eps
 CERTIFIED: the chord-cut truncated caliper escapes T(g, g) for every g in the range
 g* = 29.624567 deg; range [29.6746, 30.8000]; 52 boxes; failures 0; smallest eps 0.06951 deg; 0 s
 CERTIFIED: the chord-cut truncated caliper escapes T(g, g) for every g in the range
+g* = 29.624567 deg; range [29.6345, 29.6346]; 1 boxes; failures 0; smallest eps 0.01380 deg  [round 7: closes the sliver below 29.6346]

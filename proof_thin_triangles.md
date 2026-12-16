@@ -1289,12 +1289,14 @@ It remains to show that Γ_ε escapes T(g, g): F(θ) ≥ 1 for all θ.
 - On the shortened arc windows [t₁ + ε, 90° − s] and [90° + s, 180° − t₁ − ε], F ≥ 1 identically, by the same triples
   as in 15.2.
 - The three remaining intervals are [−90°, t₁ + ε], [90° − s, 90° + s], [180° − t₁ − ε, 270°]. Exact zeros of F − 1
-  sit at −90°, t₁ + ε (triple (u(t₁ + ε), B, B)), 90° ∓ s and 270°, and are factored out as in 15.2. At
-  180° − t₁ − ε there is no zero past g*: the second slot is then supported by T₁ (or the chord), not by A, giving
-  slack ≈ p tan t₁ sin(g − 2t₁).
+  sit at −90°, 90° ∓ s and 270°, and are factored out as in 15.2. Past g* neither cut end is a zero: by the reflection
+  symmetry of T(g, g) and Γ_ε, F − 1 at t₁ + ε and at 180° − t₁ − ε has the same positive slack
+  ≈ p tan t₁ sin(g − 2t₁ − ε) (one slot is supported by T₁ or T₁′ instead of B or A), and the certificate's generic
+  bound F_low ≥ 1 certifies both ends directly (the end triples pass the identity check but the factored test never
+  fires there — round-7 review).
 - **[C] Certificate (scripts/proof/phase2_ray_cert.py, results/logs/phase2_ray_cert.log).** Ball arithmetic on g-boxes
-  (0.005° wide on [29.6346°, 29.6746°], 0.05° on [29.6746°, 30.8°]), with ε = ½(g₀ − 2t₁(2g₀)) per box, rounded down
-  to a dyadic. All 82 boxes pass.
+  (0.0001° on [29.6345°, 29.6346°], 0.005° on [29.6346°, 29.6746°], 0.05° on [29.6746°, 30.8°]), with
+  ε = ½(g₀ − 2t₁(2g₀)) per box, rounded down to a dyadic. All 83 boxes pass; 29.6345° < g* + 0.01° = 29.63457°.
 - **Negative controls.** ε = 1.5(g − 2t₁) fails on every box tested; any cut (ε = 0.2°) at g = 29.0° and 29.4°,
   inside Theorem P's region, fails, as Proposition S′'s analysis requires. □
 
@@ -1362,8 +1364,9 @@ measure = Zalgaller-type arcs (density 1) + gap atom μ (split f) + one atom m* 
    Equivalently K = u(τ) cannot lie on the segment from A with normal φ unless τ = φ.
 So no calibration of this type certifies a kinked curve with tight unit arcs. Numerically, the optimised kinked caliper
 escapes only after a uniform rescale by 1/cos(τ − θ*) ≈ 1 + 1.4·10⁻⁶, which leaves its arcs slack and unable to carry
-measure. **Conclusion:** the true optimum past the arc boundary is not a kinked caliper; its arcs must leave the unit
-circle near the kink (as the "shoulder" arcs of the golden-gnomon solution do) and its measure must change accordingly.
+measure. **Conclusion (for this ansatz):** no density-1 calibration with a single kink atom certifies a kinked caliper;
+together with the numerics this strongly indicates that the true optimum past the arc boundary is not a kinked caliper
+and that its arcs leave the unit circle near the kink (as the "shoulder" arcs of the golden-gnomon solution do).
 The kinked caliper remains a certified-quality competitor (E < ζw by about d³/6), not the optimum.
 
 *Step 3: shoulder ansatz — also fails (scripts/exploration/arcphase_shoulder.py).* In the overlap window
@@ -1375,7 +1378,7 @@ curve escapes (min F = 1) but is **longer than ζ by 0.08–0.19** (α = 5°–1
 where the numerical optimum moves it by 10⁻⁶. The reason: along the shoulder the ledger needs vector density 1 for the
 state to stay the unit tangent, so the measure's mass grows by 1 per radian while the shoulder's length grows by
 r = 1 − q < 1 per radian; length and mass cannot both balance. **Conclusion of §16:** neither a single kink nor a
-constant-radius shoulder can be calibrated. A calibrated optimum past the arc boundary needs measure density ≠ 1 near
+constant-radius shoulder can be calibrated by a density-1 Zalgaller-type measure. A calibrated optimum past the arc boundary needs measure density ≠ 1 near
 the arc start, or extra atoms, so that length and mass balance; its structure remains open.
 
 ## 17. Parallelograms: the disjunctive calibration does not extend [N, negative]
@@ -1417,8 +1420,11 @@ class-(b) escape path has length ≥ ζ.
   class (b) and is **the long diagonal as a segment** (1.8563, 2.0384 = √((L + cot θ)² + 1)); for (60°, 2.0),
   (40°, 2.4), (50°, 2.8) none of 24 local optima is class (b), and the shortest class-(b) path found directly is again
   the diagonal (2.765 for (60°, 2.0)).
-- **Conjecture (parallelograms with no bent shortcut):** E(K) = min(ζw, diam K) — the analogue of the Jones–Schaer
-  rectangle criterion. It cannot hold for all parallelograms (Deng's thin rhombi have bent optima below both).
+- **Conjecture (parallelograms away from the thin-rhombus regime):** E(K) = min(ζw, diam K) — the analogue of the
+  Jones–Schaer rectangle criterion. It cannot hold for all parallelograms (Deng's thin rhombi have bent optima below
+  both); where the bent-optimum regime ends is open. **Prior result (Finch–Wetzel 2004, fat forests):** E(K) = diam K
+  whenever K contains a 60° rhombus whose long diagonal is a diameter of K; for parallelograms this covers all rhombi
+  with angle 60°–90° and a two-parameter family of fat parallelograms, including K(70°, 1.2) used as a control here.
 - **Towards a proof for the long ones:** the class-(b) margin is large (2.765 vs ζ = 2.278 at (60°, 2.0)). A case tree
   with 1–2 test rotations certifies only ≈ h₂ (1.73); the binding rotation aligns the curve with the long diagonal and
   depends on the curve's own direction, so a fine rotation grid is needed and the tree grows quickly. Better ingredient:
@@ -1445,7 +1451,7 @@ function, so min (per − w(d)) is an LP (support function on a 1° grid; d scan
   vs per(C), constraints only at grid directions — both go the safe way up to a factor 1 + O(Δ²)); (iii) exact or
   interval arithmetic for the LP certificates. The margin is 0.049 for (60°, 2.0) and 0.386 for (50°, 2.8).
 
-**Theorem Q (two parallelograms) [C; not yet independently reviewed].** For the parallelograms K of minimum width 1
+**Theorem Q (two parallelograms) [C; round-7 review passed].** For the parallelograms K of minimum width 1
 with slant θ and base L
   K(50°, 2.8) and K(60°, 2.0),
 E(K) = ζ, and Zalgaller's curve is a shortest escape path. Neither contains a triangle of Theorem A or a 1 × 2.047
@@ -1473,22 +1479,29 @@ rectangle with the right width, so Corollaries G and G′ do not apply.
   closed by this method (leaf bound 2.227 < ζ), consistent with the LP scan.
 - Not yet: other parallelograms or a region of them (box certificates in (θ, L)), Lean, independent review.
 
-**Theorem Q′ (a region of parallelograms) [C; not yet independently reviewed].** Let K be a parallelogram of minimum
+**Theorem Q′ (a region of parallelograms) [C; round-7 review passed].** Let K be a parallelogram of minimum
 width 1 with slant θ and base length L (h₂ = L sin θ ≥ 1). If 40° ≤ θ ≤ 80° and L ≥ L_low(θ), where
 L_low = 2.8 on [40°, 42.5°), 2.6 on [42.5°, 47.5°), 2.4 on [47.5°, 55°), 2.2 on [55°, 67.5°), 2.0 on [67.5°, 72.5°),
 2.2 on [72.5°, 80°],
 then E(K) = ζ. (For L ≥ √(ζ² − 1) + cot θ this is Corollary G′; the new part is the band between L_low and that line,
 about 0.4–0.6 wide in L.)
 
-*Proof.* As Theorem Q, on boxes θ ∈ [t₀, t₁] (inside one 5° grid cell, width 0.25°), L ∈ [L₀, L₁] (width 0.1). The only
-change: for ρ ∈ U the condition W(90° + ρ + θ) ≥ h₂ is replaced by the implied constraint
+*Proof.* K(θ, L₀) ⊂ K(θ, L) ⊂ S for L ≥ L₀ and E is monotone under inclusion, so it suffices to show
+E(K(θ, L_low(θ))) = ζ (round-7 review; this makes Corollary G′ unnecessary here). As Theorem Q, on boxes θ ∈ [t₀, t₁]
+(inside one 5° grid cell, width 0.25°) with L₀ = L_low(θ) exact. The only change: for ρ ∈ U the condition W(90° + ρ + θ) ≥ h₂ is replaced by the implied constraint
 a(x₀) W_j + b(x₁) W_{j+1} ≥ L₀ sin t₀, where x = θ − mΔ is the offset inside the cell, a(x) = sin(Δ − x)/sin Δ,
 b(x) = sin x / sin Δ (W sublinear and ≥ 0; a decreasing, b increasing; sin increasing on the box). [C]
-scripts/polygons/para_region_cert.py (mode `region`, then `topup`): 510 boxes from L_low(θ) up to the Cor. G′ line at
-each cell's larger θ, plus 7 top-up boxes closing the gaps (≤ 0.0044) up to the Cor. G′ line at the cell's smaller θ;
-no failures; then mode `extend` for θ ∈ [40°, 45°) ∪ [72.5°, 80°] (143 boxes including the top-up, no failures)
-(results/logs/para_region_cert.log). □
+scripts/polygons/para_region_cert.py, mode `bottom`: one box per 0.25° θ-cell at L₀ = L_low(θ) (exact decimal as an
+arb ball), 160 boxes, no failures (results/logs/para_region_cert.log, last line). □
+(The earlier runs `region`, `topup`, `extend` — 660 boxes from L_low up to the Cor. G′ line, with L₀ entered as a
+binary float, which for 2.2 and 2.6 sits 10⁻¹⁶ above the decimal — are superseded by `bottom`.)
 - *How the region was chosen:* a sample map (results/logs/para_region_map.log; 187 small boxes over θ = 40°–80°,
   L = 1.6–3.6): 129 certified, 46 of them outside Cor. G′; the region follows the certified samples.
 - Below L_low the method fails (e.g. (60°, 2.0) certifies only as a point, margin 4.5·10⁻⁴); short parallelograms have
   E < ζ (the diagonal). Consistent with the conjecture E = min(ζw, diam K) on this family, which is not proved.
+
+*Round-7 review (REVIEW_NOTES_7.md, Gemini 4 Neon):* Theorems Q, Q′ (Q1–Q6) and Proposition S″ (S1–S3) all ✔, S4 ?
+(a 3·10⁻⁵ deg sliver below 29.6346°, now certified). Edits made: §15.8's description of the cut ends; the S″ range;
+Theorem Q′'s proof reduced to the bottom boxes by monotonicity, with L₀ exact; scope of the §16 conclusions; credit to
+Finch–Wetzel's fat-forest theorem and tighter conjecture wording in §17; nonzero exit codes in para_region_cert.py and
+a `continue` bug in the exploratory para_bnb.py.

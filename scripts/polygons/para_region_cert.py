@@ -22,7 +22,7 @@ class BoxProblem(CertProblem):
         D = arb(D_d) * PI / 180
         x0 = (arb(t0) - m * arb(D_d)) * PI / 180; x1 = (arb(t1) - m * arb(D_d)) * PI / 180
         self.aA = (D - x0).sin() / D.sin(); self.aB = x1.sin() / D.sin()
-        self.ah2 = arb(L0) * (arb(t0) * PI / 180).sin()
+        self.ah2 = arb(repr(L0)) * (arb(t0) * PI / 180).sin()   # arb from the decimal string: exact 2.2, not float(2.2)
 
     def a_rows(self, state):
         N, M = self.N, self.M
@@ -113,7 +113,7 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "topup":
         for res in p.imap_unordered(region_job, boxes):
             for box, good, info in res:
                 if not good: bad.append(box); print("FAILED", box, info, flush=True)
-    print(f"top-up: {len(boxes)} boxes, {len(bad)} failures"); sys.exit(0)
+    print(f"top-up: {len(boxes)} boxes, {len(bad)} failures"); sys.exit(1 if bad else 0)
 
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "extend":
@@ -132,7 +132,23 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "extend":
                 if not good: bad.append(box); print("FAILED", box, info, flush=True)
     print(f"extension theta in [40, 45) and [72.5, 80]: {len(boxes)} initial boxes, {n} final, {len(bad)} failures "
           f"({time.time() - t_start:.0f} s)")
-    sys.exit(0)
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "bottom":
+    # Round-7 simplification: K(theta, L0) is contained in K(theta, L) for L >= L0, so E(K(theta, L0)) = zeta gives
+    # E(K(theta, L)) = zeta for all L >= L0 (E is monotone under inclusion and E <= zeta). One box per 0.25 deg theta-cell
+    # at L0 = L_low(theta), with L0 exact (decimal string -> arb).
+    MAXNODES = 1500
+    boxes = [(t, t + 0.25, L_low(t), L_low(t) + 0.1) for t in np.arange(40, 80 - 1e-9, 0.25)]
+    bad = []; t_start = time.time(); n = 0
+    with Pool(3) as p:
+        for res in p.imap_unordered(region_job, boxes):
+            for box, good, info in res:
+                n += 1
+                if not good: bad.append(box); print("FAILED", box, info, flush=True)
+    print(f"bottom boxes (40 <= theta <= 80, L = L_low(theta), exact L0): {len(boxes)} initial boxes, {n} final, "
+          f"{len(bad)} failures ({time.time() - t_start:.0f} s)")
+    sys.exit(1 if bad else 0)
 
 if __name__ == "__main__":
     # map: small sample boxes (theta width 0.25 deg, L width 0.1) at theta = 40..80 step 2.5, L = 1.6..3.6 step 0.2

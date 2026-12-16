@@ -1,3 +1,4 @@
 region 45 <= theta <= 72.5, L_low(theta) <= L <= 2.047 + cot(theta): 510 initial boxes, 510 final, 0 failures (644 s)
 top-up: 7 boxes, 0 failures
 extension theta in [40, 45) and [72.5, 80]: 143 initial boxes, 143 final, 0 failures (131 s)
+bottom boxes (40 <= theta <= 80, L = L_low(theta), exact L0): 160 initial boxes, 160 final, 0 failures (378 s)  [round-7 simplification; supersedes the lines above for the proof]
