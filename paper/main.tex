@@ -47,7 +47,9 @@ Gibbs's truncated-caliper phase for base angles from $27.555^\circ$ to $29.62^\c
 caliper is no longer optimal from $29.63^\circ$ to $30.8^\circ$, where Gibbs's numerics placed the end of that phase. For general convex regions we
 obtain a sufficient condition for $E(K)=\zeta w$, a criterion showing $E(K)<\zeta w$, and exact values $E(K)=\zeta w$
 for a two-parameter family of isosceles trapezoids, a three-parameter family of non-isosceles trapezoids and 19
-further trapezoids, by a disjunctive calibration and a witness-point argument.
+further trapezoids, by a disjunctive calibration and a witness-point argument; and, by a branch and bound over the
+hull's width function, for a two-parameter family of parallelograms that contain no admissible triangle or
+rectangle.
 \end{abstract}
 
 \maketitle
@@ -63,7 +65,7 @@ infimum of the lengths of escape paths. The problem of computing it was posed by
 
 Exact values are rare. Zalgaller~\cite{zalgaller} found the optimum for a strip of width $w$: a caliper-shaped curve
 of length $\zeta w$ with $\zeta=2.27829164\ldots$. Other exact solutions are known for the disk, for rectangles long
-enough~\cite{finchwetzel,schaerwetzel}, for fat regions and certain sectors~\cite{gerrietspoole,panraksa}, for the equilateral
+enough~\cite{finchwetzel,schaerwetzel}, for fat regions~\cite{finchwetzel} and certain sectors~\cite{gerrietspoole,panraksa}, for the equilateral
 triangle~\cite{besicovitch,coulton}, and for isosceles triangles with base angle in $[45^\circ,60^\circ]$~\cite{movshovich,movshovich2}.
 Most recently, Temerev and Doria~\cite{td} solved the golden gnomon (base angle $36^\circ$). Their survey notes that
 no exact answer was known for any isosceles triangle with base angle below $45^\circ$ before theirs, and none is known
@@ -155,7 +157,8 @@ trapezoids with both tests (Figure~\ref{fig:trap}), give explicit certified shor
 (Theorem~\ref{thm:T}), for every isosceles trapezoid of width $1$ with base $3\le b\le3.9$ and top
 $0.3\le l\le b-1.6$ (Theorem~\ref{thm:Tp}), and for a three-parameter family of off-centre ones
 (Theorem~\ref{thm:Tpp}, Section~\ref{sec:trap}): there the trivial bound $\zeta w$ is exact although most of these
-trapezoids contain no triangle of Theorem~\ref{thm:A} with the right width.
+trapezoids contain no triangle of Theorem~\ref{thm:A} with the right width. A different method, a branch and bound over
+the width function of the path's convex hull, gives the same for a band of parallelograms (Theorem~\ref{thm:Q}).
 
 \subsection*{Computer assistance}
 Several finite steps are computer-checked.
@@ -171,7 +174,10 @@ Several finite steps are computer-checked.
   exclusion is recertified on the new region, in exact arithmetic and in Lean~4, where it is stated in the angles with
   no numerical facts outside Lean. The sharpness of its boundary (Proposition~\ref{prop:Ssharp}) uses one more
   ball-arithmetic certificate.
+\item For Theorem~\ref{thm:Q}, every linear-programming bound in a branch and bound is certified by weak duality in
+  ball arithmetic.
 \end{itemize}
+
 Lean also proves the constants, the identities, the order-theoretic lemmas of the rigidity argument, and a
 self-contained $\Lambda$-configuration lemma. Appendix~\ref{app:computer} lists what is and is not formalised.
 
@@ -692,9 +698,10 @@ $E(T(g,g))\le\big(L(2g)-2(\varepsilon-2\sin\tfrac\varepsilon2)\big)\,w<L(2g)\,w$
 
 \begin{proof}[Sketch]
 Cut a chord of angle $\varepsilon$ off both ends of the truncated caliper. The cut curve still escapes. As in
-Proposition~\ref{prop:Pescape}, the exact zeros of $F-1$ are factored out; at the moved end of the arc about $A$
-there is no zero past $g^*$, because the second slot is then supported by the chord's end point, which gives slack of
-about $p\tan t_1\sin(g-2t_1)$. The certificate uses 82 boxes in $g$, with
+Proposition~\ref{prop:Pescape}, the exact zeros of $F-1$ are factored out. Past $g^*$ neither end of a cut is a
+zero: by symmetry both have slack about $p\tan t_1\sin(g-2t_1-\varepsilon)$, because one slot is now supported by the
+end of the tangent segment, and the generic lower bound certifies them directly. The certificate uses 83 boxes in $g$,
+with
 $\varepsilon=\tfrac12\big(g-2t_1(2g)\big)$ per box, ranging from $0.014^\circ$ to $1.2^\circ$. A cut that is too large
 fails, and so does any cut inside the region of Theorem~\ref{thm:P}, as it must. Within about $0.002^\circ$ of $g^*$
 the margins fall below the resolution of the arithmetic.
@@ -839,6 +846,47 @@ The region of Theorem~\ref{thm:Tpp} was read off a coarse map, and its edge $l+x
 reaches somewhat further. The convex ledger, not the non-convex step, is what fails first as the top moves off
 centre.
 
+\subsection{Parallelograms}
+A parallelogram $K$ of minimum width $1$, with slant $\theta$ and base length $L$, is the intersection of its width
+strip $S$ and the strip $S_2$ between its slanted sides, of width $h_2=L\sin\theta\ge1$. Fat parallelograms are already
+settled: by the fat-forest theorem of Finch and Wetzel~\cite{finchwetzel}, $E(K)=\operatorname{diam}K$ whenever $K$
+contains a $60^\circ$ rhombus whose long diagonal is a diameter of $K$, which includes every rhombus with angle between
+$60^\circ$ and $90^\circ$. Long parallelograms containing a $1\times\sqrt{\zeta^2-1}$ rectangle have $E=\zeta$ by
+Corollary~\ref{cor:Gp}. We settle a band in between.
+
+\begin{theorem}\label{thm:Q}
+Let $K$ be a parallelogram of minimum width $1$ with slant $40^\circ\le\theta\le80^\circ$ and base length
+$L\ge L_{\rm low}(\theta)$, where $L_{\rm low}=2.8,\,2.6,\,2.4,\,2.2,\,2.0,\,2.2$ on $[40^\circ,42.5^\circ)$,
+$[42.5^\circ,47.5^\circ)$, $[47.5^\circ,55^\circ)$, $[55^\circ,67.5^\circ)$, $[67.5^\circ,72.5^\circ)$,
+$[72.5^\circ,80^\circ]$. Then $E(K)=\zeta$. The same holds for the two parallelograms $(\theta,L)=(50^\circ,2.8)$ and
+$(60^\circ,2.0)$, neither of which contains a triangle of Theorem~\ref{thm:A} or a rectangle of Corollary~\ref{cor:Gp}.
+\end{theorem}
+
+The method differs from the calibrations above. Since $K\subseteq S$, a path shorter than $\zeta$ cannot escape $S$, so
+there is a nonempty open set $U$ of rotations at which it fits $S$. The two strips constrain independent translations,
+so a curve fits $K$ exactly when the width of its convex hull $C$ is below $1$ across $S$ and below $h_2$ across $S_2$.
+Escaping therefore forces $w_C\ge h_2$ across $S_2$ at every rotation in $U$: a condition on the width function of $C$
+alone. Two bounds turn this into linear programs in the support values of $C$ on a $5^\circ$ grid:
+\[
+  \ell\ \ge\ \operatorname{per}(C)-\operatorname{diam}(C),\qquad
+  \operatorname{per}(C)\ \ge\ \cos\tfrac\Delta2\,\operatorname{per}(P),\qquad
+  \operatorname{diam}(C)\ \le\ \max_k W_k/\cos\tfrac\Delta2.
+\]
+The first comes from closing the curve with its end chord. In the second, $P$ is the circumscribed polygon with the grid
+normals. The third holds because the width is sublinear. A branch and bound over the grid directions, each either in
+$U$, not in $U$, or undecided, then shows that every case has length at least $\zeta$. Every bound used to prune is
+certified by weak duality in ball arithmetic. The two single parallelograms need 11 and 395 nodes, with smallest
+certified bounds $2.3601$ and $2.27874$. For the region, $K(\theta,L_{\rm low})\subseteq K(\theta,L)\subseteq S$ for
+$L\ge L_{\rm low}$, so it suffices to treat $L=L_{\rm low}(\theta)$. A slant varying in a box of width $0.25^\circ$ is
+handled by interpolating the width between grid directions, and 160 boxes suffice. As a control, $K(70^\circ,1.2)$, where
+$E$ is the diagonal $1.856<\zeta$, is correctly not certified.
+
+The method does not certify everything: $K(40^\circ,2.4)$ is out of reach. Numerically, the only escape paths that fit
+$S$ at some rotation and are shorter than about $\operatorname{diam}K$ seem to be near the diagonal. This suggests
+$E(K)=\min(\zeta,\operatorname{diam}K)$ for parallelograms away from the thin-rhombus regime, where Deng~\cite{deng-quad}
+found bent optima below both. We leave this as a conjecture.
+
+
 %======================================================================
 \section{Open problems}
 %======================================================================
@@ -865,12 +913,10 @@ Three attempts to go further did not succeed; we record what they show.
   is $\cos(\tau-\theta^*)<1$. A shoulder arc of radius $1-q$, which tightness in the overlap window suggests, fails for a
   different reason: the measure's mass and the curve's length cannot both balance along it. So the optimum needs a
   measure of non-unit density, or several atoms, near the start of that arc.
-\item \emph{Parallelograms.} A parallelogram of width $1$ is the intersection of two strips, so escape is again a
-  disjunction: width $\ge1$ across the first strip, or $\ge h_2$ across the second. The disjunctive calibration
-  certifies none of the parallelograms not already settled by Corollaries~\ref{cor:G} and~\ref{cor:Gp}: the worst
-  ledger is at least $1.079$, and switching a single source is already fatal for most sources. Numerically, short or
-  steep parallelograms have $E<\zeta$ (bent paths win), while longer ones show no improvement on $\zeta$. Proving
-  $E=\zeta$ for those needs a different kind of certificate.
+\item \emph{Parallelograms by calibration.} The disjunctive calibration of Section~\ref{sec:trap}, with a second strip
+  in place of the leg triangle, certifies no new parallelogram: the worst ledger is at least $1.079$, and switching a
+  single source is already fatal for most sources. Theorem~\ref{thm:Q} uses the width-function method instead, which
+  still misses parallelograms such as $K(40^\circ,2.4)$. Kites have not been tried.
 \item \emph{The isosceles line near $g^*$.} The interval $(g^*,g^*+0.01^\circ)$ is not covered by
   Proposition~\ref{prop:Sray}.
 \end{itemize}
@@ -879,8 +925,8 @@ Three attempts to go further did not succeed; we record what they show.
 The mathematics, code and Lean formalisation in this paper were developed largely by the AI system Claude
 (Claude Opus 5.5, Anthropic), working under the author's direction. The proof of Theorem~\ref{thm:A} received two
 independent reviews, and those of Theorems~\ref{thm:T}, \ref{thm:P}, \ref{thm:Tp} and~\ref{thm:Tpp} and
-Proposition~\ref{prop:Ssharp} one each, all by Gemini 4 Neon; their corrections were incorporated.
-Proposition~\ref{prop:Sray} has not yet been independently reviewed.
+Propositions~\ref{prop:Ssharp} and~\ref{prop:Sray} and Theorem~\ref{thm:Q} one each, all by Gemini 4 Neon; their
+corrections were incorporated.
 
 %======================================================================
 \appendix
@@ -916,8 +962,11 @@ All code is in the accompanying repository.
   89\,min). Not in Lean.
 \item \textbf{Proposition~\ref{prop:Ssharp}}: \texttt{phase2\_sharp\_cert.py} (ball arithmetic, 214 boxes, under
   1\,s); the gain lemma is in Lean (\texttt{Sharpness.lean}).
-\item \textbf{Proposition~\ref{prop:Sray}}: \texttt{phase2\_ray\_cert.py} (ball arithmetic, 82 boxes in $g$, under
+\item \textbf{Proposition~\ref{prop:Sray}}: \texttt{phase2\_ray\_cert.py} (ball arithmetic, 83 boxes in $g$, under
   1\,s). Not in Lean.
+\item \textbf{Theorem~\ref{thm:Q}}: \texttt{para\_bnb\_cert.py} (the two single parallelograms, 1\,s and 22\,s) and
+  \texttt{para\_region\_cert.py} (mode \texttt{bottom}, 160 boxes, 6\,min); HiGHS for the LPs, weak duality checked in
+  ball arithmetic. Not in Lean.
 \item \textbf{Theorem~\ref{thm:P}}: \texttt{phase2\_escape\_cert.py} (Proposition~\ref{prop:Pescape}, ball arithmetic,
   218 boxes, under 1\,s) and \texttt{phase2\_fivepoint.py} (exact rationals, 57 cells). In Lean,
   \texttt{LIF.P.five\_point\_exclusion\_P\_angles} proves the five-point exclusion on the region from the defining
